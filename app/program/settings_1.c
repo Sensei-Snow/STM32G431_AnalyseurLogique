@@ -48,10 +48,12 @@ Execution_State Settings_1_Update(Program_t *program, uint32_t now_ms)
     if (program == NULL)
         return EXECUTION_ERROR;
 
+    //-- Definition of variables -----------------------------------
     bool entered = SM_ConsumeStateChange(&program->settings_1_sm);
 
     int16_t x, y;
 
+    //-- State machine -----------------------------------
     switch (SM_GetState(&program->settings_1_sm))
     {
         case STATE_SETTINGS_1_INIT:

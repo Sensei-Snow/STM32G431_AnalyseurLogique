@@ -48,10 +48,12 @@ Execution_State Settings_2_UART_Update(Program_t *program, uint32_t now_ms)
     if (program == NULL)
         return EXECUTION_ERROR;
 
+    //-- Definition of variables -----------------------------------
     bool entered = SM_ConsumeStateChange(&program->settings_uart_sm);
 
     int16_t x, y;
 
+    //-- State machine -----------------------------------
     switch (SM_GetState(&program->settings_uart_sm))
     {
         case STATE_SETTINGS_2_UART_INIT:
