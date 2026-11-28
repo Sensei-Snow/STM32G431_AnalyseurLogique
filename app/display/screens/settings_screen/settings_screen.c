@@ -29,6 +29,9 @@
 #include "../images/image_frame_settingsscreen_page2.h"
 
 /* **************************************************** Private macros *************************************************** */
+#define PROTOCOL_NUMBER			3
+#define CHANNEL_NUMBER			4
+
 #define MODULE_NAME				"SETTINGS_SCREEN"
 
 /* ************************************************ Private type definition ********************************************** */
@@ -79,10 +82,10 @@ void settings_screen_page1_set_uart_visual(void)
 {
 	LOGS_info(MODULE_NAME, "Setting UART as the selected protocol");
 
-	const uint16_t y_positions[3] = {80, 128, 176};
-	char *text_button[3] = {"UART", "I2C", "SPI"};
+	const uint16_t y_positions[PROTOCOL_NUMBER] = {80, 128, 176};
+	char *text_button[PROTOCOL_NUMBER] = {"UART", "I2C", "SPI"};
 
-	for (uint8_t i = 0; i < 3; i++)
+	for (uint8_t i = 0; i < PROTOCOL_NUMBER; i++)
 	{
 		uint16_t color =  (i == 0) ? ILI9341_COLOR_BLUE2 : ILI9341_COLOR_BLACK;
 
@@ -95,10 +98,10 @@ void settings_screen_page1_set_i2c_visual(void)
 {
 	LOGS_info(MODULE_NAME, "Setting I2C as the selected protocol");
 
-	const uint16_t y_positions[3] = {80, 128, 176};
-	char *text_button[3] = {"UART", "I2C", "SPI"};
+	const uint16_t y_positions[PROTOCOL_NUMBER] = {80, 128, 176};
+	char *text_button[PROTOCOL_NUMBER] = {"UART", "I2C", "SPI"};
 
-	for (uint8_t i = 0; i < 3; i++)
+	for (uint8_t i = 0; i < PROTOCOL_NUMBER; i++)
 	{
 		uint16_t color =  (i == 1) ? ILI9341_COLOR_BLUE2 : ILI9341_COLOR_BLACK;
 
@@ -111,10 +114,10 @@ void settings_screen_page1_set_spi_visual(void)
 {
 	LOGS_info(MODULE_NAME, "Setting SPI as the selected protocol");
 
-	const uint16_t y_positions[3] = {80, 128, 176};
-	char *text_button[3] = {"UART", "I2C", "SPI"};
+	const uint16_t y_positions[PROTOCOL_NUMBER] = {80, 128, 176};
+	char *text_button[PROTOCOL_NUMBER] = {"UART", "I2C", "SPI"};
 
-	for (uint8_t i = 0; i < 3; i++)
+	for (uint8_t i = 0; i < PROTOCOL_NUMBER; i++)
 	{
 		uint16_t color =  (i == 2) ? ILI9341_COLOR_BLUE2 : ILI9341_COLOR_BLACK;
 
@@ -148,12 +151,12 @@ void draw_settings_screen_page2_uart(void)
 	ILI9341_PutCentered(160, 54, "Signaux logiques", &Font_11x18, ILI9341_COLOR_BLACK, COLOR_PANEL);
 
 	// Séparateurs
-	for (uint16_t i = 0; i < 4; i++) {
+	for (uint16_t i = 0; i < CHANNEL_NUMBER; i++) {
 		ILI9341_DrawLine(36, 81 + 36 * i, 282, 81 + 36 * i, ILI9341_COLOR_BLACK);
 	}
 
 	// Les 4 voies : numéro, cadre RX, cadre TX
-	for (uint16_t i = 0; i < 4; i++) {
+	for (uint16_t i = 0; i < CHANNEL_NUMBER; i++) {
 		uint16_t y = 91 + 36 * i;   // haut des cadres : 91, 127, 163, 199
 		char num[2] = { (char)('1' + i), '\0' };
 
@@ -179,9 +182,9 @@ void settings_screen_page2_set_rx_visual(uint8_t channel_rx)
     if (channel_rx < 1 || channel_rx > 4)
         return;
 
-    const uint16_t y_positions[4] = {91, 127, 163, 199};
+    const uint16_t y_positions[CHANNEL_NUMBER] = {91, 127, 163, 199};
 
-    for (uint8_t i = 0; i < 4; i++)
+    for (uint8_t i = 0; i < CHANNEL_NUMBER; i++)
     {
         uint16_t color = (channel_rx == i + 1) ? ILI9341_COLOR_BLUE2 : ILI9341_COLOR_BLACK;
 
@@ -202,9 +205,9 @@ void settings_screen_page2_set_tx_visual(uint8_t channel_tx)
     if (channel_tx < 1 || channel_tx > 4)
         return;
 
-    const uint16_t y_positions[4] = {91, 127, 163, 199};
+    const uint16_t y_positions[CHANNEL_NUMBER] = {91, 127, 163, 199};
 
-    for (uint8_t i = 0; i < 4; i++)
+    for (uint8_t i = 0; i < CHANNEL_NUMBER; i++)
     {
         uint16_t color = (channel_tx == i + 1) ? ILI9341_COLOR_BLUE2 : ILI9341_COLOR_BLACK;
 
