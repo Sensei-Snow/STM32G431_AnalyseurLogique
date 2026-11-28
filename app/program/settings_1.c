@@ -40,7 +40,7 @@ Execution_State Settings_1_Init(Program_t *program, uint32_t now_ms)
     if (program == NULL)
         return EXECUTION_ERROR;
 
-    return SM_Init(&program->settings_sm, STATE_SETTINGS_1_INIT, now_ms);
+    return SM_Init(&program->settings_1_sm, STATE_SETTINGS_1_INIT, now_ms);
 }
 
 Execution_State Settings_1_Update(Program_t *program, uint32_t now_ms)
@@ -48,11 +48,11 @@ Execution_State Settings_1_Update(Program_t *program, uint32_t now_ms)
     if (program == NULL)
         return EXECUTION_ERROR;
 
-    bool entered = SM_ConsumeStateChange(&program->settings_sm);
+    bool entered = SM_ConsumeStateChange(&program->settings_1_sm);
 
     int16_t x, y;
 
-    switch (SM_GetState(&program->settings_sm))
+    switch (SM_GetState(&program->settings_1_sm))
     {
         case STATE_SETTINGS_1_INIT:
             if (entered)
@@ -77,7 +77,7 @@ Execution_State Settings_1_Update(Program_t *program, uint32_t now_ms)
 					settings_screen_page1_set_spi_visual();
 				}
 
-                if (SM_SetState(&program->settings_sm, STATE_SETTINGS_1_ACTIVE, now_ms) == EXECUTION_ERROR)
+                if (SM_SetState(&program->settings_1_sm, STATE_SETTINGS_1_ACTIVE, now_ms) == EXECUTION_ERROR)
                     return EXECUTION_ERROR;
             }
 

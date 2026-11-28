@@ -54,7 +54,7 @@ typedef struct
     // Machines à états du programme principal
     StateMachine_t program_sm;
     StateMachine_t menu_sm;
-    StateMachine_t settings_sm;
+    StateMachine_t settings_1_sm;
     StateMachine_t settings_uart_sm;
 
     // Variables pour le protocole et les voies
