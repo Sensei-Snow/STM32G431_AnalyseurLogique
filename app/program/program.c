@@ -154,12 +154,22 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 
             if (State_Buttons == EXECUTION_OK)
             {
-            	SM_SetState(&program->program_sm, STATE_STARTSCREEN, now_ms);
+            	if (SM_SetState(&program->program_sm, STATE_STARTSCREEN, now_ms) == EXECUTION_ERROR)
+				{
+					LOGS_error(MODULE_NAME, "Failed to set state to STATE_STARTSCREEN");
+					INTERNAL_LED_blink(0, 300);
+					return EXECUTION_ERROR;
+				}
             	INTERNAL_LED_set(true);
             }
             else
             {
-            	SM_SetState(&program->program_sm, STATE_WARNING, now_ms);
+            	if (SM_SetState(&program->program_sm, STATE_WARNING, now_ms) == EXECUTION_ERROR)
+				{
+					LOGS_error(MODULE_NAME, "Failed to set state to STATE_WARNING");
+					INTERNAL_LED_blink(0, 300);
+					return EXECUTION_ERROR;
+				}
             	INTERNAL_LED_set(true);
             }
 
@@ -184,7 +194,12 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 
             if (SM_HasTimedOut(&program->program_sm, 5000, now_ms))
             {
-            	SM_SetState(&program->program_sm, STATE_HOMESCREEN_INITIAL, now_ms);
+            	if (SM_SetState(&program->program_sm, STATE_HOMESCREEN_INITIAL, now_ms) == EXECUTION_ERROR)
+            	{
+            		LOGS_error(MODULE_NAME, "Failed to set state to STATE_HOMESCREEN_INITIAL");
+            		INTERNAL_LED_blink(0, 300);
+            		return EXECUTION_ERROR;
+            	}
             	INTERNAL_LED_set(true);
             }
 
@@ -234,7 +249,12 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 				if (x > 3375 && x < 3500 && y > 3500 && y < 3800)
 				{
 					LOGS_info(MODULE_NAME, "Menu button pressed");
-					SM_SetState(&program->program_sm, STATE_HOMESCREEN_MENU, now_ms);
+					if (SM_SetState(&program->program_sm, STATE_HOMESCREEN_MENU, now_ms) == EXECUTION_ERROR)
+					{
+						LOGS_error(MODULE_NAME, "Failed to set state to STATE_HOMESCREEN_MENU");
+						INTERNAL_LED_blink(0, 300);
+						return EXECUTION_ERROR;
+					}
 					INTERNAL_LED_set(true);
 				}
 			}
@@ -256,19 +276,34 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 				if (x > 3375 && x < 3500 && y > 3500 && y < 3800)
 				{
 					LOGS_info(MODULE_NAME, "Cross button pressed");
-					SM_SetState(&program->program_sm, STATE_HOMESCREEN_INITIAL, now_ms);
+					if (SM_SetState(&program->program_sm, STATE_HOMESCREEN_INITIAL, now_ms) == EXECUTION_ERROR)
+					{
+						LOGS_error(MODULE_NAME, "Failed to set state to STATE_HOMESCREEN_INITIAL");
+						INTERNAL_LED_blink(0, 300);
+						return EXECUTION_ERROR;
+					}
 					INTERNAL_LED_set(true);
 				}
 				else if (x > 2600 && x < 3050 && y > 2250 && y < 3750)
 				{
 					LOGS_info(MODULE_NAME, "Settings button pressed");
-					SM_SetState(&program->program_sm, STATE_SETTINGSSCREEN_PAGE1, now_ms);
+					if (SM_SetState(&program->program_sm, STATE_SETTINGSSCREEN_PAGE1, now_ms) == EXECUTION_ERROR)
+					{
+						LOGS_error(MODULE_NAME, "Failed to set state to STATE_SETTINGSSCREEN_PAGE1");
+						INTERNAL_LED_blink(0, 300);
+						return EXECUTION_ERROR;
+					}
 					INTERNAL_LED_set(true);
 				}
 				else if (x > 2000 && x < 2450 && y > 2250 && y < 3750)
 				{
 					LOGS_info(MODULE_NAME, "Infos button pressed");
-					SM_SetState(&program->program_sm, STATE_INFOSCREEN, now_ms);
+					if (SM_SetState(&program->program_sm, STATE_INFOSCREEN, now_ms) == EXECUTION_ERROR)
+					{
+						LOGS_error(MODULE_NAME, "Failed to set state to STATE_INFOSCREEN");
+						INTERNAL_LED_blink(0, 300);
+						return EXECUTION_ERROR;
+					}
 					INTERNAL_LED_set(true);
 				}
 			}
@@ -290,7 +325,12 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 				if (x > 3375 && x < 3500 && y > 3500 && y < 3800)
 				{
 					LOGS_info(MODULE_NAME, "Cross button pressed");
-					SM_SetState(&program->program_sm, STATE_HOMESCREEN_INITIAL, now_ms);
+					if (SM_SetState(&program->program_sm, STATE_HOMESCREEN_INITIAL, now_ms) == EXECUTION_ERROR)
+					{
+						LOGS_error(MODULE_NAME, "Failed to set state to STATE_HOMESCREEN_INITIAL");
+						INTERNAL_LED_blink(0, 300);
+						return EXECUTION_ERROR;
+					}
 					INTERNAL_LED_set(true);
 				}
 			}
@@ -328,7 +368,12 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 				if (x > 3375 && x < 3500 && y > 3500 && y < 3800)
 				{
 					LOGS_info(MODULE_NAME, "Cross button pressed");
-					SM_SetState(&program->program_sm, STATE_HOMESCREEN_INITIAL, now_ms);
+					if (SM_SetState(&program->program_sm, STATE_HOMESCREEN_INITIAL, now_ms) == EXECUTION_ERROR)
+					{
+						LOGS_error(MODULE_NAME, "Failed to set state to STATE_HOMESCREEN_INITIAL");
+						INTERNAL_LED_blink(0, 300);
+						return EXECUTION_ERROR;
+					}
 					INTERNAL_LED_set(true);
 				}
 				else if (x > 2200 && x < 2600 && y > 1350 && y < 2800)
@@ -359,19 +404,34 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 					if (program->protocol == UART)
 					{
 						LOGS_info(MODULE_NAME, "Navigating to UART settings page 2");
-						SM_SetState(&program->program_sm, STATE_SETTINGSSCREEN_PAGE2_UART, now_ms);
+						if (SM_SetState(&program->program_sm, STATE_SETTINGSSCREEN_PAGE2_UART, now_ms) == EXECUTION_ERROR)
+						{
+							LOGS_error(MODULE_NAME, "Failed to set state to STATE_SETTINGSSCREEN_PAGE2_UART");
+							INTERNAL_LED_blink(0, 300);
+							return EXECUTION_ERROR;
+						}
 						INTERNAL_LED_set(true);
 					}
 					if (program->protocol == I2C)
 					{
 						LOGS_info(MODULE_NAME, "Navigating to I2C settings page 2");
-						SM_SetState(&program->program_sm, STATE_SETTINGSSCREEN_PAGE2_I2C, now_ms);
+						if (SM_SetState(&program->program_sm, STATE_SETTINGSSCREEN_PAGE2_I2C, now_ms) == EXECUTION_ERROR)
+						{
+							LOGS_error(MODULE_NAME, "Failed to set state to STATE_SETTINGSSCREEN_PAGE2_I2C");
+							INTERNAL_LED_blink(0, 300);
+							return EXECUTION_ERROR;
+						}
 						INTERNAL_LED_set(true);
 					}
 					if (program->protocol == SPI)
 					{
 						LOGS_info(MODULE_NAME, "Navigating to SPI settings page 2");
-						SM_SetState(&program->program_sm, STATE_SETTINGSSCREEN_PAGE2_SPI, now_ms);
+						if (SM_SetState(&program->program_sm, STATE_SETTINGSSCREEN_PAGE2_SPI, now_ms) == EXECUTION_ERROR)
+						{
+							LOGS_error(MODULE_NAME, "Failed to set state to STATE_SETTINGSSCREEN_PAGE2_SPI");
+							INTERNAL_LED_blink(0, 300);
+							return EXECUTION_ERROR;
+						}
 						INTERNAL_LED_set(true);
 					}
 				}
@@ -438,7 +498,12 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 				if (x > 3375 && x < 3500 && y > 3500 && y < 3800)
 				{
 					LOGS_info(MODULE_NAME, "Cross button pressed");
-					SM_SetState(&program->program_sm, STATE_HOMESCREEN_INITIAL, now_ms);
+					if (SM_SetState(&program->program_sm, STATE_HOMESCREEN_INITIAL, now_ms) == EXECUTION_ERROR)
+					{
+						LOGS_error(MODULE_NAME, "Failed to set state to STATE_HOMESCREEN_INITIAL");
+						INTERNAL_LED_blink(0, 300);
+						return EXECUTION_ERROR;
+					}
 					INTERNAL_LED_set(true);
 				}
 				else if (x > 2250 && x < 2530 && y > 2100 && y < 2850)
@@ -524,7 +589,12 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 				else if (x > 1500 && x < 2000 && y > 3500 && y < 3800)
 				{
 					LOGS_info(MODULE_NAME, "Left arrow button pressed");
-					SM_SetState(&program->program_sm, STATE_SETTINGSSCREEN_PAGE1, now_ms);
+					if (SM_SetState(&program->program_sm, STATE_SETTINGSSCREEN_PAGE1, now_ms) == EXECUTION_ERROR)
+					{
+						LOGS_error(MODULE_NAME, "Failed to set state to STATE_SETTINGSSCREEN_PAGE1");
+						INTERNAL_LED_blink(0, 300);
+						return EXECUTION_ERROR;
+					}
 					INTERNAL_LED_set(true);
 				}
 			}
@@ -568,7 +638,12 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
             break;
 
         default:
-            SM_SetState(&program->program_sm, STATE_ERROR, now_ms);
+            if (SM_SetState(&program->program_sm, STATE_ERROR, now_ms) == EXECUTION_ERROR)
+            {
+                LOGS_error(MODULE_NAME, "Failed to set state to STATE_ERROR");
+				INTERNAL_LED_blink(0, 300);
+				return EXECUTION_ERROR;
+            }
 
             break;
 
