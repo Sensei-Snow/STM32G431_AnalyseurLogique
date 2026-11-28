@@ -198,23 +198,42 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 				INTERNAL_LED_set(false);
 
 				if (program->protocol == NO_PROTOCOL)
+				{
+					LOGS_info(MODULE_NAME, "No protocol selected");
 					draw_home_screen_initial();
+				}
 				else if (program->channel1 == NO_SIGNAL && program->channel2 == NO_SIGNAL && program->channel3 == NO_SIGNAL && program->channel4 == NO_SIGNAL)
+				{
+					LOGS_info(MODULE_NAME, "No signals selected");
 					draw_home_screen_incomplete_settings();
+				}
 				else if (program->protocol == UART && (program->RX_used == false || program->TX_used == false))
+				{
+					LOGS_info(MODULE_NAME, "Incomplete UART settings");
 					draw_home_screen_incomplete_settings();
+				}
 				else if (program->protocol == I2C && (program->SDA_used == false || program->SCL_used == false))
+				{
+					LOGS_info(MODULE_NAME, "Incomplete I2C settings");
 					draw_home_screen_incomplete_settings();
+				}
 				else if (program->protocol == SPI && (program->SCLK_used == false || program->MISO_used == false || program->MOSI_used == false || program->CS_used == false))
+				{
+					LOGS_info(MODULE_NAME, "Incomplete SPI settings");
 					draw_home_screen_incomplete_settings();
+				}
 				else
+				{
+					LOGS_info(MODULE_NAME, "Settings complete");
 					draw_home_screen_ok();
+				}
 			}
 
 			if (XPT2046_getCoordinates(&x, &y, XPT2046_COORDINATE_RAW))
 			{
 				if (x > 3375 && x < 3500 && y > 3500 && y < 3800)
 				{
+					LOGS_info(MODULE_NAME, "Menu button pressed");
 					SM_SetState(&program->program_sm, STATE_HOMESCREEN_MENU, now_ms);
 					INTERNAL_LED_set(true);
 				}
@@ -236,16 +255,19 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 			{
 				if (x > 3375 && x < 3500 && y > 3500 && y < 3800)
 				{
+					LOGS_info(MODULE_NAME, "Cross button pressed");
 					SM_SetState(&program->program_sm, STATE_HOMESCREEN_INITIAL, now_ms);
 					INTERNAL_LED_set(true);
 				}
 				else if (x > 2600 && x < 3050 && y > 2250 && y < 3750)
 				{
+					LOGS_info(MODULE_NAME, "Settings button pressed");
 					SM_SetState(&program->program_sm, STATE_SETTINGSSCREEN_PAGE1, now_ms);
 					INTERNAL_LED_set(true);
 				}
 				else if (x > 2000 && x < 2450 && y > 2250 && y < 3750)
 				{
+					LOGS_info(MODULE_NAME, "Infos button pressed");
 					SM_SetState(&program->program_sm, STATE_INFOSCREEN, now_ms);
 					INTERNAL_LED_set(true);
 				}
@@ -267,6 +289,7 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 			{
 				if (x > 3375 && x < 3500 && y > 3500 && y < 3800)
 				{
+					LOGS_info(MODULE_NAME, "Cross button pressed");
 					SM_SetState(&program->program_sm, STATE_HOMESCREEN_INITIAL, now_ms);
 					INTERNAL_LED_set(true);
 				}
@@ -284,58 +307,70 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 				draw_settings_screen_page1();
 
 				if (program->protocol == UART)
+				{
+					LOGS_info(MODULE_NAME, "Put saved settings for UART");
 					settings_screen_page1_set_uart_visual();
+				}
 				else if (program->protocol == I2C)
+				{
+					LOGS_info(MODULE_NAME, "Put saved settings for I2C");
 					settings_screen_page1_set_i2c_visual();
+				}
 				else if (program->protocol == SPI)
+				{
+					LOGS_info(MODULE_NAME, "Put saved settings for SPI");
 					settings_screen_page1_set_spi_visual();
+				}
 			}
 
 			if (XPT2046_getCoordinates(&x, &y, XPT2046_COORDINATE_RAW))
 			{
 				if (x > 3375 && x < 3500 && y > 3500 && y < 3800)
 				{
+					LOGS_info(MODULE_NAME, "Cross button pressed");
 					SM_SetState(&program->program_sm, STATE_HOMESCREEN_INITIAL, now_ms);
 					INTERNAL_LED_set(true);
 				}
 				else if (x > 2200 && x < 2600 && y > 1350 && y < 2800)
 				{
+					LOGS_info(MODULE_NAME, "UART button pressed");
 					program->protocol = UART;
-
 					reset_program(program);
-
 					settings_screen_page1_set_uart_visual();
 				}
 				else if (x > 1450 && x < 1900 && y > 1350 && y < 2800)
 				{
+					LOGS_info(MODULE_NAME, "I2C button pressed");
 					program->protocol = I2C;
-
 					reset_program(program);
-
 					settings_screen_page1_set_i2c_visual();
 				}
 				else if (x > 750 && x < 1150 && y > 1350 && y < 2800)
 				{
+					LOGS_info(MODULE_NAME, "SPI button pressed");
 					program->protocol = SPI;
-
 					reset_program(program);
 
 					settings_screen_page1_set_spi_visual();
 				}
 				else if (x > 1500 && x < 2000 && y > 300 && y < 600)
 				{
+					LOGS_info(MODULE_NAME, "Right arrow button pressed");
 					if (program->protocol == UART)
 					{
+						LOGS_info(MODULE_NAME, "Navigating to UART settings page 2");
 						SM_SetState(&program->program_sm, STATE_SETTINGSSCREEN_PAGE2_UART, now_ms);
 						INTERNAL_LED_set(true);
 					}
 					if (program->protocol == I2C)
 					{
+						LOGS_info(MODULE_NAME, "Navigating to I2C settings page 2");
 						SM_SetState(&program->program_sm, STATE_SETTINGSSCREEN_PAGE2_I2C, now_ms);
 						INTERNAL_LED_set(true);
 					}
 					if (program->protocol == SPI)
 					{
+						LOGS_info(MODULE_NAME, "Navigating to SPI settings page 2");
 						SM_SetState(&program->program_sm, STATE_SETTINGSSCREEN_PAGE2_SPI, now_ms);
 						INTERNAL_LED_set(true);
 					}
@@ -354,99 +389,141 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 				draw_settings_screen_page2_uart();
 
 				if (program->channel1 == RX)
+				{
+					LOGS_info(MODULE_NAME, "Put saved settings for channel 1 RX");
 					settings_screen_page2_set_rx_visual(1);
+				}
 				else if (program->channel1 == TX)
+				{
+					LOGS_info(MODULE_NAME, "Put saved settings for channel 1 TX");
 					settings_screen_page2_set_tx_visual(1);
+				}
 
 				if (program->channel2 == RX)
+				{
+					LOGS_info(MODULE_NAME, "Put saved settings for channel 2 RX");
 					settings_screen_page2_set_rx_visual(2);
+				}
 				else if (program->channel2 == TX)
+				{
+					LOGS_info(MODULE_NAME, "Put saved settings for channel 2 TX");
 					settings_screen_page2_set_tx_visual(2);
+				}
 
 				if (program->channel3 == RX)
+				{
+					LOGS_info(MODULE_NAME, "Put saved settings for channel 3 RX");
 					settings_screen_page2_set_rx_visual(3);
+				}
 				else if (program->channel3 == TX)
+				{
+					LOGS_info(MODULE_NAME, "Put saved settings for channel 3 TX");
 					settings_screen_page2_set_tx_visual(3);
+				}
 
 				if (program->channel4 == RX)
+				{
+					LOGS_info(MODULE_NAME, "Put saved settings for channel 4 RX");
 					settings_screen_page2_set_rx_visual(4);
+				}
 				else if (program->channel4 == TX)
+				{
+					LOGS_info(MODULE_NAME, "Put saved settings for channel 4 TX");
 					settings_screen_page2_set_tx_visual(4);
+				}
 			}
 
 			if (XPT2046_getCoordinates(&x, &y, XPT2046_COORDINATE_RAW))
 			{
 				if (x > 3375 && x < 3500 && y > 3500 && y < 3800)
 				{
+					LOGS_info(MODULE_NAME, "Cross button pressed");
 					SM_SetState(&program->program_sm, STATE_HOMESCREEN_INITIAL, now_ms);
 					INTERNAL_LED_set(true);
 				}
 				else if (x > 2250 && x < 2530 && y > 2100 && y < 2850)
 				{
+					LOGS_info(MODULE_NAME, "Channel 1 RX button pressed");
 					if(program->channel1 != TX)
 					{
+						LOGS_info(MODULE_NAME, "Setting channel 1 to RX");
 						set_channel_uart(program, 1, RX);
 						settings_screen_page2_set_rx_visual(1);
 					}
 				}
 				else if (x > 2250 && x < 2530 && y > 950 && y < 1650)
 				{
+					LOGS_info(MODULE_NAME, "Channel 1 TX button pressed");
 					if(program->channel1 != RX)
 					{
+						LOGS_info(MODULE_NAME, "Setting channel 1 to TX");
 						set_channel_uart(program, 1, TX);	
 						settings_screen_page2_set_tx_visual(1);
 					}
 				}
 				else if (x > 1700 && x < 1950 && y > 2100 && y < 2850)
 				{
+					LOGS_info(MODULE_NAME, "Channel 2 RX button pressed");
 					if(program->channel2 != TX)
 					{
+						LOGS_info(MODULE_NAME, "Setting channel 2 to RX");
 						set_channel_uart(program, 2, RX);
 						settings_screen_page2_set_rx_visual(2);
 					}
 				}
 				else if (x > 1700 && x < 1950 && y > 950 && y < 1650)
 				{
+					LOGS_info(MODULE_NAME, "Channel 2 TX button pressed");
 					if(program->channel2 != RX)
 					{
+						LOGS_info(MODULE_NAME, "Setting channel 2 to TX");
 						set_channel_uart(program, 2, TX);	
 						settings_screen_page2_set_tx_visual(2);
 					}
 				}
 				else if (x > 1180 && x < 1350 && y > 2100 && y < 2850)
 				{
+					LOGS_info(MODULE_NAME, "Channel 3 RX button pressed");
 					if(program->channel3 != TX)
 					{
+						LOGS_info(MODULE_NAME, "Setting channel 3 to RX");
 						set_channel_uart(program, 3, RX);	
 						settings_screen_page2_set_rx_visual(3);
 					}
 				}
 				else if (x > 1180 && x < 1350 && y > 950 && y < 1650)
 				{
+					LOGS_info(MODULE_NAME, "Channel 3 TX button pressed");
 					if(program->channel3 != RX)
 					{
+						LOGS_info(MODULE_NAME, "Setting channel 3 to TX");
 						set_channel_uart(program, 3, TX);	
 						settings_screen_page2_set_tx_visual(3);
 					}
 				}
 				else if (x > 600 && x < 900 && y > 2100 && y < 2850)
 				{
+					LOGS_info(MODULE_NAME, "Channel 4 RX button pressed");
 					if(program->channel4 != TX)
 					{
+						LOGS_info(MODULE_NAME, "Setting channel 4 to RX");
 						set_channel_uart(program, 4, RX);	
 						settings_screen_page2_set_rx_visual(4);
 					}
 				}
 				else if (x > 600 && x < 900 && y > 950 && y < 1650)
 				{
+					LOGS_info(MODULE_NAME, "Channel 4 TX button pressed");
 					if(program->channel4 != RX)
 					{
+						LOGS_info(MODULE_NAME, "Setting channel 4 to TX");
 						set_channel_uart(program, 4, TX);
 						settings_screen_page2_set_tx_visual(4);
 					}
 				}
 				else if (x > 1500 && x < 2000 && y > 3500 && y < 3800)
 				{
+					LOGS_info(MODULE_NAME, "Left arrow button pressed");
 					SM_SetState(&program->program_sm, STATE_SETTINGSSCREEN_PAGE1, now_ms);
 					INTERNAL_LED_set(true);
 				}
