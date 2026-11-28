@@ -1,0 +1,229 @@
+/**
+ *******************************************************************************
+ * @file 				settings_2_uart.c
+ * @author 				Arthur Retaillaud
+ * @creation_date 		28/11/2026
+ * @update_date			28/11/2026
+ * @see					settings_2_uart.h
+ * @brief				Implémentation des fonctionnalités liées à la machine à états de la page 2 de l'écran de paramètres pour le protocole UART.
+ *******************************************************************************
+*/
+
+/* ******************************************************* Includes ****************************************************** */
+#include <stdio.h>
+#include <stdint.h>
+
+#include "../utils/state_machine/state_machine.h"
+#include "../utils/logs/logs.h"
+#include "../utils/utils.h"
+#include "../display/screens/settings_screen/settings_screen.h"
+#include "tft_ili9341/stm32g4_xpt2046.h"
+#include "../actuators/internal_led/internal_led.h"
+#include "settings_2_uart.h"
+
+/* **************************************************** Private macros *************************************************** */
+#define MODULE_NAME         "SETTINGS_2_UART"
+
+/* **************************************************** Private macros *************************************************** */
+
+/* ************************************************ Private type definition ********************************************** */
+
+/* ********************************************* Private functions declarations ****************************************** */
+
+/* ************************************************** Private variables ************************************************** */
+
+/* ********************************************** Private functions definitions ****************************************** */
+
+/* ********************************************** Public functions definitions ******************************************* */
+Execution_State Settings_2_UART_Init(Program_t *program, uint32_t now_ms)
+{
+    if (program == NULL)
+        return EXECUTION_ERROR;
+
+    return SM_Init(&program->settings_uart_sm, STATE_SETTINGS_2_UART_INIT, now_ms);
+}
+
+Execution_State Settings_2_UART_Update(Program_t *program, uint32_t now_ms)
+{
+    if (program == NULL)
+        return EXECUTION_ERROR;
+
+    bool entered = SM_ConsumeStateChange(&program->settings_uart_sm);
+
+    int16_t x, y;
+
+    switch (SM_GetState(&program->settings_uart_sm))
+    {
+        case STATE_SETTINGS_2_UART_INIT:
+            if (entered)
+            {
+                LOGS_info(MODULE_NAME, "Entering STATE_SETTINGS_2_UART_INIT");
+
+                draw_settings_screen_page2_uart();
+
+                if (program->channel1 == RX)
+				{
+					LOGS_info(MODULE_NAME, "Put saved settings for channel 1 RX");
+					settings_screen_page2_set_rx_visual(1);
+				}
+				else if (program->channel1 == TX)
+				{
+					LOGS_info(MODULE_NAME, "Put saved settings for channel 1 TX");
+					settings_screen_page2_set_tx_visual(1);
+				}
+
+				if (program->channel2 == RX)
+				{
+					LOGS_info(MODULE_NAME, "Put saved settings for channel 2 RX");
+					settings_screen_page2_set_rx_visual(2);
+				}
+				else if (program->channel2 == TX)
+				{
+					LOGS_info(MODULE_NAME, "Put saved settings for channel 2 TX");
+					settings_screen_page2_set_tx_visual(2);
+				}
+
+				if (program->channel3 == RX)
+				{
+					LOGS_info(MODULE_NAME, "Put saved settings for channel 3 RX");
+					settings_screen_page2_set_rx_visual(3);
+				}
+				else if (program->channel3 == TX)
+				{
+					LOGS_info(MODULE_NAME, "Put saved settings for channel 3 TX");
+					settings_screen_page2_set_tx_visual(3);
+				}
+
+				if (program->channel4 == RX)
+				{
+					LOGS_info(MODULE_NAME, "Put saved settings for channel 4 RX");
+					settings_screen_page2_set_rx_visual(4);
+				}
+				else if (program->channel4 == TX)
+				{
+					LOGS_info(MODULE_NAME, "Put saved settings for channel 4 TX");
+					settings_screen_page2_set_tx_visual(4);
+				}
+
+                if (SM_SetState(&program->settings_uart_sm, STATE_SETTINGS_2_UART_ACTIVE, now_ms) == EXECUTION_ERROR)
+                    return EXECUTION_ERROR;
+            }
+
+            break;
+
+        case STATE_SETTINGS_2_UART_ACTIVE:
+            if (XPT2046_getCoordinates(&x, &y, XPT2046_COORDINATE_RAW))
+			{
+				if (x > 3375 && x < 3500 && y > 3500 && y < 3800)
+				{
+					LOGS_info(MODULE_NAME, "Cross button pressed");
+					if (SM_SetState(&program->program_sm, STATE_HOMESCREEN_INITIAL, now_ms) == EXECUTION_ERROR)
+					{
+						LOGS_error(MODULE_NAME, "Failed to set state to STATE_HOMESCREEN_INITIAL");
+						INTERNAL_LED_blink(0, 300);
+						return EXECUTION_ERROR;
+					}
+					INTERNAL_LED_set(true);
+				}
+				else if (x > 2250 && x < 2530 && y > 2100 && y < 2850)
+				{
+					LOGS_info(MODULE_NAME, "Channel 1 RX button pressed");
+					if(program->channel1 != TX)
+					{
+						LOGS_info(MODULE_NAME, "Setting channel 1 to RX");
+						set_channel_uart(program, 1, RX);
+						settings_screen_page2_set_rx_visual(1);
+					}
+				}
+				else if (x > 2250 && x < 2530 && y > 950 && y < 1650)
+				{
+					LOGS_info(MODULE_NAME, "Channel 1 TX button pressed");
+					if(program->channel1 != RX)
+					{
+						LOGS_info(MODULE_NAME, "Setting channel 1 to TX");
+						set_channel_uart(program, 1, TX);	
+						settings_screen_page2_set_tx_visual(1);
+					}
+				}
+				else if (x > 1700 && x < 1950 && y > 2100 && y < 2850)
+				{
+					LOGS_info(MODULE_NAME, "Channel 2 RX button pressed");
+					if(program->channel2 != TX)
+					{
+						LOGS_info(MODULE_NAME, "Setting channel 2 to RX");
+						set_channel_uart(program, 2, RX);
+						settings_screen_page2_set_rx_visual(2);
+					}
+				}
+				else if (x > 1700 && x < 1950 && y > 950 && y < 1650)
+				{
+					LOGS_info(MODULE_NAME, "Channel 2 TX button pressed");
+					if(program->channel2 != RX)
+					{
+						LOGS_info(MODULE_NAME, "Setting channel 2 to TX");
+						set_channel_uart(program, 2, TX);	
+						settings_screen_page2_set_tx_visual(2);
+					}
+				}
+				else if (x > 1180 && x < 1350 && y > 2100 && y < 2850)
+				{
+					LOGS_info(MODULE_NAME, "Channel 3 RX button pressed");
+					if(program->channel3 != TX)
+					{
+						LOGS_info(MODULE_NAME, "Setting channel 3 to RX");
+						set_channel_uart(program, 3, RX);	
+						settings_screen_page2_set_rx_visual(3);
+					}
+				}
+				else if (x > 1180 && x < 1350 && y > 950 && y < 1650)
+				{
+					LOGS_info(MODULE_NAME, "Channel 3 TX button pressed");
+					if(program->channel3 != RX)
+					{
+						LOGS_info(MODULE_NAME, "Setting channel 3 to TX");
+						set_channel_uart(program, 3, TX);	
+						settings_screen_page2_set_tx_visual(3);
+					}
+				}
+				else if (x > 600 && x < 900 && y > 2100 && y < 2850)
+				{
+					LOGS_info(MODULE_NAME, "Channel 4 RX button pressed");
+					if(program->channel4 != TX)
+					{
+						LOGS_info(MODULE_NAME, "Setting channel 4 to RX");
+						set_channel_uart(program, 4, RX);	
+						settings_screen_page2_set_rx_visual(4);
+					}
+				}
+				else if (x > 600 && x < 900 && y > 950 && y < 1650)
+				{
+					LOGS_info(MODULE_NAME, "Channel 4 TX button pressed");
+					if(program->channel4 != RX)
+					{
+						LOGS_info(MODULE_NAME, "Setting channel 4 to TX");
+						set_channel_uart(program, 4, TX);
+						settings_screen_page2_set_tx_visual(4);
+					}
+				}
+				else if (x > 1500 && x < 2000 && y > 3500 && y < 3800)
+				{
+					LOGS_info(MODULE_NAME, "Left arrow button pressed");
+					if (SM_SetState(&program->program_sm, STATE_SETTINGSSCREEN_PAGE1, now_ms) == EXECUTION_ERROR)
+					{
+						LOGS_error(MODULE_NAME, "Failed to set state to STATE_SETTINGSSCREEN_PAGE1");
+						INTERNAL_LED_blink(0, 300);
+						return EXECUTION_ERROR;
+					}
+					INTERNAL_LED_set(true);
+				}
+			}
+
+            break;
+
+        default:
+            LOGS_error(MODULE_NAME, "Unknown settings state");
+            return EXECUTION_ERROR;
+    }
+
+    return EXECUTION_OK;
+}

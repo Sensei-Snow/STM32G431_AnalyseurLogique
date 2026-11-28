@@ -21,7 +21,7 @@
 
 /* ************************************************** Public types definition ******************************************** */
 /**
- * @brief		Énumération de tout les états possibles de la machine à états du menu d'accueil
+ * @brief		Énumération de tout les états possibles de la machine à états de la page 1 de l'écran de paramètres
  */
 typedef enum
 {

@@ -36,7 +36,7 @@ typedef enum
 	STATE_INFOSCREEN,                   // /!\ La logique de cet état est déportée vers une sous-machine à états dédiée
     // Écrans de paramètres
 	STATE_SETTINGSSCREEN_PAGE1,         // /!\ La logique de cet état est déportée vers une sous-machine à états dédiée
-	STATE_SETTINGSSCREEN_PAGE2_UART,
+	STATE_SETTINGSSCREEN_PAGE2_UART,    // /!\ La logique de cet état est déportée vers une sous-machine à états dédiée
 	STATE_SETTINGSSCREEN_PAGE2_I2C,
 	STATE_SETTINGSSCREEN_PAGE2_SPI,
     // Fin
@@ -55,6 +55,7 @@ typedef struct
     StateMachine_t program_sm;
     StateMachine_t menu_sm;
     StateMachine_t settings_sm;
+    StateMachine_t settings_uart_sm;
 
     // Variables pour le protocole et les voies
     Protocol protocol;
@@ -80,6 +81,14 @@ typedef struct
  * @param		program : Pointeur vers la structure du programme
  */
 void reset_program(Program_t *program);
+
+/**
+ * @brief		Définis le signal d'une voie et supprime ce signal des autres voies pour le protocole UART
+ * @param		program : Pointeur vers la structure du programme
+ * @param		channel : Numéro de la voie (1 à 4)
+ * @param		signal : Signal à affecter à la voie (RX ou TX)
+ */
+void set_channel_uart(Program_t *program, int channel, int signal);
 
 /**
  * @brief		Initialisation de la machine à états du programme principal
