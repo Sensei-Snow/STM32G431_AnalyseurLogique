@@ -646,7 +646,7 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
             }
 
             break;
-
-        return EXECUTION_OK;
     }
+
+    return EXECUTION_OK;
 }
