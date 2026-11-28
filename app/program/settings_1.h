@@ -32,7 +32,7 @@ typedef enum
 
 /* *********************************************** Public functions declarations ***************************************** */
 /**
- * @brief		Initialisation de la machine à états du menu d'accueil
+ * @brief		Initialisation de la machine à états de la page 1 de l'écran de paramètres
  * @param		program : Pointeur vers la structure du programme
  * @param		now_ms : Temps actuel en millisecondes
  * @return		EXECUTION_OK si l'initialisation a réussi, sinon EXECUTION_ERROR
@@ -40,7 +40,7 @@ typedef enum
 Execution_State Settings_1_Init(Program_t *program, uint32_t now_ms);
 
 /**
- * @brief		Actualisation de la machine à états du menu d'accueil
+ * @brief		Actualisation de la machine à états de la page 1 de l'écran de paramètres
  * @param		program : Pointeur vers la structure du programme
  * @param		now_ms : Temps actuel en millisecondes
  * @return		EXECUTION_OK si l'actualisation a réussi, sinon EXECUTION_ERROR
