@@ -21,6 +21,7 @@
 #include "../images/image_menu.h"
 #include "../images/image_cross.h"
 #include "../images/image_error.h"
+#include "../images/image_smile.h"
 #include "../images/image_settings.h"
 #include "../images/image_information.h"
 
@@ -87,11 +88,14 @@ void draw_home_screen_ok(void)
 	ILI9341_putImage_monochrome_v2(5, 5, 33, 33, image_button, ILI9341_COLOR_BLACK);
 
 	// Texte
-	ILI9341_PutCentered(160, 123, "Parametres", &Font_11x18, ILI9341_COLOR_BLACK, ILI9341_COLOR_WHITE);
-	ILI9341_PutCentered(160, 148, "OK", &Font_11x18, ILI9341_COLOR_BLACK, ILI9341_COLOR_WHITE);
+	ILI9341_PutCentered(160, 46, "Protocole :", &Font_11x18, ILI9341_COLOR_BLACK, ILI9341_COLOR_WHITE);
+	ILI9341_PutCentered(160, 115, "Voie 1 :", &Font_11x18, ILI9341_COLOR_BLACK, ILI9341_COLOR_WHITE);
+	ILI9341_PutCentered(160, 145, "Voie 2 :", &Font_11x18, ILI9341_COLOR_BLACK, ILI9341_COLOR_WHITE);
+	ILI9341_PutCentered(160, 175, "Voie 3 :", &Font_11x18, ILI9341_COLOR_BLACK, ILI9341_COLOR_WHITE);
+	ILI9341_PutCentered(160, 205, "Voie 4 :", &Font_11x18, ILI9341_COLOR_BLACK, ILI9341_COLOR_WHITE);
 
-	// Icône d'erreur
-	ILI9341_putImage_monochrome_v2(145, 84, 31, 31, image_error, ILI9341_COLOR_BLACK);
+	// Icône de succès
+	ILI9341_putImage_monochrome_v2(145, 45, 31, 31, image_smile, ILI9341_COLOR_BLACK);
 }
 
 void draw_home_screen_menu(void)
