@@ -26,6 +26,7 @@
 #include "../sensors/buttons/buttons.h"
 #include "../actuators/internal_led/internal_led.h"
 #include "home_menu.h"
+#include "settings_1.h"
 
 /* ******************************************************* Includes ****************************************************** */
 #define MODULE_NAME		"PROGRAM"
@@ -35,12 +36,6 @@
 /* ************************************************ Private type definition ********************************************** */
 
 /* ********************************************* Private functions declarations ****************************************** */
-/**
- * @brief		Réinitialisation de la structure du programme pour les voies et l'usage des sigaux
- * @param		program : Pointeur vers la structure du programme
- */
-void reset_program(Program_t *program);
-
 /**
  * @brief		Définis le signal d'une voie et supprime ce signal des autres voies pour le protocole UART
  * @param		program : Pointeur vers la structure du programme
@@ -52,23 +47,6 @@ void set_channel_uart(Program_t *program, int channel, int signal);
 /* ************************************************** Private variables ************************************************** */
 
 /* ********************************************** Private functions definitions ****************************************** */
-void reset_program(Program_t *program)
-{
-	program->channel1 = NO_SIGNAL;
-	program->channel2 = NO_SIGNAL;
-	program->channel3 = NO_SIGNAL;
-	program->channel4 = NO_SIGNAL;
-
-	program->RX_used = false;
-	program->TX_used = false;
-	program->SDA_used = false;
-	program->SCL_used = false;
-	program->SCLK_used = false;
-	program->MISO_used = false;
-	program->MOSI_used = false;
-	program->CS_used = false;
-}
-
 void set_channel_uart(Program_t *program, int channel, int signal)
 {
     All_Signal *channels[] = {
@@ -96,6 +74,23 @@ void set_channel_uart(Program_t *program, int channel, int signal)
 }
 
 /* ********************************************** Public functions definitions ******************************************* */
+void reset_program(Program_t *program)
+{
+	program->channel1 = NO_SIGNAL;
+	program->channel2 = NO_SIGNAL;
+	program->channel3 = NO_SIGNAL;
+	program->channel4 = NO_SIGNAL;
+
+	program->RX_used = false;
+	program->TX_used = false;
+	program->SDA_used = false;
+	program->SCL_used = false;
+	program->SCLK_used = false;
+	program->MISO_used = false;
+	program->MOSI_used = false;
+	program->CS_used = false;
+}
+
 Execution_State Program_Init(Program_t *program, uint32_t now_ms)
 {
     if (program == NULL)
@@ -127,7 +122,8 @@ Execution_State Program_Init(Program_t *program, uint32_t now_ms)
  * @README
  * Certains des états de cette machine à états ont vu leur logique être déportée vers des sous-machines à états dédiées
  * Voici les états concernés :
- * - STATE_HOMESCREEN_MENU : Initialisation du menu d'accueil
+ * - STATE_HOMESCREEN_MENU : gestion du menu de l'écran d'accueil
+ * - STATE_SETTINGSSCREEN_PAGE1 : Gestion de la page 1 de l'écran de paramètres
  */
 
 Execution_State Program_Update(Program_t *program, uint32_t now_ms)
@@ -326,97 +322,19 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 
 				INTERNAL_LED_set(false);
 
-				draw_settings_screen_page1();
-
-				if (program->protocol == UART)
+				if (Settings_1_Init(program, now_ms) == EXECUTION_ERROR)
 				{
-					LOGS_info(MODULE_NAME, "Put saved settings for UART");
-					settings_screen_page1_set_uart_visual();
-				}
-				else if (program->protocol == I2C)
-				{
-					LOGS_info(MODULE_NAME, "Put saved settings for I2C");
-					settings_screen_page1_set_i2c_visual();
-				}
-				else if (program->protocol == SPI)
-				{
-					LOGS_info(MODULE_NAME, "Put saved settings for SPI");
-					settings_screen_page1_set_spi_visual();
+					LOGS_error(MODULE_NAME, "Settings_screen page 1 initialization failed");
+					INTERNAL_LED_blink(0, 300);
+					return EXECUTION_ERROR;
 				}
 			}
 
-			if (XPT2046_getCoordinates(&x, &y, XPT2046_COORDINATE_RAW))
+			if (Settings_1_Update(program, now_ms) == EXECUTION_ERROR)
 			{
-				if (x > 3375 && x < 3500 && y > 3500 && y < 3800)
-				{
-					LOGS_info(MODULE_NAME, "Cross button pressed");
-					if (SM_SetState(&program->program_sm, STATE_HOMESCREEN_INITIAL, now_ms) == EXECUTION_ERROR)
-					{
-						LOGS_error(MODULE_NAME, "Failed to set state to STATE_HOMESCREEN_INITIAL");
-						INTERNAL_LED_blink(0, 300);
-						return EXECUTION_ERROR;
-					}
-					INTERNAL_LED_set(true);
-				}
-				else if (x > 2200 && x < 2600 && y > 1350 && y < 2800)
-				{
-					LOGS_info(MODULE_NAME, "UART button pressed");
-					program->protocol = UART;
-					reset_program(program);
-					settings_screen_page1_set_uart_visual();
-				}
-				else if (x > 1450 && x < 1900 && y > 1350 && y < 2800)
-				{
-					LOGS_info(MODULE_NAME, "I2C button pressed");
-					program->protocol = I2C;
-					reset_program(program);
-					settings_screen_page1_set_i2c_visual();
-				}
-				else if (x > 750 && x < 1150 && y > 1350 && y < 2800)
-				{
-					LOGS_info(MODULE_NAME, "SPI button pressed");
-					program->protocol = SPI;
-					reset_program(program);
-
-					settings_screen_page1_set_spi_visual();
-				}
-				else if (x > 1500 && x < 2000 && y > 300 && y < 600)
-				{
-					LOGS_info(MODULE_NAME, "Right arrow button pressed");
-					if (program->protocol == UART)
-					{
-						LOGS_info(MODULE_NAME, "Navigating to UART settings page 2");
-						if (SM_SetState(&program->program_sm, STATE_SETTINGSSCREEN_PAGE2_UART, now_ms) == EXECUTION_ERROR)
-						{
-							LOGS_error(MODULE_NAME, "Failed to set state to STATE_SETTINGSSCREEN_PAGE2_UART");
-							INTERNAL_LED_blink(0, 300);
-							return EXECUTION_ERROR;
-						}
-						INTERNAL_LED_set(true);
-					}
-					if (program->protocol == I2C)
-					{
-						LOGS_info(MODULE_NAME, "Navigating to I2C settings page 2");
-						if (SM_SetState(&program->program_sm, STATE_SETTINGSSCREEN_PAGE2_I2C, now_ms) == EXECUTION_ERROR)
-						{
-							LOGS_error(MODULE_NAME, "Failed to set state to STATE_SETTINGSSCREEN_PAGE2_I2C");
-							INTERNAL_LED_blink(0, 300);
-							return EXECUTION_ERROR;
-						}
-						INTERNAL_LED_set(true);
-					}
-					if (program->protocol == SPI)
-					{
-						LOGS_info(MODULE_NAME, "Navigating to SPI settings page 2");
-						if (SM_SetState(&program->program_sm, STATE_SETTINGSSCREEN_PAGE2_SPI, now_ms) == EXECUTION_ERROR)
-						{
-							LOGS_error(MODULE_NAME, "Failed to set state to STATE_SETTINGSSCREEN_PAGE2_SPI");
-							INTERNAL_LED_blink(0, 300);
-							return EXECUTION_ERROR;
-						}
-						INTERNAL_LED_set(true);
-					}
-				}
+				LOGS_error(MODULE_NAME, "Settings screen page 1 update failed");
+				INTERNAL_LED_blink(0, 300);
+				return EXECUTION_ERROR;
 			}
 
 			break;

@@ -35,7 +35,7 @@ typedef enum
     // Écran d'informations
 	STATE_INFOSCREEN,                   // /!\ La logique de cet état est déportée vers une sous-machine à états dédiée
     // Écrans de paramètres
-	STATE_SETTINGSSCREEN_PAGE1,
+	STATE_SETTINGSSCREEN_PAGE1,         // /!\ La logique de cet état est déportée vers une sous-machine à états dédiée
 	STATE_SETTINGSSCREEN_PAGE2_UART,
 	STATE_SETTINGSSCREEN_PAGE2_I2C,
 	STATE_SETTINGSSCREEN_PAGE2_SPI,
@@ -54,6 +54,7 @@ typedef struct
     // Machines à états du programme principal
     StateMachine_t program_sm;
     StateMachine_t menu_sm;
+    StateMachine_t settings_sm;
 
     // Variables pour le protocole et les voies
     Protocol protocol;
@@ -74,6 +75,12 @@ typedef struct
 } Program_t;
 
 /* *********************************************** Public functions declarations ***************************************** */
+/**
+ * @brief		Réinitialisation de la structure du programme pour les voies et l'usage des sigaux
+ * @param		program : Pointeur vers la structure du programme
+ */
+void reset_program(Program_t *program);
+
 /**
  * @brief		Initialisation de la machine à états du programme principal
  * @param		program : Pointeur vers lastructure avec toutes les variables nécéssaires par la machine à états du programme principal

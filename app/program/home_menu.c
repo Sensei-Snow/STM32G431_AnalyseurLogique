@@ -95,9 +95,7 @@ Execution_State HomeMenu_Update(Program_t *program, uint32_t now_ms)
 
             break;
 
-
         default:
-
             LOGS_error(MODULE_NAME, "Unknown menu state");
             return EXECUTION_ERROR;
     }
