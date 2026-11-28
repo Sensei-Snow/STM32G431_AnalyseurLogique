@@ -25,9 +25,9 @@
 #include "../display/screens/settings_screen/settings_screen.h"
 #include "../sensors/buttons/buttons.h"
 #include "../actuators/internal_led/internal_led.h"
-#include "home_menu.h"
-#include "settings_1.h"
-#include "settings_2_uart.h"
+#include "home_menu/home_menu.h"
+#include "settings_1/settings_1.h"
+#include "settings_2_uart/settings_2_uart.h"
 
 /* ******************************************************* Includes ****************************************************** */
 #define MODULE_NAME		"PROGRAM"

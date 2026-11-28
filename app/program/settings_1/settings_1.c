@@ -13,12 +13,12 @@
 #include <stdio.h>
 #include <stdint.h>
 
-#include "../utils/state_machine/state_machine.h"
-#include "../utils/logs/logs.h"
-#include "../utils/utils.h"
-#include "../display/screens/settings_screen/settings_screen.h"
+#include "../../utils/state_machine/state_machine.h"
+#include "../../utils/logs/logs.h"
+#include "../../utils/utils.h"
+#include "../../display/screens/settings_screen/settings_screen.h"
 #include "tft_ili9341/stm32g4_xpt2046.h"
-#include "../actuators/internal_led/internal_led.h"
+#include "../../actuators/internal_led/internal_led.h"
 #include "settings_1.h"
 
 /* **************************************************** Private macros *************************************************** */
