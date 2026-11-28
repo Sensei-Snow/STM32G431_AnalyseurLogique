@@ -3,7 +3,7 @@
  * @file 				main.c
  * @author 				Arthur Retaillaud
  * @creation_date 		18/10/2026
- * @update_date			14/11/2026
+ * @update_date			28/11/2026
  * @brief				Fichier principal de code de notre projet sur carte Nucléo STM32G431KB.
  *******************************************************************************
 */
@@ -73,12 +73,20 @@ int main(void)
 	LOGS_info(MODULE_NAME, "Starting execution");
 
 	Program_t program;
-	Program_Init(&program, HAL_GetTick());
+	if (Program_Init(&program, HAL_GetTick()) == EXECUTION_ERROR)
+	{
+		LOGS_error(MODULE_NAME, "Program initialization failed");
+		INTERNAL_LED_blink(0, 300);
+	}
 
 	while(true) {
 		uint32_t ms_now = HAL_GetTick();
 
-		Program_Update(&program, ms_now);
+		if (Program_Update(&program, ms_now) == EXECUTION_ERROR)
+		{
+			LOGS_error(MODULE_NAME, "Program update failed");
+			INTERNAL_LED_blink(0, 300);
+		}
 	}
 
 	LOGS_info(MODULE_NAME, "Execution finished");
