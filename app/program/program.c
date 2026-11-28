@@ -25,6 +25,7 @@
 #include "../display/screens/settings_screen/settings_screen.h"
 #include "../sensors/buttons/buttons.h"
 #include "../actuators/internal_led/internal_led.h"
+#include "home_menu.h"
 
 /* ******************************************************* Includes ****************************************************** */
 #define MODULE_NAME		"PROGRAM"
@@ -122,6 +123,12 @@ Execution_State Program_Init(Program_t *program, uint32_t now_ms)
     }
 }
 
+/**
+ * @README
+ * Certains des états de cette machine à états ont vu leur logique être déportée vers des sous-machines à états dédiées
+ * Voici les états concernés :
+ * - STATE_HOMESCREEN_MENU : Initialisation du menu d'accueil
+ */
 
 Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 {
@@ -264,48 +271,23 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
         case STATE_HOMESCREEN_MENU:
 			if (entered)
 			{
-				LOGS_info(MODULE_NAME, "First loop in STATE_HOMESCREEN_MENU");
+				LOGS_info(MODULE_NAME, "Entering STATE_HOMESCREEN_MENU");
 
 				INTERNAL_LED_set(false);
 
-				draw_home_screen_menu();
+				if (HomeMenu_Init(program, now_ms) == EXECUTION_ERROR)
+				{
+					LOGS_error(MODULE_NAME, "Failed to initialize home menu");
+					INTERNAL_LED_blink(0, 300);
+					return EXECUTION_ERROR;
+				}
 			}
 
-			if (XPT2046_getCoordinates(&x, &y, XPT2046_COORDINATE_RAW))
+			if (HomeMenu_Update(program, now_ms) == EXECUTION_ERROR)
 			{
-				if (x > 3375 && x < 3500 && y > 3500 && y < 3800)
-				{
-					LOGS_info(MODULE_NAME, "Cross button pressed");
-					if (SM_SetState(&program->program_sm, STATE_HOMESCREEN_INITIAL, now_ms) == EXECUTION_ERROR)
-					{
-						LOGS_error(MODULE_NAME, "Failed to set state to STATE_HOMESCREEN_INITIAL");
-						INTERNAL_LED_blink(0, 300);
-						return EXECUTION_ERROR;
-					}
-					INTERNAL_LED_set(true);
-				}
-				else if (x > 2600 && x < 3050 && y > 2250 && y < 3750)
-				{
-					LOGS_info(MODULE_NAME, "Settings button pressed");
-					if (SM_SetState(&program->program_sm, STATE_SETTINGSSCREEN_PAGE1, now_ms) == EXECUTION_ERROR)
-					{
-						LOGS_error(MODULE_NAME, "Failed to set state to STATE_SETTINGSSCREEN_PAGE1");
-						INTERNAL_LED_blink(0, 300);
-						return EXECUTION_ERROR;
-					}
-					INTERNAL_LED_set(true);
-				}
-				else if (x > 2000 && x < 2450 && y > 2250 && y < 3750)
-				{
-					LOGS_info(MODULE_NAME, "Infos button pressed");
-					if (SM_SetState(&program->program_sm, STATE_INFOSCREEN, now_ms) == EXECUTION_ERROR)
-					{
-						LOGS_error(MODULE_NAME, "Failed to set state to STATE_INFOSCREEN");
-						INTERNAL_LED_blink(0, 300);
-						return EXECUTION_ERROR;
-					}
-					INTERNAL_LED_set(true);
-				}
+				LOGS_error(MODULE_NAME, "Home menu update failed");
+				INTERNAL_LED_blink(0, 300);
+				return EXECUTION_ERROR;
 			}
 
 			break;

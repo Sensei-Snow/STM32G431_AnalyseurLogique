@@ -3,7 +3,7 @@
  * @file 				program.h
  * @author 				Arthur Retaillaud
  * @creation_date 		15/11/2026
- * @update_date			26/11/2026
+ * @update_date			28/11/2026
  * @see					program.c
  * @brief				Fichier d'en-tête pour l'implémentation des fonctionnalités liées au programme principal.
  *******************************************************************************
@@ -25,15 +25,21 @@
  */
 typedef enum
 {
+    // Initialisation
     STATE_INIT,
+    // Démarrage
     STATE_STARTSCREEN,
+    // Écran d'accueil
     STATE_HOMESCREEN_INITIAL,
     STATE_HOMESCREEN_MENU,
-	STATE_INFOSCREEN,
+    // Écran d'informations
+	STATE_INFOSCREEN,                   // /!\ La logique de cet état est déportée vers une sous-machine à états dédiée
+    // Écrans de paramètres
 	STATE_SETTINGSSCREEN_PAGE1,
 	STATE_SETTINGSSCREEN_PAGE2_UART,
 	STATE_SETTINGSSCREEN_PAGE2_I2C,
 	STATE_SETTINGSSCREEN_PAGE2_SPI,
+    // Fin
 	STATE_DONE,
 	STATE_WARNING,
     STATE_ERROR
@@ -45,12 +51,18 @@ typedef enum
  */
 typedef struct
 {
+    // Machines à états du programme principal
     StateMachine_t program_sm;
+    StateMachine_t menu_sm;
+
+    // Variables pour le protocole et les voies
     Protocol protocol;
     All_Signal channel1;
     All_Signal channel2;
     All_Signal channel3;
     All_Signal channel4;
+
+    // Variables pour l'usage des signaux
     bool RX_used;
     bool TX_used;
     bool SDA_used;
