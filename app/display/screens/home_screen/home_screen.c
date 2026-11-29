@@ -29,7 +29,9 @@
 #include "../images/image_information.h"
 
 /* **************************************************** Private macros *************************************************** */
-#define MODULE_NAME		"HOME_SCREEN"
+#define CHANNEL_NUMBER			4
+
+#define MODULE_NAME				"HOME_SCREEN"
 
 /* ************************************************ Private type definition ********************************************** */
 
@@ -109,8 +111,8 @@ void draw_home_screen_ok(Program_t *program)
 	}
 
 	// Texte des paramètres - Voies
-	const char *channel_str[4];
-	for (int i = 0; i < 4; i++)
+	const char *channel_str[CHANNEL_NUMBER];
+	for (int i = 0; i < CHANNEL_NUMBER; i++)
 	{
 		switch((i == 0 ? program->channel1 : (i == 1 ? program->channel2 : (i == 2 ? program->channel3 : program->channel4))))
 		{
