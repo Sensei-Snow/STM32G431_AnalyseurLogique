@@ -56,6 +56,7 @@ typedef struct
     StateMachine_t menu_sm;
     StateMachine_t settings_1_sm;
     StateMachine_t settings_uart_sm;
+    StateMachine_t settings_i2c_sm;
 
     // Variables pour le protocole et les voies
     Protocol protocol;
@@ -89,6 +90,14 @@ void reset_program(Program_t *program);
  * @param		signal : Signal à affecter à la voie (RX ou TX)
  */
 void set_channel_uart(Program_t *program, int channel, int signal);
+
+/**
+ * @brief		Définis le signal d'une voie et supprime ce signal des autres voies pour le protocole I2C
+ * @param		program : Pointeur vers la structure du programme
+ * @param		channel : Numéro de la voie (1 à 4)
+ * @param		signal : Signal à affecter à la voie (SDA ou SCL)
+ */
+void set_channel_i2c(Program_t *program, int channel, int signal);
 
 /**
  * @brief		Initialisation de la machine à états du programme principal

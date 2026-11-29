@@ -55,3 +55,20 @@ void settings_screen_page2_set_rx_visual(uint8_t channel_rx);
  * @param       channel_tx	: Numéro du canal à définir comme TX (1 à 4)
  */
 void settings_screen_page2_set_tx_visual(uint8_t channel_tx);
+
+/**
+ * @brief		Affiche la page 2 de l'écran de paramètres pour le protocole I2C
+ */
+void draw_settings_screen_page2_i2c(void);
+
+/**
+ * @brief		Définis visuellement le canal comme SDA sur la page 2 de l'écran de paramètres
+ * @param       channel_sda	: Numéro du canal à définir comme SDA (1 à 4)
+ */
+void settings_screen_page2_set_sda_visual(uint8_t channel_sda);
+
+/**
+ * @brief		Définis visuellement le canal comme SCL sur la page 2 de l'écran de paramètres
+ * @param       channel_scl	: Numéro du canal à définir comme SCL (1 à 4)
+ */
+void settings_screen_page2_set_scl_visual(uint8_t channel_scl);

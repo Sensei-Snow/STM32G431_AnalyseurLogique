@@ -28,6 +28,7 @@
 #include "home_menu/home_menu.h"
 #include "settings_1/settings_1.h"
 #include "settings_2_uart/settings_2_uart.h"
+#include "settings_2_i2c/settings_2_i2c.h"
 
 /* ******************************************************* Includes ****************************************************** */
 #define MODULE_NAME		"PROGRAM"
@@ -86,6 +87,32 @@ void set_channel_uart(Program_t *program, int channel, int signal)
         program->TX_used = true;
 }
 
+void set_channel_i2c(Program_t *program, int channel, int signal)
+{
+    All_Signal *channels[] = {
+        &program->channel1,
+        &program->channel2,
+        &program->channel3,
+        &program->channel4
+    };
+
+    // Affecte le signal au canal choisi
+    *channels[channel - 1] = signal;
+
+    // Supprime ce signal des autres canaux
+    for (int i = 0; i < 4; i++)
+    {
+        if (i != channel - 1 && *channels[i] == signal)
+            *channels[i] = NO_SIGNAL;
+    }
+
+    // Met à jour le statut correspondant
+    if (signal == SDA)
+        program->SDA_used = true;
+    else if (signal == SCL)
+        program->SCL_used = true;
+}
+
 Execution_State Program_Init(Program_t *program, uint32_t now_ms)
 {
     if (program == NULL)
@@ -120,6 +147,7 @@ Execution_State Program_Init(Program_t *program, uint32_t now_ms)
  * - STATE_HOMESCREEN_MENU : gestion du menu de l'écran d'accueil
  * - STATE_SETTINGSSCREEN_PAGE1 : Gestion de la page 1 de l'écran de paramètres
  * - STATE_SETTINGSSCREEN_PAGE2_UART : Gestion de la page 2 de l'écran de paramètres pour le protocole UART
+ * - STATE_SETTINGSSCREEN_PAGE2_I2C : Gestion de la page 2 de l'écran de paramètres pour le protocole I2C
  */
 
 Execution_State Program_Update(Program_t *program, uint32_t now_ms)
@@ -353,6 +381,30 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 			if (Settings_2_UART_Update(program, now_ms) == EXECUTION_ERROR)
 			{
 				LOGS_error(MODULE_NAME, "Settings screen page 2 for UART protocol update failed");
+				INTERNAL_LED_blink(0, 300);
+				return EXECUTION_ERROR;
+			}
+
+			break;
+
+		case STATE_SETTINGSSCREEN_PAGE2_I2C:
+			if (entered)
+			{
+				LOGS_info(MODULE_NAME, "First loop in STATE_SETTINGSSCREEN_PAGE2_I2C");
+
+				INTERNAL_LED_set(false);
+
+				if (Settings_2_I2C_Init(program, now_ms) == EXECUTION_ERROR)
+				{
+					LOGS_error(MODULE_NAME, "Settings screen page 2 for I2C protocol initialization failed");
+					INTERNAL_LED_blink(0, 300);
+					return EXECUTION_ERROR;
+				}
+			}
+
+			if (Settings_2_I2C_Update(program, now_ms) == EXECUTION_ERROR)
+			{
+				LOGS_error(MODULE_NAME, "Settings screen page 2 for I2C protocol update failed");
 				INTERNAL_LED_blink(0, 300);
 				return EXECUTION_ERROR;
 			}
