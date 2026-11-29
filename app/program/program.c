@@ -61,7 +61,7 @@ void reset_program(Program_t *program)
 	program->CS_used = false;
 }
 
-void set_channel_uart(Program_t *program, int channel, int signal)
+void set_channel_uart_i2c(Program_t *program, int channel, int signal)
 {
     All_Signal *channels[] = {
         &program->channel1,
@@ -85,32 +85,10 @@ void set_channel_uart(Program_t *program, int channel, int signal)
         program->RX_used = true;
     else if (signal == TX)
         program->TX_used = true;
-}
-
-void set_channel_i2c(Program_t *program, int channel, int signal)
-{
-    All_Signal *channels[] = {
-        &program->channel1,
-        &program->channel2,
-        &program->channel3,
-        &program->channel4
-    };
-
-    // Affecte le signal au canal choisi
-    *channels[channel - 1] = signal;
-
-    // Supprime ce signal des autres canaux
-    for (int i = 0; i < 4; i++)
-    {
-        if (i != channel - 1 && *channels[i] == signal)
-            *channels[i] = NO_SIGNAL;
-    }
-
-    // Met à jour le statut correspondant
-    if (signal == SDA)
-        program->SDA_used = true;
-    else if (signal == SCL)
-        program->SCL_used = true;
+	else if (signal == SDA)
+		program->SDA_used = true;
+	else if (signal == SCL)
+		program->SCL_used = true;
 }
 
 Execution_State Program_Init(Program_t *program, uint32_t now_ms)

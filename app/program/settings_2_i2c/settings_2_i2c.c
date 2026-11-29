@@ -133,7 +133,7 @@ Execution_State Settings_2_I2C_Update(Program_t *program, uint32_t now_ms)
 					if(program->channel1 != SDA)
 					{
 						LOGS_info(MODULE_NAME, "Setting channel 1 to SDA");
-						set_channel_i2c(program, 1, SDA);
+						set_channel_uart_i2c(program, 1, SDA);
 						settings_screen_page2_set_sda_visual(1);
 					}
 				}
@@ -143,7 +143,7 @@ Execution_State Settings_2_I2C_Update(Program_t *program, uint32_t now_ms)
 					if(program->channel1 != SDA)
 					{
 						LOGS_info(MODULE_NAME, "Setting channel 1 to SCL");
-						set_channel_i2c(program, 1, SCL);	
+						set_channel_uart_i2c(program, 1, SCL);	
 						settings_screen_page2_set_scl_visual(1);
 					}
 				}
@@ -153,7 +153,7 @@ Execution_State Settings_2_I2C_Update(Program_t *program, uint32_t now_ms)
 					if(program->channel2 != SCL)
 					{
 						LOGS_info(MODULE_NAME, "Setting channel 2 to SDA");
-						set_channel_i2c(program, 2, SDA);
+						set_channel_uart_i2c(program, 2, SDA);
 						settings_screen_page2_set_sda_visual(2);
 					}
 				}
@@ -163,7 +163,7 @@ Execution_State Settings_2_I2C_Update(Program_t *program, uint32_t now_ms)
 					if(program->channel2 != SDA)
 					{
 						LOGS_info(MODULE_NAME, "Setting channel 2 to SCL");
-						set_channel_i2c(program, 2, SCL);	
+						set_channel_uart_i2c(program, 2, SCL);	
 						settings_screen_page2_set_scl_visual(2);
 					}
 				}
@@ -173,7 +173,7 @@ Execution_State Settings_2_I2C_Update(Program_t *program, uint32_t now_ms)
 					if(program->channel3 != SCL)
 					{
 						LOGS_info(MODULE_NAME, "Setting channel 3 to SDA");
-						set_channel_i2c(program, 3, SDA);	
+						set_channel_uart_i2c(program, 3, SDA);	
 						settings_screen_page2_set_sda_visual(3);
 					}
 				}
@@ -183,7 +183,7 @@ Execution_State Settings_2_I2C_Update(Program_t *program, uint32_t now_ms)
 					if(program->channel3 != SDA)
 					{
 						LOGS_info(MODULE_NAME, "Setting channel 3 to SCL");
-						set_channel_i2c(program, 3, SCL);	
+						set_channel_uart_i2c(program, 3, SCL);	
 						settings_screen_page2_set_scl_visual(3);
 					}
 				}
@@ -193,7 +193,7 @@ Execution_State Settings_2_I2C_Update(Program_t *program, uint32_t now_ms)
 					if(program->channel4 != SCL)
 					{
 						LOGS_info(MODULE_NAME, "Setting channel 4 to SDA");
-						set_channel_i2c(program, 4, SDA);	
+						set_channel_uart_i2c(program, 4, SDA);	
 						settings_screen_page2_set_sda_visual(4);
 					}
 				}
@@ -203,7 +203,7 @@ Execution_State Settings_2_I2C_Update(Program_t *program, uint32_t now_ms)
 					if(program->channel4 != SDA)
 					{
 						LOGS_info(MODULE_NAME, "Setting channel 4 to SCL");
-						set_channel_i2c(program, 4, SCL);
+						set_channel_uart_i2c(program, 4, SCL);
 						settings_screen_page2_set_scl_visual(4);
 					}
 				}

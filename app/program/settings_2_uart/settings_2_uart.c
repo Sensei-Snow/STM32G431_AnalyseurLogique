@@ -133,7 +133,7 @@ Execution_State Settings_2_UART_Update(Program_t *program, uint32_t now_ms)
 					if(program->channel1 != TX)
 					{
 						LOGS_info(MODULE_NAME, "Setting channel 1 to RX");
-						set_channel_uart(program, 1, RX);
+						set_channel_uart_i2c(program, 1, RX);
 						settings_screen_page2_set_rx_visual(1);
 					}
 				}
@@ -143,7 +143,7 @@ Execution_State Settings_2_UART_Update(Program_t *program, uint32_t now_ms)
 					if(program->channel1 != RX)
 					{
 						LOGS_info(MODULE_NAME, "Setting channel 1 to TX");
-						set_channel_uart(program, 1, TX);	
+						set_channel_uart_i2c(program, 1, TX);	
 						settings_screen_page2_set_tx_visual(1);
 					}
 				}
@@ -153,7 +153,7 @@ Execution_State Settings_2_UART_Update(Program_t *program, uint32_t now_ms)
 					if(program->channel2 != TX)
 					{
 						LOGS_info(MODULE_NAME, "Setting channel 2 to RX");
-						set_channel_uart(program, 2, RX);
+						set_channel_uart_i2c(program, 2, RX);
 						settings_screen_page2_set_rx_visual(2);
 					}
 				}
@@ -163,7 +163,7 @@ Execution_State Settings_2_UART_Update(Program_t *program, uint32_t now_ms)
 					if(program->channel2 != RX)
 					{
 						LOGS_info(MODULE_NAME, "Setting channel 2 to TX");
-						set_channel_uart(program, 2, TX);	
+						set_channel_uart_i2c(program, 2, TX);	
 						settings_screen_page2_set_tx_visual(2);
 					}
 				}
@@ -173,7 +173,7 @@ Execution_State Settings_2_UART_Update(Program_t *program, uint32_t now_ms)
 					if(program->channel3 != TX)
 					{
 						LOGS_info(MODULE_NAME, "Setting channel 3 to RX");
-						set_channel_uart(program, 3, RX);	
+						set_channel_uart_i2c(program, 3, RX);	
 						settings_screen_page2_set_rx_visual(3);
 					}
 				}
@@ -183,7 +183,7 @@ Execution_State Settings_2_UART_Update(Program_t *program, uint32_t now_ms)
 					if(program->channel3 != RX)
 					{
 						LOGS_info(MODULE_NAME, "Setting channel 3 to TX");
-						set_channel_uart(program, 3, TX);	
+						set_channel_uart_i2c(program, 3, TX);	
 						settings_screen_page2_set_tx_visual(3);
 					}
 				}
@@ -193,7 +193,7 @@ Execution_State Settings_2_UART_Update(Program_t *program, uint32_t now_ms)
 					if(program->channel4 != TX)
 					{
 						LOGS_info(MODULE_NAME, "Setting channel 4 to RX");
-						set_channel_uart(program, 4, RX);	
+						set_channel_uart_i2c(program, 4, RX);	
 						settings_screen_page2_set_rx_visual(4);
 					}
 				}
@@ -203,7 +203,7 @@ Execution_State Settings_2_UART_Update(Program_t *program, uint32_t now_ms)
 					if(program->channel4 != RX)
 					{
 						LOGS_info(MODULE_NAME, "Setting channel 4 to TX");
-						set_channel_uart(program, 4, TX);
+						set_channel_uart_i2c(program, 4, TX);
 						settings_screen_page2_set_tx_visual(4);
 					}
 				}
