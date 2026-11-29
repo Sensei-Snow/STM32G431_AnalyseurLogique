@@ -37,7 +37,7 @@ typedef enum
     // Écrans de paramètres
 	STATE_SETTINGSSCREEN_PAGE1,         // /!\ La logique de cet état est déportée vers une sous-machine à états dédiée
 	STATE_SETTINGSSCREEN_PAGE2_UART,    // /!\ La logique de cet état est déportée vers une sous-machine à états dédiée
-	STATE_SETTINGSSCREEN_PAGE2_I2C,
+	STATE_SETTINGSSCREEN_PAGE2_I2C,     // /!\ La logique de cet état est déportée vers une sous-machine à états dédiée
 	STATE_SETTINGSSCREEN_PAGE2_SPI,
     // Fin
 	STATE_DONE,
