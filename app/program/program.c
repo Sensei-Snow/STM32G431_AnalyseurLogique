@@ -3,7 +3,7 @@
  * @file 				program.c
  * @author 				Arthur Retaillaud
  * @creation_date 		15/11/2026
- * @update_date			28/11/2026
+ * @update_date			29/11/2026
  * @see					program.h
  * @brief				Implémentation des fonctionnalités liées au programme principal.
  *******************************************************************************
@@ -239,7 +239,7 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 				else
 				{
 					LOGS_info(MODULE_NAME, "Settings complete");
-					draw_home_screen_ok();
+					draw_home_screen_ok(program);
 				}
 			}
 

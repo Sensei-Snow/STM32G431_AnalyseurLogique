@@ -3,17 +3,20 @@
  * @file 				home_screen.c
  * @author 				Arthur Retaillaud
  * @creation_date 		17/11/2026
- * @update_date			22/11/2026
+ * @update_date			29/11/2026
  * @see					home_screen.h
  * @brief				Implémentation des fonctionnalités liées à l'écran d'accueil
  *******************************************************************************
 */
 
 /* ******************************************************* Includes ****************************************************** */
+#include <stdio.h>
+
 #include "tft_ili9341/stm32g4_ili9341.h"
 #include "../../TFTILI9341_driver_v2/TFTILI9341_driver_v2.h"
 #include "home_screen.h"
 #include "../../../utils/logs/logs.h"
+#include "../../../program/program.h"
 #ifndef PROGMEM
 #define PROGMEM
 #endif
@@ -76,7 +79,7 @@ void draw_home_screen_incomplete_settings(void)
 	ILI9341_putImage_monochrome_v2(145, 84, 31, 31, image_error, ILI9341_COLOR_BLACK);
 }
 
-void draw_home_screen_ok(void)
+void draw_home_screen_ok(Program_t *program)
 {
 	LOGS_info(MODULE_NAME, "Drawing home_screen_ok");
 
@@ -87,15 +90,77 @@ void draw_home_screen_ok(void)
 	ILI9341_putImage_monochrome_v2(15, 12, 16, 16, image_menu, ILI9341_COLOR_BLACK);
 	ILI9341_putImage_monochrome_v2(5, 5, 33, 33, image_button, ILI9341_COLOR_BLACK);
 
+	// Texte des paramètres - Protocole
+	char protocol_str[20];
+	switch (program->protocol)
+	{
+		case UART:
+			snprintf(protocol_str, sizeof(protocol_str), "Protocole : UART");
+			break;
+		case I2C:
+			snprintf(protocol_str, sizeof(protocol_str), "Protocole : I2C");
+			break;
+		case SPI:
+			snprintf(protocol_str, sizeof(protocol_str), "Protocole : SPI");
+			break;
+		default:
+			snprintf(protocol_str, sizeof(protocol_str), "Protocole : Inconnu");
+			break;
+	}
+
+	// Texte des paramètres - Voies
+	const char *channel_str[4];
+	for (int i = 0; i < 4; i++)
+	{
+		switch((i == 0 ? program->channel1 : (i == 1 ? program->channel2 : (i == 2 ? program->channel3 : program->channel4))))
+		{
+			case RX:
+				channel_str[i] = "RX";
+				break;
+			case TX:
+				channel_str[i] = "TX";
+				break;
+			case SDA:
+				channel_str[i] = "SDA";
+				break;
+			case SCL:
+				channel_str[i] = "SCL";
+				break;
+			case SCLK:
+				channel_str[i] = "SCLK";
+				break;
+			case MISO:
+				channel_str[i] = "MISO";
+				break;
+			case MOSI:
+				channel_str[i] = "MOSI";
+				break;
+			case CS:
+				channel_str[i] = "CS";
+				break;
+			default:
+				channel_str[i] = "Inutilisee";
+				break;
+		}
+	}
+	char channel1_str[32];
+	char channel2_str[32];
+	char channel3_str[32];
+	char channel4_str[32];
+	snprintf(channel1_str, sizeof(channel1_str), "Voie 1 : %s", channel_str[0]);
+	snprintf(channel2_str, sizeof(channel2_str), "Voie 2 : %s", channel_str[1]);
+	snprintf(channel3_str, sizeof(channel3_str), "Voie 3 : %s", channel_str[2]);
+	snprintf(channel4_str, sizeof(channel4_str), "Voie 4 : %s", channel_str[3]);
+
 	// Texte
-	ILI9341_PutCentered(160, 46, "Protocole :", &Font_11x18, ILI9341_COLOR_BLACK, ILI9341_COLOR_WHITE);
-	ILI9341_PutCentered(160, 115, "Voie 1 :", &Font_11x18, ILI9341_COLOR_BLACK, ILI9341_COLOR_WHITE);
-	ILI9341_PutCentered(160, 145, "Voie 2 :", &Font_11x18, ILI9341_COLOR_BLACK, ILI9341_COLOR_WHITE);
-	ILI9341_PutCentered(160, 175, "Voie 3 :", &Font_11x18, ILI9341_COLOR_BLACK, ILI9341_COLOR_WHITE);
-	ILI9341_PutCentered(160, 205, "Voie 4 :", &Font_11x18, ILI9341_COLOR_BLACK, ILI9341_COLOR_WHITE);
+	ILI9341_PutCentered(160, 85, protocol_str, &Font_11x18, ILI9341_COLOR_BLACK, ILI9341_COLOR_WHITE);
+	ILI9341_PutCentered(160, 115, channel1_str, &Font_11x18, ILI9341_COLOR_BLACK, ILI9341_COLOR_WHITE);
+	ILI9341_PutCentered(160, 145, channel2_str, &Font_11x18, ILI9341_COLOR_BLACK, ILI9341_COLOR_WHITE);
+	ILI9341_PutCentered(160, 175, channel3_str, &Font_11x18, ILI9341_COLOR_BLACK, ILI9341_COLOR_WHITE);
+	ILI9341_PutCentered(160, 205, channel4_str, &Font_11x18, ILI9341_COLOR_BLACK, ILI9341_COLOR_WHITE);
 
 	// Icône de succès
-	ILI9341_putImage_monochrome_v2(145, 45, 31, 31, image_smile, ILI9341_COLOR_BLACK);
+	ILI9341_putImage_monochrome_v2(145, 46, 31, 31, image_smile, ILI9341_COLOR_BLACK);
 }
 
 void draw_home_screen_menu(void)
