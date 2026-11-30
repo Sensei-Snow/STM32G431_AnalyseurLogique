@@ -63,10 +63,6 @@ bool BUTTON_startstop_read(void)
 {
 	bool state = !HAL_GPIO_ReadPin(GPIO_BUTTON_STARTSTOP, PIN_BUTTON_STARTSTOP);
 
-	char buffer_logtext_read[32];
-	snprintf(buffer_logtext_read, sizeof(buffer_logtext_read), "State read is : %u", (unsigned int)state);
-	LOGS_info(MODULE_NAME, buffer_logtext_read);
-
 	return state;
 }
 
