@@ -61,7 +61,6 @@ Execution_State BUTTONS_init(void)
 
 bool BUTTON_startstop_read(void)
 {
-	LOGS_info(MODULE_NAME, "Reading state of start/stop button");
 	bool state = !HAL_GPIO_ReadPin(GPIO_BUTTON_STARTSTOP, PIN_BUTTON_STARTSTOP);
 
 	char buffer_logtext_read[32];
