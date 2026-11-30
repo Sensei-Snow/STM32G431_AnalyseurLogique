@@ -26,6 +26,7 @@
 #include "../sensors/buttons/buttons.h"
 #include "../actuators/internal_led/internal_led.h"
 #include "home_menu/home_menu.h"
+#include "home_initial/home_initial.h"
 #include "settings_1/settings_1.h"
 #include "settings_2_uart/settings_2_uart.h"
 #include "settings_2_i2c/settings_2_i2c.h"
@@ -44,7 +45,7 @@
 /* ********************************************** Private functions definitions ****************************************** */
 
 /* ********************************************** Public functions definitions ******************************************* */
-void reset_program(Program_t *program)
+void reset_program_channels(Program_t *program)
 {
 	program->channel1 = NO_SIGNAL;
 	program->channel2 = NO_SIGNAL;
@@ -59,6 +60,10 @@ void reset_program(Program_t *program)
 	program->MISO_used = false;
 	program->MOSI_used = false;
 	program->CS_used = false;
+
+	program->uart_settings_ok = false;
+	program->i2c_settings_ok = false;
+	program->spi_settings_ok = false;
 }
 
 void set_channel_uart_i2c(Program_t *program, int channel, int signal)
@@ -100,10 +105,7 @@ Execution_State Program_Init(Program_t *program, uint32_t now_ms)
     }
 
     program->protocol = NO_PROTOCOL;
-    program->channel1 = NO_SIGNAL;
-    program->channel2 = NO_SIGNAL;
-    program->channel3 = NO_SIGNAL;
-    program->channel4 = NO_SIGNAL;
+    reset_program_channels(program);
 
     LOGS_info(MODULE_NAME, "Initialization of program's state machine");
     if (SM_Init(&program->program_sm, STATE_INIT, now_ms) == EXECUTION_OK)
@@ -217,51 +219,19 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 
 				INTERNAL_LED_set(false);
 
-				if (program->protocol == NO_PROTOCOL)
+				if (HomeInitial_Init(program, now_ms) == EXECUTION_ERROR)
 				{
-					LOGS_info(MODULE_NAME, "No protocol selected");
-					draw_home_screen_initial();
-				}
-				else if (program->channel1 == NO_SIGNAL && program->channel2 == NO_SIGNAL && program->channel3 == NO_SIGNAL && program->channel4 == NO_SIGNAL)
-				{
-					LOGS_info(MODULE_NAME, "No signals selected");
-					draw_home_screen_incomplete_settings();
-				}
-				else if (program->protocol == UART && (program->RX_used == false || program->TX_used == false))
-				{
-					LOGS_info(MODULE_NAME, "Incomplete UART settings");
-					draw_home_screen_incomplete_settings();
-				}
-				else if (program->protocol == I2C && (program->SDA_used == false || program->SCL_used == false))
-				{
-					LOGS_info(MODULE_NAME, "Incomplete I2C settings");
-					draw_home_screen_incomplete_settings();
-				}
-				else if (program->protocol == SPI && (program->SCLK_used == false || program->MISO_used == false || program->MOSI_used == false || program->CS_used == false))
-				{
-					LOGS_info(MODULE_NAME, "Incomplete SPI settings");
-					draw_home_screen_incomplete_settings();
-				}
-				else
-				{
-					LOGS_info(MODULE_NAME, "Settings complete");
-					draw_home_screen_ok(program);
+					LOGS_error(MODULE_NAME, "Failed to initialize home initial");
+					INTERNAL_LED_blink(0, 300);
+					return EXECUTION_ERROR;
 				}
 			}
 
-			if (XPT2046_getCoordinates(&x, &y, XPT2046_COORDINATE_RAW))
+			if (HomeInitial_Update(program, now_ms) == EXECUTION_ERROR)
 			{
-				if (x > 3375 && x < 3500 && y > 3500 && y < 3800)
-				{
-					LOGS_info(MODULE_NAME, "Menu button pressed");
-					if (SM_SetState(&program->program_sm, STATE_HOMESCREEN_MENU, now_ms) == EXECUTION_ERROR)
-					{
-						LOGS_error(MODULE_NAME, "Failed to set state to STATE_HOMESCREEN_MENU");
-						INTERNAL_LED_blink(0, 300);
-						return EXECUTION_ERROR;
-					}
-					INTERNAL_LED_set(true);
-				}
+				LOGS_error(MODULE_NAME, "Home initial update failed");
+				INTERNAL_LED_blink(0, 300);
+				return EXECUTION_ERROR;
 			}
 
 			break;
@@ -385,6 +355,16 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 				LOGS_error(MODULE_NAME, "Settings screen page 2 for I2C protocol update failed");
 				INTERNAL_LED_blink(0, 300);
 				return EXECUTION_ERROR;
+			}
+
+			break;
+
+		case STATE_GETTINGDATA_UART:
+			if (entered)
+			{
+				LOGS_info(MODULE_NAME, "First loop in STATE_GETTINGDATA_UART");
+				
+				INTERNAL_LED_set(false);
 			}
 
 			break;

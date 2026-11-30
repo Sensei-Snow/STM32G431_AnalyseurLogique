@@ -39,6 +39,10 @@ typedef enum
 	STATE_SETTINGSSCREEN_PAGE2_UART,    // /!\ La logique de cet état est déportée vers une sous-machine à états dédiée
 	STATE_SETTINGSSCREEN_PAGE2_I2C,     // /!\ La logique de cet état est déportée vers une sous-machine à états dédiée
 	STATE_SETTINGSSCREEN_PAGE2_SPI,
+    // Obtention des données du protocole sélectionné
+    STATE_GETTINGDATA_UART,
+    STATE_GETTINGDATA_I2C,
+    STATE_GETTINGDATA_SPI,
     // Fin
 	STATE_DONE,
 	STATE_WARNING,
@@ -57,6 +61,7 @@ typedef struct
     StateMachine_t settings_1_sm;
     StateMachine_t settings_uart_sm;
     StateMachine_t settings_i2c_sm;
+    StateMachine_t initial_sm;
 
     // Variables pour le protocole et les voies
     Protocol protocol;
@@ -74,6 +79,12 @@ typedef struct
     bool MISO_used;
     bool MOSI_used;
     bool CS_used;
+
+    // Variables pour les paramètres ok
+    bool uart_settings_ok;
+    bool i2c_settings_ok;
+    bool spi_settings_ok;
+
 } Program_t;
 
 /* *********************************************** Public functions declarations ***************************************** */
@@ -81,7 +92,7 @@ typedef struct
  * @brief		Réinitialisation de la structure du programme pour les voies et l'usage des sigaux
  * @param		program : Pointeur vers la structure du programme
  */
-void reset_program(Program_t *program);
+void reset_program_channels(Program_t *program);
 
 /**
  * @brief		Définis le signal d'une voie et supprime ce signal des autres voies pour le protocole UART et I2C
