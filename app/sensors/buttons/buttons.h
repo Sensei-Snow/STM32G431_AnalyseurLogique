@@ -38,13 +38,20 @@ typedef enum
 Execution_State BUTTONS_init(void);
 
 /**
- * @brief		Lecture de la pression sur un bouton
+ * @brief		Lecture de la pression sur le bouton start/stop
  * @return		true si le bouton est appuyé et false dans le cas inverse
  */
 bool BUTTON_startstop_read(void);
 
 /**
+ * @brief		Lecture de la pression sur un bouton next page
+ * @return		true si le bouton est appuyé et false dans le cas inverse
+ */
+bool BUTTON_nextpage_read(void);
+
+/**
  * @brief		Lecture de l'état d'un bouton
  * @param		button_startstop_event : Pointeur vers la variable qui contient l'état du bouton
+ * @param		button_nextpage_event : Pointeur vers la variable qui contient l'état du bouton next page
  */
-void BUTTONS_update(button_e *button_startstop_event);
+void BUTTONS_update(button_e *button_startstop_event, button_e *button_nextpage_event);
