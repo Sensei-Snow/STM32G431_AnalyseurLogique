@@ -53,3 +53,5 @@ Release/
 # Personnal files
 temp.txt
 documentation/doxygen
+.pio
+.vscode
