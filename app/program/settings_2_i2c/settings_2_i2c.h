@@ -28,7 +28,7 @@ typedef enum
     STATE_SETTINGS_2_I2C_INIT,
     STATE_SETTINGS_2_I2C_ACTIVE
 
-} Settings_2_I2C_State_t;
+} Settings_2_I2C_State_e;
 
 /* *********************************************** Public functions declarations ***************************************** */
 /**

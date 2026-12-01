@@ -28,7 +28,7 @@ typedef enum
     STATE_MENU_INIT,
     STATE_MENU_ACTIVE
 
-} HomeMenuState_t;
+} HomeMenuState_e;
 
 /* *********************************************** Public functions declarations ***************************************** */
 /**

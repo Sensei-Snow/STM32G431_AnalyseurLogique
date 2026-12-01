@@ -28,7 +28,7 @@ typedef enum
     STATE_SETTINGS_1_INIT,
     STATE_SETTINGS_1_ACTIVE
 
-} Settings_1_State_t;
+} Settings_1_State_e;
 
 /* *********************************************** Public functions declarations ***************************************** */
 /**

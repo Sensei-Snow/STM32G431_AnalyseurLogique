@@ -28,7 +28,7 @@ typedef enum
     STATE_INITIAL_INIT,
     STATE_INITIAL_ACTIVE
 
-} HomeInitialState_t;
+} HomeInitialState_e;
 
 /* *********************************************** Public functions declarations ***************************************** */
 /**

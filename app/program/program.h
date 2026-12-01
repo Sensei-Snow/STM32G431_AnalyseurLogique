@@ -48,7 +48,7 @@ typedef enum
 	STATE_WARNING,
     STATE_ERROR
 
-} ProgramState_t;
+} ProgramState_e;
 
 /**
  * @brief		Structure contenant les variables nécéssaires par la machine à états du programme principal
