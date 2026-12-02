@@ -144,6 +144,12 @@ Execution_State HomeInitial_Update(Program_t *program, uint32_t now_ms)
 				{
 					LOGS_info(MODULE_NAME, "Starting SPI communication");
 				}
+				else
+				{
+					char buffer_logtext[100];
+					snprintf(buffer_logtext, sizeof(buffer_logtext), "Incomplete settings for selected protocol: %d", program->protocol);
+					LOGS_info(MODULE_NAME, buffer_logtext);
+				}
 			}
 
             break;
