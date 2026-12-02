@@ -14,7 +14,7 @@
 /* **************************************************** Private macros *************************************************** */
 #define UART_TX_PIN 2
 #define UART_BAUDRATE 9600
-#define TRANSMIT_PERIOD 500
+#define TRANSMIT_PERIOD 5000
 
 /* ************************************************ Private type definition ********************************************** */
 
