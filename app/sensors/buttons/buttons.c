@@ -34,13 +34,13 @@
 void BUTTONS_process_ms(void);
 
 /* ************************************************** Private variables ************************************************** */
-static volatile uint32_t t = 0;
+static volatile uint32_t time_buttons_process = 0;
 
 /* ********************************************** Private functions definitions ****************************************** */
 void BUTTONS_process_ms(void)
 {
-	if(t)
-		t--;
+	if(time_buttons_process)
+		time_buttons_process--;
 }
 
 /* ********************************************** Public functions definitions ******************************************* */
@@ -84,9 +84,9 @@ void BUTTONS_update(button_e *button_startstop_event, button_e *button_nextpage_
 	*button_startstop_event = BUTTON_NO_EVENT;
 	*button_nextpage_event = BUTTON_NO_EVENT;
 
-	if(!t)
+	if(!time_buttons_process)
 	{
-		t = 10;
+		time_buttons_process = 10;
 		bool current_button_startstop = !HAL_GPIO_ReadPin(GPIO_BUTTON_STARTSTOP, PIN_BUTTON_STARTSTOP);
 		bool current_button_nextpage = !HAL_GPIO_ReadPin(GPIO_BUTTON_NEXTPAGE, PIN_BUTTON_NEXTPAGE);
 

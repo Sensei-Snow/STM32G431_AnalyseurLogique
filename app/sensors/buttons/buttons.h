@@ -28,6 +28,7 @@ typedef enum
 	BUTTON_NO_EVENT,
 	BUTTON_PRESS_EVENT,
 	BUTTON_RELEASE_EVENT
+	
 }button_e;
 
 /* *********************************************** Public functions declarations ***************************************** */
