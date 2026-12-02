@@ -24,6 +24,8 @@
 #include "../display/screens/infos_screen/infos_screen.h"
 #include "../display/screens/settings_screen/settings_screen.h"
 #include "../sensors/buttons/buttons.h"
+#include "../sensors/get_data_channels/get_data_channels.h"
+#include "../signals/UART/get_uart.h"
 #include "../actuators/internal_led/internal_led.h"
 #include "home_menu/home_menu.h"
 #include "home_initial/home_initial.h"
@@ -360,11 +362,40 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 			break;
 
 		case STATE_GETTINGDATA_UART:
+			get_uart_e uart_channel_1_event;
+
 			if (entered)
 			{
 				LOGS_info(MODULE_NAME, "First loop in STATE_GETTINGDATA_UART");
 				
 				INTERNAL_LED_set(false);
+
+				get_data_channels_init(); // TODO: Vérifier si cette chose est vraiment utile
+			}
+
+			// if (get_data_channel_1())
+			// {
+			// 	LOGS_info(MODULE_NAME, "Data received on channel 1");
+			// }
+
+			while (true)
+			{
+				GET_UART_update(&uart_channel_1_event);
+
+				switch (uart_channel_1_event)
+				{
+					case UART_1_EVENT:
+						LOGS_info(MODULE_NAME, "UART HIGH");
+						break;
+
+					case UART_0_EVENT:
+						LOGS_info(MODULE_NAME, "UART LOW");
+						break;
+
+					case UART_NO_EVENT:
+					default:
+						break;
+				}
 			}
 
 			break;
