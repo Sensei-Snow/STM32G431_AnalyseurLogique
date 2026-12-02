@@ -46,8 +46,9 @@ void BUTTONS_process_ms(void)
 /* ********************************************** Public functions definitions ******************************************* */
 Execution_State BUTTONS_init(void)
 {
-	LOGS_info(MODULE_NAME, "Setting GPIO configuration");
+	LOGS_info(MODULE_NAME, "Setting GPIO configuration for button start/stop");
 	BSP_GPIO_pin_config(GPIO_BUTTON_STARTSTOP, PIN_BUTTON_STARTSTOP, GPIO_MODE_INPUT, GPIO_PULLUP, GPIO_SPEED_FREQ_HIGH, GPIO_NO_AF);
+	LOGS_info(MODULE_NAME, "Setting GPIO configuration for button next page");
 	BSP_GPIO_pin_config(GPIO_BUTTON_NEXTPAGE, PIN_BUTTON_NEXTPAGE, GPIO_MODE_INPUT, GPIO_PULLUP, GPIO_SPEED_FREQ_HIGH, GPIO_NO_AF);
 
 	LOGS_info(MODULE_NAME, "Adding callback function");
