@@ -3,7 +3,7 @@
  * @file 				get_data_channels.c
  * @author 				Arthur Retaillaud
  * @creation_date 		02/12/2026
- * @update_date			02/12/2026
+ * @update_date			03/12/2026
  * @see					get_data_channels.h
  * @brief				Implémentation des fonctionnalités liées à l'obtention de données logiques depuis les GPIO du STM32G431KB pour les canaux de données.
  *******************************************************************************
@@ -15,20 +15,12 @@
 
 #include "stm32g4xx_hal.h"
 #include "stm32g4_gpio.h"
+#include "stm32g4_systick.h"
 #include "../../utils/utils.h"
 #include "../../utils/logs/logs.h"
 #include "get_data_channels.h"
 
 /* **************************************************** Private macros *************************************************** */
-#define GPIO_CHANNEL_1          GPIOA
-#define PIN_CHANNEL_1           GPIO_PIN_9
-#define GPIO_CHANNEL_2          GPIOA
-#define PIN_CHANNEL_2           GPIO_PIN_10
-#define GPIO_CHANNEL_3          GPIOA
-#define PIN_CHANNEL_3           GPIO_PIN_12
-#define GPIO_CHANNEL_4          GPIOB
-#define PIN_CHANNEL_4           GPIO_PIN_4
-
 #define MODULE_NAME             "GET_DATA_CHANNELS"
 
 /* ************************************************ Private type definition ********************************************** */
