@@ -66,12 +66,12 @@ Execution_State BUTTONS_init(void)
 
 bool BUTTON_startstop_read(void)
 {
-	return !HAL_GPIO_ReadPin(GPIO_BUTTON_STARTSTOP, PIN_BUTTON_STARTSTOP);
+    return HAL_GPIO_ReadPin(GPIO_BUTTON_STARTSTOP, PIN_BUTTON_STARTSTOP) == GPIO_PIN_RESET;
 }
 
 bool BUTTON_nextpage_read(void)
 {
-	return !HAL_GPIO_ReadPin(GPIO_BUTTON_NEXTPAGE, PIN_BUTTON_NEXTPAGE);
+	return HAL_GPIO_ReadPin(GPIO_BUTTON_NEXTPAGE, PIN_BUTTON_NEXTPAGE) == GPIO_PIN_RESET;
 }
 
 void BUTTONS_update(button_e *button_startstop_event, button_e *button_nextpage_event)
