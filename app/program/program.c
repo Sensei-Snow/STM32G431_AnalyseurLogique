@@ -362,8 +362,6 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 			break;
 
 		case STATE_GETTINGDATA_UART:
-			get_uart_e uart_channel_1_event;
-
 			if (entered)
 			{
 				LOGS_info(MODULE_NAME, "First loop in STATE_GETTINGDATA_UART");
@@ -378,24 +376,23 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 			// 	LOGS_info(MODULE_NAME, "Data received on channel 1");
 			// }
 
-			while (true)
+			get_uart_e uart_channel_1_event;
+
+			GET_UART_update(&uart_channel_1_event);
+
+			switch (uart_channel_1_event)
 			{
-				GET_UART_update(&uart_channel_1_event);
+				case UART_1_EVENT:
+					LOGS_info(MODULE_NAME, "UART HIGH");
+					break;
 
-				switch (uart_channel_1_event)
-				{
-					case UART_1_EVENT:
-						LOGS_info(MODULE_NAME, "UART HIGH");
-						break;
+				case UART_0_EVENT:
+					LOGS_info(MODULE_NAME, "UART LOW");
+					break;
 
-					case UART_0_EVENT:
-						LOGS_info(MODULE_NAME, "UART LOW");
-						break;
-
-					case UART_NO_EVENT:
-					default:
-						break;
-				}
+				case UART_NO_EVENT:
+				default:
+					break;
 			}
 
 			break;
