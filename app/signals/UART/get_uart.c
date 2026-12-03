@@ -28,12 +28,11 @@
 /* ********************************************** Public functions definitions ******************************************* */
 void GET_UART_update(get_uart_e *uart_channel_1_event)
 {
-	//LOGS_info(MODULE_NAME, "Setting blank event for uart channel 1");
 	static bool previous_uart_channel_1 = false;
 
 	*uart_channel_1_event = UART_NO_EVENT;
 
-    bool current_uart_channel_1 = HAL_GPIO_ReadPin(GPIO_CHANNEL_1, PIN_CHANNEL_1);
+    bool current_uart_channel_1 = get_data_channel_1();
 
     if (current_uart_channel_1 != previous_uart_channel_1)
     {
