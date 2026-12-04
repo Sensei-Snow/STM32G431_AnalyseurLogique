@@ -12,6 +12,7 @@
 #pragma once
 
 /* ******************************************************* Includes ****************************************************** */
+#include <stdint.h>
 
 /* ***************************************************** Public macros *************************************************** */
 
@@ -26,4 +27,4 @@ typedef enum
 
 /* *********************************************** Public functions declarations ***************************************** */
 
-void GET_UART_update(get_uart_e *uart_channel_1_event);
+void GET_UART_update(get_uart_e *uart_channel_1_event, uint8_t channel_number);
