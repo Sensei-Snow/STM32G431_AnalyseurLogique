@@ -58,6 +58,7 @@ typedef enum {
  * @brief		Énumération des canaux disponibles
  */
 typedef enum {
+	NO_CHANNEL,
 	CHANNEL_1,
 	CHANNEL_2,
 	CHANNEL_3,
