@@ -23,6 +23,7 @@ typedef enum {
 	EXECUTION_PROGRESS,
 	EXECUTION_WARNING,
 	EXECUTION_ERROR
+
 }Execution_State;
 
 /**
@@ -33,6 +34,7 @@ typedef enum {
 	UART,
 	I2C,
 	SPI
+
 }Protocol;
 
 /**
@@ -49,6 +51,18 @@ typedef enum {
 	MISO,
 	MOSI,
 	CS
+
 }All_Signal;
+
+/**
+ * @brief		Énumération des canaux disponibles
+ */
+typedef enum {
+	CHANNEL_1,
+	CHANNEL_2,
+	CHANNEL_3,
+	CHANNEL_4
+
+}Channels;
 
 /* *********************************************** Public functions declarations ***************************************** */
