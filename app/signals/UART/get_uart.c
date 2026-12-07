@@ -3,7 +3,7 @@
  * @file 				get_art.c
  * @author 				Arthur Retaillaud
  * @creation_date 		02/12/2026
- * @update_date			03/12/2026
+ * @update_date			07/12/2026
  * @see					get_art.h
  * @brief				Implémentation des fonctionnalités liées à l'obtention des signaux UART bruts.
  *******************************************************************************
@@ -54,7 +54,7 @@ void GET_UART_update(get_uart_e *uart_channel_event, uint8_t channel_number)
 
     if (current_uart_channel != previous_uart_channel)
     {
-        LOGS_info(MODULE_NAME, "Detecting different event for uart channel 1");
+        LOGS_info(MODULE_NAME, "Detecting different event for uart channel");
 
         if (current_uart_channel)
         {

@@ -3,7 +3,7 @@
  * @file 				utils.h
  * @author 				Arthur Retaillaud
  * @creation_date 		11/11/2026
- * @update_date			24/11/2026
+ * @update_date			07/12/2026
  * @brief				Fichier d'en-tête pour l'implémentation de fonctionnalités utiles et fort sympathiques.
  *******************************************************************************
 */
