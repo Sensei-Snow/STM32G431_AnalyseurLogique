@@ -69,6 +69,14 @@ typedef struct
     All_Signal channel2;
     All_Signal channel3;
     All_Signal channel4;
+    Channels RX_channel;
+    Channels TX_channel;
+    Channels SDA_channel;
+    Channels SCL_channel;
+    Channels SCLK_channel;
+    Channels MISO_channel;
+    Channels MOSI_channel;
+    Channels CS_channel;
 
     // Variables pour l'usage des signaux
     bool RX_used;
