@@ -3,7 +3,7 @@
  * @file 				program.c
  * @author 				Arthur Retaillaud
  * @creation_date 		15/11/2026
- * @update_date			29/11/2026
+ * @update_date			07/12/2026
  * @see					program.h
  * @brief				Implémentation des fonctionnalités liées au programme principal.
  *******************************************************************************
@@ -63,6 +63,15 @@ void reset_program_channels(Program_t *program)
 	program->MOSI_used = false;
 	program->CS_used = false;
 
+	program->RX_channel = NO_CHANNEL;
+	program->TX_channel = NO_CHANNEL;
+	program->SDA_channel = NO_CHANNEL;
+	program->SCL_channel = NO_CHANNEL;
+	program->SCLK_channel = NO_CHANNEL;
+	program->MISO_channel = NO_CHANNEL;
+	program->MOSI_channel = NO_CHANNEL;
+	program->CS_channel = NO_CHANNEL;
+
 	program->uart_settings_ok = false;
 	program->i2c_settings_ok = false;
 	program->spi_settings_ok = false;
@@ -87,15 +96,95 @@ void set_channel_uart_i2c(Program_t *program, int channel, int signal)
             *channels[i] = NO_SIGNAL;
     }
 
-    // Met à jour le statut correspondant
+    // Met à jour le statut correspondant et le numéro de canal pour le signal choisi
     if (signal == RX)
+	{
         program->RX_used = true;
+		switch (channel)
+		{
+			case 1:
+				program->RX_channel = CHANNEL_1;
+				break;
+			case 2:
+				program->RX_channel = CHANNEL_2;
+				break;
+			case 3:
+				program->RX_channel = CHANNEL_3;
+				break;
+			case 4:
+				program->RX_channel = CHANNEL_4;
+				break;
+			default:
+				LOGS_error(MODULE_NAME, "Invalid RX channel");
+				break;
+		}
+	}
     else if (signal == TX)
+	{
         program->TX_used = true;
+		switch (channel)
+		{
+			case 1:
+				program->TX_channel = CHANNEL_1;
+				break;
+			case 2:
+				program->TX_channel = CHANNEL_2;
+				break;
+			case 3:
+				program->TX_channel = CHANNEL_3;
+				break;
+			case 4:
+				program->TX_channel = CHANNEL_4;
+				break;
+			default:
+				LOGS_error(MODULE_NAME, "Invalid TX channel");
+				break;
+		}
+	}
 	else if (signal == SDA)
+	{
 		program->SDA_used = true;
+		switch (channel)
+		{
+			case 1:
+				program->SDA_channel = CHANNEL_1;
+				break;
+			case 2:
+				program->SDA_channel = CHANNEL_2;
+				break;
+			case 3:
+				program->SDA_channel = CHANNEL_3;
+				break;
+			case 4:
+				program->SDA_channel = CHANNEL_4;
+				break;
+			default:
+				LOGS_error(MODULE_NAME, "Invalid SDA channel");
+				break;
+		}
+	}
 	else if (signal == SCL)
+	{
 		program->SCL_used = true;
+		switch (channel)
+		{
+			case 1:
+				program->SCL_channel = CHANNEL_1;
+				break;
+			case 2:
+				program->SCL_channel = CHANNEL_2;
+				break;
+			case 3:
+				program->SCL_channel = CHANNEL_3;
+				break;
+			case 4:
+				program->SCL_channel = CHANNEL_4;
+				break;
+			default:
+				LOGS_error(MODULE_NAME, "Invalid SCL channel");
+				break;
+		}
+	}
 }
 
 Execution_State Program_Init(Program_t *program, uint32_t now_ms)
@@ -371,23 +460,70 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 				get_data_channels_init(); // TODO: Vérifier si cette chose est vraiment utile
 			}
 
-			// if (get_data_channel_1())
-			// {
-			// 	LOGS_info(MODULE_NAME, "Data received on channel 1");
-			// }
+			get_uart_e uart_rx_event;
+			get_uart_e uart_tx_event;
 
-			get_uart_e uart_channel_1_event;
+			switch(program->RX_channel)
+			{
+				case CHANNEL_1:
+					GET_UART_update(&uart_rx_event, 1);
+					break;
+				case CHANNEL_2:
+					GET_UART_update(&uart_rx_event, 2);
+					break;
+				case CHANNEL_3:
+					GET_UART_update(&uart_rx_event, 3);
+					break;
+				case CHANNEL_4:
+					GET_UART_update(&uart_rx_event, 4);
+					break;
+				default:
+					LOGS_error(MODULE_NAME, "Invalid RX channel for UART");
+					break;
+			}
 
-			GET_UART_update(&uart_channel_1_event);
+			switch(program->TX_channel)
+			{
+				case CHANNEL_1:
+					GET_UART_update(&uart_tx_event, 1);
+					break;
+				case CHANNEL_2:
+					GET_UART_update(&uart_tx_event, 2);
+					break;
+				case CHANNEL_3:
+					GET_UART_update(&uart_tx_event, 3);
+					break;
+				case CHANNEL_4:
+					GET_UART_update(&uart_tx_event, 4);
+					break;
+				default:
+					LOGS_error(MODULE_NAME, "Invalid TX channel for UART");
+					break;
+			}
 
-			switch (uart_channel_1_event)
+			switch (uart_rx_event)
 			{
 				case UART_1_EVENT:
-					LOGS_info(MODULE_NAME, "UART HIGH");
+					LOGS_info(MODULE_NAME, "UART RX HIGH");
 					break;
 
 				case UART_0_EVENT:
-					LOGS_info(MODULE_NAME, "UART LOW");
+					LOGS_info(MODULE_NAME, "UART RX LOW");
+					break;
+
+				case UART_NO_EVENT:
+				default:
+					break;
+			}
+
+			switch (uart_tx_event)
+			{
+				case UART_1_EVENT:
+					LOGS_info(MODULE_NAME, "UART TX HIGH");
+					break;
+
+				case UART_0_EVENT:
+					LOGS_info(MODULE_NAME, "UART TX LOW");
 					break;
 
 				case UART_NO_EVENT:

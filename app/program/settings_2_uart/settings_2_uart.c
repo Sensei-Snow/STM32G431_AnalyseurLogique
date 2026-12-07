@@ -143,7 +143,7 @@ Execution_State Settings_2_UART_Update(Program_t *program, uint32_t now_ms)
 					if(program->channel1 != RX)
 					{
 						LOGS_info(MODULE_NAME, "Setting channel 1 to TX");
-						set_channel_uart_i2c(program, 1, TX);	
+						set_channel_uart_i2c(program, 1, TX);
 						settings_screen_page2_set_tx_visual(1);
 					}
 				}
