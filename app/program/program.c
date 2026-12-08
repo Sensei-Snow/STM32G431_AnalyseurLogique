@@ -458,10 +458,11 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 				INTERNAL_LED_set(false);
 
 				get_data_channels_init(); // TODO: Vérifier si cette chose est vraiment utile
+				GET_UART_init();
 			}
 
-			get_uart_e uart_rx_event;
-			get_uart_e uart_tx_event;
+			get_uart_e uart_rx_event = UART_NO_EVENT;
+			get_uart_e uart_tx_event = UART_NO_EVENT;
 
 			switch(program->RX_channel)
 			{
