@@ -27,4 +27,5 @@ typedef enum
 
 /* *********************************************** Public functions declarations ***************************************** */
 
+void GET_UART_init(void);
 void GET_UART_update(get_uart_e *uart_channel_1_event, uint8_t channel_number);
