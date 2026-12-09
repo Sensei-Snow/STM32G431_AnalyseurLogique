@@ -62,15 +62,9 @@ void GET_UART_update(get_uart_e *uart_channel_event, uint8_t channel_number)
     if (current_uart_channel != previous_uart_channel[channel_number - 1])
     {
         if (current_uart_channel)
-        {
             *uart_channel_event = UART_1_EVENT;
-            LOGS_info(MODULE_NAME, "Updating event to UART_1_EVENT");
-        }
         else
-        {
             *uart_channel_event = UART_0_EVENT;
-            LOGS_info(MODULE_NAME, "Updating event to UART_0_EVENT");
-        }
 
         previous_uart_channel[channel_number - 1] = current_uart_channel;
     }
