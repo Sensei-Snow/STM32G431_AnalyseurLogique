@@ -248,6 +248,9 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
                 DISPLAY_init();
                 XPT2046_init();
                 State_Buttons = BUTTONS_init();
+
+				get_data_channels_init();
+				GET_UART_init();
             }
 
             if (State_Buttons == EXECUTION_OK)
@@ -456,9 +459,6 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 				LOGS_info(MODULE_NAME, "First loop in STATE_GETTINGDATA_UART");
 				
 				INTERNAL_LED_set(false);
-
-				get_data_channels_init(); // TODO: Vérifier si cette chose est vraiment utile
-				GET_UART_init();
 			}
 
 			get_uart_e uart_rx_event = UART_NO_EVENT;
