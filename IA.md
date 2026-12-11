@@ -16,12 +16,12 @@ Ce document a pour objectif de garantir la transparence concernant les contribut
 
 Les outils d'intelligence artificielle qui ont été utilisés dans le cadre de la réalisation de ce projet sont notamment :
 
-| Nom                    | Modèle     | Effort   | Période d'utilisation    | Usage                                                    |
-| ---------------------- | ---------- | -------- | ------------------------ | -------------------------------------------------------- |
-| Claude                 | Sonnet 5.5 | High     | 11/11/2026 - Aujourd'hui | Génération de code                                       |
-| ChatGPT                | GPT-6 Sol  | Medium   | 06/11/2026 - Aujourd'hui | Explication et résolution des bugs                       |
-| ChatGPT                | GPT-6 Luna | Medium   | 18/10/2026 - Aujourd'hui | Assistance sur les démarches théoriques de programmation |
-| GitHub Copilot Student | Variable   | Variable | 22/11/2026 - Aujourd'hui | Auto-complétions intelligentes dans Visual Studio Code   |
+| Nom                    | Modèle     | Effort       | Période d'utilisation    | Usage                                                    |
+| ---------------------- | ---------- | ------------ | ------------------------ | -------------------------------------------------------- |
+| Claude                 | Sonnet 5.5 | High         | 11/11/2026 - Aujourd'hui | Génération de code                                       |
+| ChatGPT                | GPT-6 Sol  | Medium       | 06/11/2026 - Aujourd'hui | Explication et résolution des bugs                       |
+| ChatGPT                | GPT-6 Luna | Medium       | 18/10/2026 - Aujourd'hui | Assistance sur les démarches théoriques de programmation |
+| GitHub Copilot Student | Fusion     | Automatique  | 22/11/2026 - Aujourd'hui | Auto-complétions intelligentes dans Visual Studio Code   |
 
 ---
 
