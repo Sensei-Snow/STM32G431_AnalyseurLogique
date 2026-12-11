@@ -3,7 +3,7 @@
  * @file 				display.c
  * @author 				Arthur Retaillaud
  * @creation_date 		05/11/2026
- * @update_date			15/11/2026
+ * @update_date			11/12/2026
  * @see					display.h
  * @brief				Implémentation des fonctionnalités liées à l'écran.
  *******************************************************************************

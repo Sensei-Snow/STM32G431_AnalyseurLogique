@@ -4,6 +4,7 @@
  * @author 				Arthur Retaillaud
  * @creation_date 		15/11/2026
  * @update_date			07/12/2026
+ * @update_date			11/12/2026
  * @see					program.h
  * @brief				Implémentation des fonctionnalités liées au programme principal.
  *******************************************************************************
@@ -85,6 +86,34 @@ void set_channel_uart_i2c(Program_t *program, int channel, int signal)
         &program->channel3,
         &program->channel4
     };
+
+    if (channel < 1 || channel > 4)
+    {
+        LOGS_error(MODULE_NAME, "Invalid channel");
+        return;
+    }
+
+    switch (*channels[channel - 1])
+    {
+        case RX:
+            program->RX_used = false;
+            program->RX_channel = NO_CHANNEL;
+            break;
+        case TX:
+            program->TX_used = false;
+            program->TX_channel = NO_CHANNEL;
+            break;
+        case SDA:
+            program->SDA_used = false;
+            program->SDA_channel = NO_CHANNEL;
+            break;
+        case SCL:
+            program->SCL_used = false;
+            program->SCL_channel = NO_CHANNEL;
+            break;
+        default:
+            break;
+    }
 
     // Affecte le signal au canal choisi
     *channels[channel - 1] = signal;
