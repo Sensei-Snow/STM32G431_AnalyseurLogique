@@ -32,12 +32,31 @@
 /* ************************************************** Public types definition ******************************************** */
 
 /* *********************************************** Public functions declarations ***************************************** */
+/**
+ * @brief		Initialisation des GPIO pour les canaux de données
+ */
 void get_data_channels_init(void);
 
+/**
+ * @brief		Obtention de l'état logique du canal 1
+ * @return		true si le canal 1 est à l'état haut, false si le canal 1 est à l'état bas
+ */
 bool get_data_channel_1(void);
 
+/**
+ * @brief		Obtention de l'état logique du canal 2
+ * @return		true si le canal 2 est à l'état haut, false si le canal 2 est à l'état bas
+ */
 bool get_data_channel_2(void);
 
+/**
+ * @brief		Obtention de l'état logique du canal 3
+ * @return		true si le canal 3 est à l'état haut, false si le canal 3 est à l'état bas
+ */
 bool get_data_channel_3(void);
 
+/**
+ * @brief		Obtention de l'état logique du canal 4
+ * @return		true si le canal 4 est à l'état haut, false si le canal 4 est à l'état bas
+ */
 bool get_data_channel_4(void);
