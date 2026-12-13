@@ -81,6 +81,9 @@ Execution_State Settings_2_UART_Update(Program_t *program, uint32_t now_ms)
 						LOGS_info(MODULE_NAME, "Put saved settings for channel 4 RX");
 						settings_screen_page2_set_rx_visual(4);
 						break;
+					case NO_CHANNEL:
+						LOGS_error(MODULE_NAME, "No saved settings for RX channel");
+						break;
 				}
 
 				switch (program->TX_channel)
@@ -100,6 +103,9 @@ Execution_State Settings_2_UART_Update(Program_t *program, uint32_t now_ms)
 					case CHANNEL_4:
 						LOGS_info(MODULE_NAME, "Put saved settings for channel 4 TX");
 						settings_screen_page2_set_tx_visual(4);
+						break;
+					case NO_CHANNEL:
+						LOGS_error(MODULE_NAME, "No saved settings for TX channel");
 						break;
 				}
 

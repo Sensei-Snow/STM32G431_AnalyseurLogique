@@ -81,6 +81,9 @@ Execution_State Settings_2_I2C_Update(Program_t *program, uint32_t now_ms)
 						LOGS_info(MODULE_NAME, "Put saved settings for channel 4 SDA");
 						settings_screen_page2_set_sda_visual(4);
 						break;
+					case NO_CHANNEL:
+						LOGS_error(MODULE_NAME, "No saved settings for SDA channel");
+						break;
 				}
 
 				switch (program->SCL_channel)
@@ -100,6 +103,9 @@ Execution_State Settings_2_I2C_Update(Program_t *program, uint32_t now_ms)
 					case CHANNEL_4:
 						LOGS_info(MODULE_NAME, "Put saved settings for channel 4 SCL");
 						settings_screen_page2_set_scl_visual(4);
+						break;
+					case NO_CHANNEL:
+						LOGS_error(MODULE_NAME, "No saved settings for SCL channel");
 						break;
 				}
 
