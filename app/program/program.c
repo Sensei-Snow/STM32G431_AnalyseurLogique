@@ -3,7 +3,7 @@
  * @file 				program.c
  * @author 				Arthur Retaillaud
  * @creation_date 		15/11/2026
- * @update_date			11/12/2026
+ * @update_date			13/12/2026
  * @see					program.h
  * @brief				Implémentation des fonctionnalités liées au programme principal.
  *******************************************************************************
@@ -14,7 +14,6 @@
 
 #include "tft_ili9341/stm32g4_ili9341.h"
 #include "tft_ili9341/stm32g4_xpt2046.h"
-#include "program.h"
 #include "../utils/state_machine/state_machine.h"
 #include "../utils/logs/logs.h"
 #include "../utils/utils.h"
@@ -32,6 +31,7 @@
 #include "settings_1/settings_1.h"
 #include "settings_2_uart/settings_2_uart.h"
 #include "settings_2_i2c/settings_2_i2c.h"
+#include "program.h"
 
 /* ******************************************************* Includes ****************************************************** */
 #define MODULE_NAME		"PROGRAM"
@@ -506,7 +506,7 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 
 			get_uart_event_t uart_event;
 
-			while (GET_UART_get_event(&uart_event))
+			while (GET_UART_get_event(&uart_event) == EXECUTION_OK)
 			{
 				bool is_rx_channel = false;
 				bool is_tx_channel = false;

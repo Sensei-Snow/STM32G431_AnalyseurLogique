@@ -3,7 +3,7 @@
  * @file 				get_art.c
  * @author 				Arthur Retaillaud
  * @creation_date 		02/12/2026
- * @update_date			11/12/2026
+ * @update_date			13/12/2026
  * @see					get_art.h
  * @brief				Implémentation des fonctionnalités liées à l'obtention des signaux UART bruts.
  *******************************************************************************
@@ -13,7 +13,7 @@
 #include "stm32g431xx.h"
 #include "stm32g4_extit.h"
 #include "../../sensors/get_data_channels/get_data_channels.h"
-#include "../../utils/logs/logs.h"
+#include "../../utils/utils.h"
 #include "get_uart.h"
 
 /* **************************************************** Private macros *************************************************** */
@@ -146,19 +146,19 @@ void GET_UART_init(void)
     BSP_EXTIT_set_callback(GET_UART_exti_callback, 4, true);
 }
 
-bool GET_UART_get_event(get_uart_event_t *event)
+Execution_State GET_UART_get_event(get_uart_event_t *event)
 {
     if (event == NULL)
-        return false;
+        return EXECUTION_ERROR;
 
     if (event_buffer.head == event_buffer.tail)
-        return false;
+        return EXECUTION_WARNING;
 
     *event = event_buffer.buffer[event_buffer.tail];
 
     event_buffer.tail = (event_buffer.tail + 1) % UART_EVENT_BUFFER_SIZE;
 
-    return true;
+    return EXECUTION_OK;
 }
 
 uint32_t GET_UART_get_lost_events(void)

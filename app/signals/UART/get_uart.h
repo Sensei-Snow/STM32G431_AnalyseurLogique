@@ -15,6 +15,8 @@
 #include <stdint.h>
 #include <stdbool.h>
 
+#include "../../utils/utils.h"
+
 /* ***************************************************** Public macros *************************************************** */
 
 /* ************************************************** Public types definition ******************************************** */
@@ -31,7 +33,7 @@ typedef enum
 
 /**
  * @brief		Structure représentant un événement UART
- */
+*/
 typedef struct
 {
     uint8_t channel;
@@ -42,18 +44,18 @@ typedef struct
 /* *********************************************** Public functions declarations ***************************************** */
 /**
  * @brief		Initialise le module UART
- */
+*/
 void GET_UART_init(void);
 
 /**
  * @brief		Obtient un événement UART depuis le buffer circulant
  * @param       event : Pointeur vers la structure de l'événement UART
- * @return      true si un événement a été obtenu, false si le buffer est vide
- */
-bool GET_UART_get_event(get_uart_event_t *event);
+ * @return      EXECUTION_OK si un événement a été obtenu, EXECUTION_WARNING si le buffer est vide et EXECUTION_ERROR si le pointeur vers l'événement est NULL
+*/
+Execution_State GET_UART_get_event(get_uart_event_t *event);
 
 /**
  * @brief		Obtient le nombre d'événements perdus depuis le dernier appel
  * @return      Nombre d'événements perdus
- */
+*/
 uint32_t GET_UART_get_lost_events(void);
