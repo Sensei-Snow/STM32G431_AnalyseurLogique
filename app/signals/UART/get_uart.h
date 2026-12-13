@@ -3,7 +3,7 @@
  * @file 				get_uart.h
  * @author 				Arthur Retaillaud
  * @creation_date 		02/12/2026
- * @update_date			02/12/2026
+ * @update_date			13/12/2026
  * @see					get_uart.c
  * @brief				Fichier d'en-tête pour l'implémentation des fonctionnalités liées à l'obtention des signaux UART bruts.
  *******************************************************************************
@@ -13,10 +13,14 @@
 
 /* ******************************************************* Includes ****************************************************** */
 #include <stdint.h>
+#include <stdbool.h>
 
 /* ***************************************************** Public macros *************************************************** */
 
 /* ************************************************** Public types definition ******************************************** */
+/**
+ * @brief		Énumération des événements UART
+*/
 typedef enum
 {
 	UART_NO_EVENT,
@@ -25,7 +29,31 @@ typedef enum
 
 }get_uart_e;
 
-/* *********************************************** Public functions declarations ***************************************** */
+/**
+ * @brief		Structure représentant un événement UART
+ */
+typedef struct
+{
+    uint8_t channel;
+    get_uart_e event;
 
+} get_uart_event_t;
+
+/* *********************************************** Public functions declarations ***************************************** */
+/**
+ * @brief		Initialise le module UART
+ */
 void GET_UART_init(void);
-void GET_UART_update(get_uart_e *uart_channel_1_event, uint8_t channel_number);
+
+/**
+ * @brief		Obtient un événement UART depuis le buffer circulant
+ * @param       event : Pointeur vers la structure de l'événement UART
+ * @return      true si un événement a été obtenu, false si le buffer est vide
+ */
+bool GET_UART_get_event(get_uart_event_t *event);
+
+/**
+ * @brief		Obtient le nombre d'événements perdus depuis le dernier appel
+ * @return      Nombre d'événements perdus
+ */
+uint32_t GET_UART_get_lost_events(void);

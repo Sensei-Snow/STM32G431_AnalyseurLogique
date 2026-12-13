@@ -3,7 +3,6 @@
  * @file 				program.c
  * @author 				Arthur Retaillaud
  * @creation_date 		15/11/2026
- * @update_date			07/12/2026
  * @update_date			11/12/2026
  * @see					program.h
  * @brief				Implémentation des fonctionnalités liées au programme principal.
@@ -262,7 +261,15 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
     bool entered = SM_ConsumeStateChange(&program->program_sm);
 
     Execution_State State_Buttons;
-    int16_t x, y;
+    
+	int16_t x, y;
+
+	static uint32_t uart_report_last_ms;
+	static uint32_t uart_rx_high_count;
+	static uint32_t uart_rx_low_count;
+	static uint32_t uart_tx_high_count;
+	static uint32_t uart_tx_low_count;
+	static uint32_t uart_reported_lost_events;
 
     //-- State machine -----------------------------------
     switch (SM_GetState(&program->program_sm))
@@ -279,7 +286,6 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
                 State_Buttons = BUTTONS_init();
 
 				get_data_channels_init();
-				GET_UART_init();
             }
 
             if (State_Buttons == EXECUTION_OK)
@@ -486,79 +492,104 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 			if (entered)
 			{
 				LOGS_info(MODULE_NAME, "First loop in STATE_GETTINGDATA_UART");
-				
+
 				INTERNAL_LED_set(false);
+				GET_UART_init();
+				
+				uart_report_last_ms = now_ms;
+				uart_rx_high_count = 0;
+				uart_rx_low_count = 0;
+				uart_tx_high_count = 0;
+				uart_tx_low_count = 0;
+				uart_reported_lost_events = 0;
 			}
 
-			get_uart_e uart_rx_event = UART_NO_EVENT;
-			get_uart_e uart_tx_event = UART_NO_EVENT;
+			get_uart_event_t uart_event;
 
-			switch(program->RX_channel)
+			while (GET_UART_get_event(&uart_event))
 			{
-				case CHANNEL_1:
-					GET_UART_update(&uart_rx_event, 1);
-					break;
-				case CHANNEL_2:
-					GET_UART_update(&uart_rx_event, 2);
-					break;
-				case CHANNEL_3:
-					GET_UART_update(&uart_rx_event, 3);
-					break;
-				case CHANNEL_4:
-					GET_UART_update(&uart_rx_event, 4);
-					break;
-				default:
-					LOGS_error(MODULE_NAME, "Invalid RX channel for UART");
-					break;
+				bool is_rx_channel = false;
+				bool is_tx_channel = false;
+
+				switch (uart_event.channel)
+				{
+					case 1:
+						is_rx_channel = (program->RX_channel == CHANNEL_1);
+						is_tx_channel = (program->TX_channel == CHANNEL_1);
+						break;
+
+					case 2:
+						is_rx_channel = (program->RX_channel == CHANNEL_2);
+						is_tx_channel = (program->TX_channel == CHANNEL_2);
+						break;
+
+					case 3:
+						is_rx_channel = (program->RX_channel == CHANNEL_3);
+						is_tx_channel = (program->TX_channel == CHANNEL_3);
+						break;
+
+					case 4:
+						is_rx_channel = (program->RX_channel == CHANNEL_4);
+						is_tx_channel = (program->TX_channel == CHANNEL_4);
+						break;
+
+					default:
+						break;
+				}
+
+				if (is_rx_channel || is_tx_channel)
+				{
+					switch (uart_event.event)
+					{
+						case UART_1_EVENT:
+							if (is_rx_channel)
+								uart_rx_high_count++;
+							if (is_tx_channel)
+								uart_tx_high_count++;
+							break;
+
+						case UART_0_EVENT:
+							if (is_rx_channel)
+								uart_rx_low_count++;
+							if (is_tx_channel)
+								uart_tx_low_count++;
+							break;
+
+						default:
+							break;
+					}
+				}
 			}
 
-			switch(program->TX_channel)
+			if ((uint32_t)(now_ms - uart_report_last_ms) >= 1000U)
 			{
-				case CHANNEL_1:
-					GET_UART_update(&uart_tx_event, 1);
-					break;
-				case CHANNEL_2:
-					GET_UART_update(&uart_tx_event, 2);
-					break;
-				case CHANNEL_3:
-					GET_UART_update(&uart_tx_event, 3);
-					break;
-				case CHANNEL_4:
-					GET_UART_update(&uart_tx_event, 4);
-					break;
-				default:
-					LOGS_error(MODULE_NAME, "Invalid TX channel for UART");
-					break;
-			}
+				uint32_t lost_events = GET_UART_get_lost_events();
 
-			switch (uart_rx_event)
-			{
-				case UART_1_EVENT:
-					LOGS_info(MODULE_NAME, "UART RX HIGH");
-					break;
+				if (uart_rx_high_count != 0 || uart_rx_low_count != 0 ||
+					uart_tx_high_count != 0 || uart_tx_low_count != 0 ||
+					lost_events != uart_reported_lost_events)
+				{
+					char message[128];
 
-				case UART_0_EVENT:
-					LOGS_info(MODULE_NAME, "UART RX LOW");
-					break;
+					snprintf(
+						message,
+						sizeof(message),
+						"UART edges/s RX 1=%lu 0=%lu TX 1=%lu 0=%lu lost=%lu",
+						(unsigned long)uart_rx_high_count,
+						(unsigned long)uart_rx_low_count,
+						(unsigned long)uart_tx_high_count,
+						(unsigned long)uart_tx_low_count,
+						(unsigned long)lost_events
+					);
+					LOGS_info(MODULE_NAME, message);
+				}
 
-				case UART_NO_EVENT:
-				default:
-					break;
-			}
-
-			switch (uart_tx_event)
-			{
-				case UART_1_EVENT:
-					LOGS_info(MODULE_NAME, "UART TX HIGH");
-					break;
-
-				case UART_0_EVENT:
-					LOGS_info(MODULE_NAME, "UART TX LOW");
-					break;
-
-				case UART_NO_EVENT:
-				default:
-					break;
+				uart_rx_high_count = 0;
+				uart_rx_low_count = 0;
+				uart_tx_high_count = 0;
+				uart_tx_low_count = 0;
+				uart_reported_lost_events = lost_events;
+				uart_report_last_ms = now_ms;
 			}
 
 			break;
