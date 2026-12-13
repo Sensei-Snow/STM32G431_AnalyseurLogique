@@ -13,6 +13,7 @@
 #include "stm32g431xx.h"
 #include "stm32g4_extit.h"
 #include "../../sensors/get_data_channels/get_data_channels.h"
+#include "../../utils/timer/get_timer.h"
 #include "../../utils/utils.h"
 #include "get_uart.h"
 
@@ -124,6 +125,7 @@ static void GET_UART_push_event(uint8_t channel, get_uart_e event)
 
     event_buffer.buffer[event_buffer.head].channel = channel;
     event_buffer.buffer[event_buffer.head].event = event;
+    event_buffer.buffer[event_buffer.head].timestamp_ms = GET_TIMER_get_timestamp();
 
     event_buffer.head = next_head;
 }

@@ -38,6 +38,7 @@ typedef struct
 {
     uint8_t channel;
     get_uart_e event;
+	uint32_t timestamp_ms;
 
 } get_uart_event_t;
 
