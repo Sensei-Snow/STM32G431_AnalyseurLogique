@@ -63,48 +63,44 @@ Execution_State Settings_2_I2C_Update(Program_t *program, uint32_t now_ms)
 
                 draw_settings_screen_page2_i2c();
 
-                if (program->channel1 == SDA)
+				switch (program->SDA_channel)
 				{
-					LOGS_info(MODULE_NAME, "Put saved settings for channel 1 SDA");
-					settings_screen_page2_set_sda_visual(1);
-				}
-				else if (program->channel1 == SCL)
-				{
-					LOGS_info(MODULE_NAME, "Put saved settings for channel 1 SCL");
-					settings_screen_page2_set_scl_visual(1);
-				}
-
-				if (program->channel2 == SDA)
-				{
-					LOGS_info(MODULE_NAME, "Put saved settings for channel 2 SDA");
-					settings_screen_page2_set_sda_visual(2);
-				}
-				else if (program->channel2 == SCL)
-				{
-					LOGS_info(MODULE_NAME, "Put saved settings for channel 2 SCL");
-					settings_screen_page2_set_scl_visual(2);
+					case CHANNEL_1:
+						LOGS_info(MODULE_NAME, "Put saved settings for channel 1 SDA");
+						settings_screen_page2_set_sda_visual(1);
+						break;
+					case CHANNEL_2:
+						LOGS_info(MODULE_NAME, "Put saved settings for channel 2 SDA");
+						settings_screen_page2_set_sda_visual(2);
+						break;
+					case CHANNEL_3:
+						LOGS_info(MODULE_NAME, "Put saved settings for channel 3 SDA");
+						settings_screen_page2_set_sda_visual(3);
+						break;
+					case CHANNEL_4:
+						LOGS_info(MODULE_NAME, "Put saved settings for channel 4 SDA");
+						settings_screen_page2_set_sda_visual(4);
+						break;
 				}
 
-				if (program->channel3 == SDA)
+				switch (program->SCL_channel)
 				{
-					LOGS_info(MODULE_NAME, "Put saved settings for channel 3 SDA");
-					settings_screen_page2_set_sda_visual(3);
-				}
-				else if (program->channel3 == SCL)
-				{
-					LOGS_info(MODULE_NAME, "Put saved settings for channel 3 SCL");
-					settings_screen_page2_set_scl_visual(3);
-				}
-
-				if (program->channel4 == SDA)
-				{
-					LOGS_info(MODULE_NAME, "Put saved settings for channel 4 SDA");
-					settings_screen_page2_set_sda_visual(4);
-				}
-				else if (program->channel4 == SCL)
-				{
-					LOGS_info(MODULE_NAME, "Put saved settings for channel 4 SCL");
-					settings_screen_page2_set_scl_visual(4);
+					case CHANNEL_1:
+						LOGS_info(MODULE_NAME, "Put saved settings for channel 1 SCL");
+						settings_screen_page2_set_scl_visual(1);
+						break;
+					case CHANNEL_2:
+						LOGS_info(MODULE_NAME, "Put saved settings for channel 2 SCL");
+						settings_screen_page2_set_scl_visual(2);
+						break;
+					case CHANNEL_3:
+						LOGS_info(MODULE_NAME, "Put saved settings for channel 3 SCL");
+						settings_screen_page2_set_scl_visual(3);
+						break;
+					case CHANNEL_4:
+						LOGS_info(MODULE_NAME, "Put saved settings for channel 4 SCL");
+						settings_screen_page2_set_scl_visual(4);
+						break;
 				}
 
                 if (SM_SetState(&program->settings_i2c_sm, STATE_SETTINGS_2_I2C_ACTIVE, now_ms) == EXECUTION_ERROR)

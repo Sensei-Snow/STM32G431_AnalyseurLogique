@@ -63,48 +63,44 @@ Execution_State Settings_2_UART_Update(Program_t *program, uint32_t now_ms)
 
                 draw_settings_screen_page2_uart();
 
-                if (program->channel1 == RX)
+				switch (program->RX_channel)
 				{
-					LOGS_info(MODULE_NAME, "Put saved settings for channel 1 RX");
-					settings_screen_page2_set_rx_visual(1);
-				}
-				else if (program->channel1 == TX)
-				{
-					LOGS_info(MODULE_NAME, "Put saved settings for channel 1 TX");
-					settings_screen_page2_set_tx_visual(1);
-				}
-
-				if (program->channel2 == RX)
-				{
-					LOGS_info(MODULE_NAME, "Put saved settings for channel 2 RX");
-					settings_screen_page2_set_rx_visual(2);
-				}
-				else if (program->channel2 == TX)
-				{
-					LOGS_info(MODULE_NAME, "Put saved settings for channel 2 TX");
-					settings_screen_page2_set_tx_visual(2);
+					case CHANNEL_1:
+						LOGS_info(MODULE_NAME, "Put saved settings for channel 1 RX");
+						settings_screen_page2_set_rx_visual(1);
+						break;
+					case CHANNEL_2:
+						LOGS_info(MODULE_NAME, "Put saved settings for channel 2 RX");
+						settings_screen_page2_set_rx_visual(2);
+						break;
+					case CHANNEL_3:
+						LOGS_info(MODULE_NAME, "Put saved settings for channel 3 RX");
+						settings_screen_page2_set_rx_visual(3);
+						break;
+					case CHANNEL_4:
+						LOGS_info(MODULE_NAME, "Put saved settings for channel 4 RX");
+						settings_screen_page2_set_rx_visual(4);
+						break;
 				}
 
-				if (program->channel3 == RX)
+				switch (program->TX_channel)
 				{
-					LOGS_info(MODULE_NAME, "Put saved settings for channel 3 RX");
-					settings_screen_page2_set_rx_visual(3);
-				}
-				else if (program->channel3 == TX)
-				{
-					LOGS_info(MODULE_NAME, "Put saved settings for channel 3 TX");
-					settings_screen_page2_set_tx_visual(3);
-				}
-
-				if (program->channel4 == RX)
-				{
-					LOGS_info(MODULE_NAME, "Put saved settings for channel 4 RX");
-					settings_screen_page2_set_rx_visual(4);
-				}
-				else if (program->channel4 == TX)
-				{
-					LOGS_info(MODULE_NAME, "Put saved settings for channel 4 TX");
-					settings_screen_page2_set_tx_visual(4);
+					case CHANNEL_1:
+						LOGS_info(MODULE_NAME, "Put saved settings for channel 1 TX");
+						settings_screen_page2_set_tx_visual(1);
+						break;
+					case CHANNEL_2:
+						LOGS_info(MODULE_NAME, "Put saved settings for channel 2 TX");
+						settings_screen_page2_set_tx_visual(2);
+						break;
+					case CHANNEL_3:
+						LOGS_info(MODULE_NAME, "Put saved settings for channel 3 TX");
+						settings_screen_page2_set_tx_visual(3);
+						break;
+					case CHANNEL_4:
+						LOGS_info(MODULE_NAME, "Put saved settings for channel 4 TX");
+						settings_screen_page2_set_tx_visual(4);
+						break;
 				}
 
                 if (SM_SetState(&program->settings_uart_sm, STATE_SETTINGS_2_UART_ACTIVE, now_ms) == EXECUTION_ERROR)
