@@ -3,7 +3,7 @@
  * @file 				home_initial.c
  * @author 				Arthur Retaillaud
  * @creation_date 		30/11/2026
- * @update_date			30/11/2026
+ * @update_date			16/12/2026
  * @see					home_initial.c
  * @brief				Implémentation des fonctionnalités liées à la machine à états de l'écran principal.
  *******************************************************************************
@@ -65,44 +65,43 @@ Execution_State HomeInitial_Update(Program_t *program, uint32_t now_ms)
             }
 
             if (program->protocol == NO_PROTOCOL)
-				{
-					LOGS_info(MODULE_NAME, "No protocol selected");
-					draw_home_screen_initial();
-				}
-				else if (program->channel1 == NO_SIGNAL && program->channel2 == NO_SIGNAL && program->channel3 == NO_SIGNAL && program->channel4 == NO_SIGNAL)
-				{
-					LOGS_info(MODULE_NAME, "No signals selected");
-					draw_home_screen_incomplete_settings();
-				}
-				else if (program->protocol == UART && (program->RX_used == false || program->TX_used == false))
-				{
-					LOGS_info(MODULE_NAME, "Incomplete UART settings");
-					draw_home_screen_incomplete_settings();
-				}
-				else if (program->protocol == I2C && (program->SDA_used == false || program->SCL_used == false))
-				{
-					LOGS_info(MODULE_NAME, "Incomplete I2C settings");
-					draw_home_screen_incomplete_settings();
-				}
-				else if (program->protocol == SPI && (program->SCLK_used == false || program->MISO_used == false || program->MOSI_used == false || program->CS_used == false))
-				{
-					LOGS_info(MODULE_NAME, "Incomplete SPI settings");
-					draw_home_screen_incomplete_settings();
-				}
-				else
-				{
-					LOGS_info(MODULE_NAME, "Settings complete");
-					draw_home_screen_ok(program);
-					if (program->protocol == UART)
-						program->uart_settings_ok = true;
-					else if (program->protocol == I2C)
-						program->i2c_settings_ok = true;
-					else if (program->protocol == SPI)
-						program->spi_settings_ok = true;
-				}
+			{
+				LOGS_info(MODULE_NAME, "No protocol selected");
+				draw_home_screen_initial();
+			}
+			else if (program->channel1 == NO_SIGNAL && program->channel2 == NO_SIGNAL && program->channel3 == NO_SIGNAL && program->channel4 == NO_SIGNAL)
+			{
+				LOGS_info(MODULE_NAME, "No signals selected");
+				draw_home_screen_incomplete_settings();
+			}
+			else if (program->protocol == UART && (program->RX_used == false || program->TX_used == false))
+			{
+				LOGS_info(MODULE_NAME, "Incomplete UART settings");
+				draw_home_screen_incomplete_settings();
+			}
+			else if (program->protocol == I2C && (program->SDA_used == false || program->SCL_used == false))
+			{
+				LOGS_info(MODULE_NAME, "Incomplete I2C settings");
+				draw_home_screen_incomplete_settings();
+			}
+			else if (program->protocol == SPI && (program->SCLK_used == false || program->MISO_used == false || program->MOSI_used == false || program->CS_used == false))
+			{
+				LOGS_info(MODULE_NAME, "Incomplete SPI settings");
+				draw_home_screen_incomplete_settings();
+			}
+			else
+			{
+				LOGS_info(MODULE_NAME, "Settings complete");
+				draw_home_screen_ok(program);
+				if (program->protocol == UART)
+					program->uart_settings_ok = true;
+				else if (program->protocol == I2C)
+					program->i2c_settings_ok = true;
+				else if (program->protocol == SPI)
+					program->spi_settings_ok = true;
+			}
 
             break;
-
 
         case STATE_INITIAL_ACTIVE:
             if (XPT2046_getCoordinates(&x, &y, XPT2046_COORDINATE_RAW))

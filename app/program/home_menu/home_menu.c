@@ -67,7 +67,6 @@ Execution_State HomeMenu_Update(Program_t *program, uint32_t now_ms)
 
             break;
 
-
         case STATE_MENU_ACTIVE:
             if (XPT2046_getCoordinates(&x, &y, XPT2046_COORDINATE_RAW))
             {

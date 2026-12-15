@@ -3,7 +3,7 @@
  * @file 				program.h
  * @author 				Arthur Retaillaud
  * @creation_date 		15/11/2026
- * @update_date			02/11/2026
+ * @update_date			16/12/2026
  * @see					program.c
  * @brief				Fichier d'en-tête pour l'implémentation des fonctionnalités liées au programme principal.
  *******************************************************************************
@@ -40,7 +40,7 @@ typedef enum
 	STATE_SETTINGSSCREEN_PAGE2_I2C,     // /!\ La logique de cet état est déportée vers une sous-machine à états dédiée
 	STATE_SETTINGSSCREEN_PAGE2_SPI,
     // Obtention des données du protocole sélectionné
-    STATE_GETTINGDATA_UART,
+    STATE_GETTINGDATA_UART,             // /!\ La logique de cet état est déportée vers une sous-machine à états dédiée
     STATE_GETTINGDATA_I2C,
     STATE_GETTINGDATA_SPI,
     // Fin
@@ -62,6 +62,7 @@ typedef struct
     StateMachine_t settings_uart_sm;
     StateMachine_t settings_i2c_sm;
     StateMachine_t initial_sm;
+    StateMachine_t analyse_1_sm;
 
     // Variables pour le protocole et les voies
     Protocol protocol;

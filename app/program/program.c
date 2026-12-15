@@ -31,6 +31,7 @@
 #include "settings_1/settings_1.h"
 #include "settings_2_uart/settings_2_uart.h"
 #include "settings_2_i2c/settings_2_i2c.h"
+#include "analyse_1/analyse_1.h"
 #include "program.h"
 
 /* ******************************************************* Includes ****************************************************** */
@@ -247,6 +248,7 @@ Execution_State Program_Init(Program_t *program, uint32_t now_ms)
  * - STATE_SETTINGSSCREEN_PAGE1 : Gestion de la page 1 de l'écran de paramètres
  * - STATE_SETTINGSSCREEN_PAGE2_UART : Gestion de la page 2 de l'écran de paramètres pour le protocole UART
  * - STATE_SETTINGSSCREEN_PAGE2_I2C : Gestion de la page 2 de l'écran de paramètres pour le protocole I2C
+ * - STATE_GETTINGDATA_UART : Gestion de l'obtention des données pour le protocole UART
  */
 
 Execution_State Program_Update(Program_t *program, uint32_t now_ms)
@@ -494,102 +496,20 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 				LOGS_info(MODULE_NAME, "First loop in STATE_GETTINGDATA_UART");
 
 				INTERNAL_LED_set(false);
-				GET_UART_init();
-				
-				uart_report_last_ms = now_ms;
-				uart_rx_high_count = 0;
-				uart_rx_low_count = 0;
-				uart_tx_high_count = 0;
-				uart_tx_low_count = 0;
-				uart_reported_lost_events = 0;
-			}
 
-			get_uart_event_t uart_event;
-
-			while (GET_UART_get_event(&uart_event) == EXECUTION_OK)
-			{
-				bool is_rx_channel = false;
-				bool is_tx_channel = false;
-
-				switch (uart_event.channel)
+				if (Analyse_1_Init(program, now_ms) == EXECUTION_ERROR)
 				{
-					case 1:
-						is_rx_channel = (program->RX_channel == CHANNEL_1);
-						is_tx_channel = (program->TX_channel == CHANNEL_1);
-						break;
-
-					case 2:
-						is_rx_channel = (program->RX_channel == CHANNEL_2);
-						is_tx_channel = (program->TX_channel == CHANNEL_2);
-						break;
-
-					case 3:
-						is_rx_channel = (program->RX_channel == CHANNEL_3);
-						is_tx_channel = (program->TX_channel == CHANNEL_3);
-						break;
-
-					case 4:
-						is_rx_channel = (program->RX_channel == CHANNEL_4);
-						is_tx_channel = (program->TX_channel == CHANNEL_4);
-						break;
-
-					default:
-						break;
-				}
-
-				if (is_rx_channel || is_tx_channel)
-				{
-					switch (uart_event.event)
-					{
-						case UART_1_EVENT:
-							if (is_rx_channel)
-								uart_rx_high_count++;
-							if (is_tx_channel)
-								uart_tx_high_count++;
-							break;
-
-						case UART_0_EVENT:
-							if (is_rx_channel)
-								uart_rx_low_count++;
-							if (is_tx_channel)
-								uart_tx_low_count++;
-							break;
-
-						default:
-							break;
-					}
+					LOGS_error(MODULE_NAME, "Settings screen page 2 for I2C protocol initialization failed");
+					INTERNAL_LED_blink(0, 300);
+					return EXECUTION_ERROR;
 				}
 			}
 
-			if ((uint32_t)(now_ms - uart_report_last_ms) >= 1000U)
+			if (Analyse_1_Update(program, now_ms) == EXECUTION_ERROR)
 			{
-				uint32_t lost_events = GET_UART_get_lost_events();
-
-				if (uart_rx_high_count != 0 || uart_rx_low_count != 0 ||
-					uart_tx_high_count != 0 || uart_tx_low_count != 0 ||
-					lost_events != uart_reported_lost_events)
-				{
-					char message[128];
-
-					snprintf(
-						message,
-						sizeof(message),
-						"UART edges/s RX 1=%lu 0=%lu TX 1=%lu 0=%lu lost=%lu",
-						(unsigned long)uart_rx_high_count,
-						(unsigned long)uart_rx_low_count,
-						(unsigned long)uart_tx_high_count,
-						(unsigned long)uart_tx_low_count,
-						(unsigned long)lost_events
-					);
-					LOGS_info(MODULE_NAME, message);
-				}
-
-				uart_rx_high_count = 0;
-				uart_rx_low_count = 0;
-				uart_tx_high_count = 0;
-				uart_tx_low_count = 0;
-				uart_reported_lost_events = lost_events;
-				uart_report_last_ms = now_ms;
+				LOGS_error(MODULE_NAME, "Settings screen page 2 for I2C protocol update failed");
+				INTERNAL_LED_blink(0, 300);
+				return EXECUTION_ERROR;
 			}
 
 			break;
