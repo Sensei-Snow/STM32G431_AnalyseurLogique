@@ -3,7 +3,7 @@
  * @file 				analyse_screen.c
  * @author 				Arthur Retaillaud
  * @creation_date 		15/12/2026
- * @update_date			15/12/2026
+ * @update_date			16/12/2026
  * @see					analyse_screen.h
  * @brief				Implémentation des fonctionnalités liées à l'écran d'analyse.
  *******************************************************************************
@@ -14,7 +14,7 @@
 
 #include "tft_ili9341/stm32g4_ili9341.h"
 #include "../../TFTILI9341_driver_v2/TFTILI9341_driver_v2.h"
-#include "home_screen.h"
+#include "analyse_screen.h"
 #include "../../../utils/logs/logs.h"
 #include "../../../program/program.h"
 #ifndef PROGMEM
