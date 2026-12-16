@@ -266,13 +266,6 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
     
 	int16_t x, y;
 
-	static uint32_t uart_report_last_ms;
-	static uint32_t uart_rx_high_count;
-	static uint32_t uart_rx_low_count;
-	static uint32_t uart_tx_high_count;
-	static uint32_t uart_tx_low_count;
-	static uint32_t uart_reported_lost_events;
-
     //-- State machine -----------------------------------
     switch (SM_GetState(&program->program_sm))
     {
