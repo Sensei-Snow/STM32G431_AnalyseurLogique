@@ -70,12 +70,12 @@ void draw_settings_screen_page1(void)
 	// Cadres des trois boutons
 	ILI9341_putImage_monochrome_v2(95, 80, 130, 36, image_frame_settingsscreen_page1, ILI9341_COLOR_BLACK);
 	ILI9341_putImage_monochrome_v2(95, 128, 130, 36, image_frame_settingsscreen_page1, ILI9341_COLOR_BLACK);
-	ILI9341_putImage_monochrome_v2(95, 176, 130, 36, image_frame_settingsscreen_page1, ILI9341_COLOR_BLACK);
+	ILI9341_putImage_monochrome_v2(95, 176, 130, 36, image_frame_settingsscreen_page1, ILI9341_COLOR_GRAY);
 
 	// Libellés
 	ILI9341_PutCentered(160, 89, "UART", &Font_11x18, ILI9341_COLOR_BLACK, COLOR_PANEL);
 	ILI9341_PutCentered(160, 137, "I2C", &Font_11x18, ILI9341_COLOR_BLACK, COLOR_PANEL);
-	ILI9341_PutCentered(160, 185, "SPI", &Font_11x18, ILI9341_COLOR_BLACK, COLOR_PANEL);
+	ILI9341_PutCentered(160, 185, "SPI", &Font_11x18, ILI9341_COLOR_GRAY, COLOR_PANEL);
 }
 
 void settings_screen_page1_set_uart_visual(void)
