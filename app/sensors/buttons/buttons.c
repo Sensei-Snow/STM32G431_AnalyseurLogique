@@ -21,8 +21,8 @@
 #include "../../utils/logs/logs.h"
 
 /* **************************************************** Private macros *************************************************** */
-#define GPIO_BUTTON_STARTSTOP		GPIOB
-#define PIN_BUTTON_STARTSTOP		GPIO_PIN_0
+#define GPIO_BUTTON_STARTSTOP		GPIOA
+#define PIN_BUTTON_STARTSTOP		GPIO_PIN_1
 #define GPIO_BUTTON_NEXTPAGE		GPIOA
 #define PIN_BUTTON_NEXTPAGE			GPIO_PIN_0
 
