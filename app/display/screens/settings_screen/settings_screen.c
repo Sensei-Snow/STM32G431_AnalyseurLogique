@@ -82,32 +82,44 @@ void settings_screen_page1_set_uart_visual(void)
 {
 	LOGS_info(MODULE_NAME, "Setting UART as the selected protocol");
 
-	const uint16_t y_positions[PROTOCOL_NUMBER] = {80, 128, 176};
-	char *text_button[PROTOCOL_NUMBER] = {"UART", "I2C", "SPI"};
+	// const uint16_t y_positions[PROTOCOL_NUMBER] = {80, 128, 176};
+	// char *text_button[PROTOCOL_NUMBER] = {"UART", "I2C", "SPI"};
+	const uint16_t y_positions[PROTOCOL_NUMBER] = {80, 128};
+	char *text_button[PROTOCOL_NUMBER] = {"UART", "I2C"};
 
-	for (uint8_t i = 0; i < PROTOCOL_NUMBER; i++)
+	for (uint8_t i = 0; i < PROTOCOL_NUMBER-1; i++)
 	{
 		uint16_t color =  (i == 0) ? ILI9341_COLOR_BLUE2 : ILI9341_COLOR_BLACK;
 
 		ILI9341_putImage_monochrome_v2(95, y_positions[i], 130, 36, image_frame_settingsscreen_page1, color);
 		ILI9341_PutCentered(160, y_positions[i] + 9, text_button[i], &Font_11x18, color, COLOR_PANEL);
 	}
+
+	// Désactiver le bouton SPI
+	ILI9341_putImage_monochrome_v2(95, 176, 130, 36, image_frame_settingsscreen_page1, ILI9341_COLOR_GRAY);
+	ILI9341_PutCentered(160, 185, "SPI", &Font_11x18, ILI9341_COLOR_GRAY, COLOR_PANEL);
 }
 
 void settings_screen_page1_set_i2c_visual(void)
 {
 	LOGS_info(MODULE_NAME, "Setting I2C as the selected protocol");
 
-	const uint16_t y_positions[PROTOCOL_NUMBER] = {80, 128, 176};
+	// const uint16_t y_positions[PROTOCOL_NUMBER] = {80, 128, 176};
+	// char *text_button[PROTOCOL_NUMBER] = {"UART", "I2C", "SPI"};
+	const uint16_t y_positions[PROTOCOL_NUMBER] = {80, 128};
 	char *text_button[PROTOCOL_NUMBER] = {"UART", "I2C", "SPI"};
 
-	for (uint8_t i = 0; i < PROTOCOL_NUMBER; i++)
+	for (uint8_t i = 0; i < PROTOCOL_NUMBER-1; i++)
 	{
 		uint16_t color =  (i == 1) ? ILI9341_COLOR_BLUE2 : ILI9341_COLOR_BLACK;
 
 		ILI9341_putImage_monochrome_v2(95, y_positions[i], 130, 36, image_frame_settingsscreen_page1, color);
 		ILI9341_PutCentered(160, y_positions[i] + 9, text_button[i], &Font_11x18, color, COLOR_PANEL);
 	}
+
+	// Désactiver le bouton SPI
+	ILI9341_putImage_monochrome_v2(95, 176, 130, 36, image_frame_settingsscreen_page1, ILI9341_COLOR_GRAY);
+	ILI9341_PutCentered(160, 185, "SPI", &Font_11x18, ILI9341_COLOR_GRAY, COLOR_PANEL);
 }
 
 void settings_screen_page1_set_spi_visual(void)
