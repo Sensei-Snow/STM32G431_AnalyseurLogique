@@ -3,7 +3,7 @@
  * @file 				program.c
  * @author 				Arthur Retaillaud
  * @creation_date 		15/11/2026
- * @update_date			13/12/2026
+ * @update_date			18/12/2026
  * @see					program.h
  * @brief				Implémentation des fonctionnalités liées au programme principal.
  *******************************************************************************
@@ -78,7 +78,7 @@ void reset_program_channels(Program_t *program)
 	program->spi_settings_ok = false;
 }
 
-void set_channel_uart_i2c(Program_t *program, int channel, int signal)
+void set_channel_uart_i2c(Program_t *program, channel_id_t channel, signal_id_t signal)
 {
     All_Signal *channels[] = {
         &program->channel1,
@@ -119,7 +119,7 @@ void set_channel_uart_i2c(Program_t *program, int channel, int signal)
     *channels[channel - 1] = signal;
 
     // Supprime ce signal des autres canaux
-    for (int i = 0; i < 4; i++)
+    for (channel_id_t i = 0; i < CHANNEL_NUMBER; i++)
     {
         if (i != channel - 1 && *channels[i] == signal)
             *channels[i] = NO_SIGNAL;
@@ -216,7 +216,7 @@ void set_channel_uart_i2c(Program_t *program, int channel, int signal)
 	}
 }
 
-Execution_State Program_Init(Program_t *program, uint32_t now_ms)
+Execution_State Program_Init(Program_t *program, time_ms_t now_ms)
 {
     if (program == NULL)
     {
@@ -251,7 +251,7 @@ Execution_State Program_Init(Program_t *program, uint32_t now_ms)
  * - STATE_GETTINGDATA_UART : Gestion de l'obtention des données pour le protocole UART
  */
 
-Execution_State Program_Update(Program_t *program, uint32_t now_ms)
+Execution_State Program_Update(Program_t *program, time_ms_t now_ms)
 {
     if (program == NULL)
     {

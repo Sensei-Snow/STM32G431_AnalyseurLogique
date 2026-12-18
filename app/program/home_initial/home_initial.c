@@ -3,7 +3,7 @@
  * @file 				home_initial.c
  * @author 				Arthur Retaillaud
  * @creation_date 		30/11/2026
- * @update_date			16/12/2026
+ * @update_date			17/12/2026
  * @see					home_initial.c
  * @brief				Implémentation des fonctionnalités liées à la machine à états de l'écran principal.
  *******************************************************************************
@@ -36,7 +36,7 @@
 /* ********************************************** Private functions definitions ****************************************** */
 
 /* ********************************************** Public functions definitions ******************************************* */
-Execution_State HomeInitial_Init(Program_t *program, uint32_t now_ms)
+Execution_State HomeInitial_Init(Program_t *program, time_ms_t now_ms)
 {
     if (program == NULL)
         return EXECUTION_ERROR;
@@ -44,7 +44,7 @@ Execution_State HomeInitial_Init(Program_t *program, uint32_t now_ms)
     return SM_Init(&program->initial_sm, STATE_INITIAL_INIT, now_ms);
 }
 
-Execution_State HomeInitial_Update(Program_t *program, uint32_t now_ms)
+Execution_State HomeInitial_Update(Program_t *program, time_ms_t now_ms)
 {
     if (program == NULL)
         return EXECUTION_ERROR;

@@ -3,7 +3,7 @@
  * @file 				internal_led.c
  * @author 				Arthur Retaillaud
  * @creation_date 		11/11/2026
- * @update_date			18/11/2026
+ * @update_date			17/12/2026
  * @see					internal_led.h
  * @brief				Implémentation des fonctionnalités liées à la LED interne de la carte Nucléo.
  *******************************************************************************
@@ -18,6 +18,7 @@
 #include "stm32g4_gpio.h"
 #include "stm32g4_sys.h"
 #include "internal_led.h"
+#include "../../utils/utils.h"
 #include "../../utils/logs/logs.h"
 
 /* **************************************************** Private macros *************************************************** */
@@ -54,7 +55,7 @@ void INTERNAL_LED_set(bool state)
 	}
 }
 
-void INTERNAL_LED_blink(uint32_t nb_loop, uint32_t delay_ms)
+void INTERNAL_LED_blink(uint32_t nb_loop, time_ms_t delay_ms)
 {
 	if(nb_loop == 0)
 	{

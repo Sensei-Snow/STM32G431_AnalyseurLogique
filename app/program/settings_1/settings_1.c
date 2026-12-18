@@ -3,7 +3,7 @@
  * @file 				settings_1.c
  * @author 				Arthur Retaillaud
  * @creation_date 		28/11/2026
- * @update_date			28/11/2026
+ * @update_date			17/12/2026
  * @see					settings_1.h
  * @brief				Implémentation des fonctionnalités liées à la machine à états de la page 1 de l'écran de paramètres.
  *******************************************************************************
@@ -35,7 +35,7 @@
 /* ********************************************** Private functions definitions ****************************************** */
 
 /* ********************************************** Public functions definitions ******************************************* */
-Execution_State Settings_1_Init(Program_t *program, uint32_t now_ms)
+Execution_State Settings_1_Init(Program_t *program, time_ms_t now_ms)
 {
     if (program == NULL)
         return EXECUTION_ERROR;
@@ -43,7 +43,7 @@ Execution_State Settings_1_Init(Program_t *program, uint32_t now_ms)
     return SM_Init(&program->settings_1_sm, STATE_SETTINGS_1_INIT, now_ms);
 }
 
-Execution_State Settings_1_Update(Program_t *program, uint32_t now_ms)
+Execution_State Settings_1_Update(Program_t *program, time_ms_t now_ms)
 {
     if (program == NULL)
         return EXECUTION_ERROR;

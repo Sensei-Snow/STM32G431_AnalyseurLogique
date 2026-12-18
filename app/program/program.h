@@ -3,7 +3,7 @@
  * @file 				program.h
  * @author 				Arthur Retaillaud
  * @creation_date 		15/11/2026
- * @update_date			16/12/2026
+ * @update_date			18/12/2026
  * @see					program.c
  * @brief				Fichier d'en-tête pour l'implémentation des fonctionnalités liées au programme principal.
  *******************************************************************************
@@ -109,7 +109,7 @@ void reset_program_channels(Program_t *program);
  * @param		channel : Numéro de la voie (1 à 4)
  * @param		signal : Signal à affecter à la voie (RX, TX, SDA, SCL)
  */
-void set_channel_uart_i2c(Program_t *program, int channel, int signal);
+void set_channel_uart_i2c(Program_t *program, channel_id_t channel, signal_id_t signal);
 
 /**
  * @brief		Initialisation de la machine à états du programme principal
@@ -117,7 +117,7 @@ void set_channel_uart_i2c(Program_t *program, int channel, int signal);
  * @param		now_ms : Temps en milisecondes
  * @return		EXECUTION_OK si la machine à états du programme principal s'est initialisée et EXECUTION_ERROR si la machine à états du programme principal n'a pas été créée
  */
-Execution_State Program_Init(Program_t *program, uint32_t now_ms);
+Execution_State Program_Init(Program_t *program, time_ms_t now_ms);
 
 /**
  * @brief		Mise à jour de la machine à états du programme principal
@@ -125,4 +125,4 @@ Execution_State Program_Init(Program_t *program, uint32_t now_ms);
  * @param		now_ms : Temps en milisecondes
  * @return		EXECUTION_OK si le prochain état peut être changé ou EXECUTION_ERROR si la machine à états du programme principal n'a pas été créée ou le prochain état est le même que celui actuel
  */
-Execution_State Program_Update(Program_t *program, uint32_t now_ms);
+Execution_State Program_Update(Program_t *program, time_ms_t now_ms);

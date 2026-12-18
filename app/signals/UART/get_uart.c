@@ -3,7 +3,7 @@
  * @file 				get_art.c
  * @author 				Arthur Retaillaud
  * @creation_date 		02/12/2026
- * @update_date			13/12/2026
+ * @update_date			17/12/2026
  * @see					get_art.h
  * @brief				Implémentation des fonctionnalités liées à l'obtention des signaux UART bruts.
  *******************************************************************************
@@ -53,13 +53,13 @@ typedef struct
  * @param       channel	: Numéro du canal
  * @param       event : Événement à pousser
 */
-static void GET_UART_push_event(uint8_t channel, get_uart_e event);
+static void GET_UART_push_event(channel_id_t channel, get_uart_e event);
 
 /**
  * @brief		Fonction de rappel pour l'EXTI
  * @param       pin_number : Numéro du pin
 */
-static void GET_UART_exti_callback(uint8_t pin_number);
+static void GET_UART_exti_callback(pin_id_t pin_number);
 
 /* ************************************************** Private variables ************************************************** */
 static uart_event_buffer_t event_buffer = {0};
@@ -73,9 +73,9 @@ static const uart_gpio_t uart_gpio[4] =
 };
 
 /* ********************************************** Private functions definitions ****************************************** */
-static void GET_UART_exti_callback(uint8_t pin_number)
+static void GET_UART_exti_callback(pin_id_t pin_number)
 {
-    uint8_t channel;
+    channel_id_t channel;
     GPIO_PinState state;
 
     switch (pin_number)
@@ -111,7 +111,7 @@ static void GET_UART_exti_callback(uint8_t pin_number)
     );
 }
 
-static void GET_UART_push_event(uint8_t channel, get_uart_e event)
+static void GET_UART_push_event(channel_id_t channel, get_uart_e event)
 {
     uint8_t next_head;
 

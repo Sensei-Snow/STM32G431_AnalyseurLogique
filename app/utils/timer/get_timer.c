@@ -3,7 +3,7 @@
  * @file 				get_timer.c
  * @author 				Arthur Retaillaud
  * @creation_date 		13/12/2026
- * @update_date			13/12/2026
+ * @update_date			17/12/2026
  * @see					get_timer.h
  * @brief				Implémentation des fonctionnalités liées au timer matériel TIM2 pour dater les évènements de capture de signaux logiques.
  *******************************************************************************
@@ -12,6 +12,7 @@
 /* ******************************************************* Includes ****************************************************** */
 #include "stm32g4xx_hal.h"
 #include "stm32g4xx_hal_rcc.h"
+#include "../../utils/utils.h"
 #include "get_timer.h"
 
 /* **************************************************** Private macros *************************************************** */
@@ -29,7 +30,6 @@ static TIM_HandleTypeDef htim2;
 /* ********************************************** Private functions definitions ****************************************** */
 
 /* ********************************************** Public functions definitions ******************************************* */
-
 void GET_TIMER_init(void)
 {
     __HAL_RCC_TIM2_CLK_ENABLE();
@@ -44,14 +44,12 @@ void GET_TIMER_init(void)
 
     HAL_TIM_Base_Init(&htim2);
 
-    /* Remise à zéro du compteur */
     __HAL_TIM_SET_COUNTER(&htim2, 0);
 
-    /* Démarrage du compteur */
     HAL_TIM_Base_Start(&htim2);
 }
 
-uint32_t GET_TIMER_get_timestamp(void)
+time_us_t GET_TIMER_get_timestamp(void)
 {
     return __HAL_TIM_GET_COUNTER(&htim2);
 }

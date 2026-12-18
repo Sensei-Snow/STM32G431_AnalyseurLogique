@@ -3,7 +3,7 @@
  * @file 				analyse_1.c
  * @author 				Arthur Retaillaud
  * @creation_date 		16/12/2026
- * @update_date			16/12/2026
+ * @update_date			17/12/2026
  * @see					analyse_1.h
  * @brief				Implémentation des fonctionnalités liées à la machine à états de la page 1 de l'écran d'analyse.
  *******************************************************************************
@@ -35,7 +35,7 @@
 /* ********************************************** Private functions definitions ****************************************** */
 
 /* ********************************************** Public functions definitions ******************************************* */
-Execution_State Analyse_1_Init(Program_t *program, uint32_t now_ms)
+Execution_State Analyse_1_Init(Program_t *program, time_ms_t now_ms)
 {
     if (program == NULL)
         return EXECUTION_ERROR;
@@ -43,14 +43,14 @@ Execution_State Analyse_1_Init(Program_t *program, uint32_t now_ms)
     return SM_Init(&program->analyse_1_sm, STATE_ANALYSE_1_INIT, now_ms);
 }
 
-Execution_State Analyse_1_Update(Program_t *program, uint32_t now_ms)
+Execution_State Analyse_1_Update(Program_t *program, time_ms_t now_ms)
 {
     if (program == NULL)
         return EXECUTION_ERROR;
 
     bool entered = SM_ConsumeStateChange(&program->analyse_1_sm);
 
-    static uint32_t uart_report_last_ms;
+    static time_ms_t uart_report_last_ms;
 	static uint32_t uart_rx_high_count;
 	static uint32_t uart_rx_low_count;
 	static uint32_t uart_tx_high_count;

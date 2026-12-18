@@ -80,7 +80,7 @@ int main(void)
 	}
 
 	while(true) {
-		uint32_t ms_now = HAL_GetTick();
+		time_ms_t ms_now = HAL_GetTick();
 
 		if (Program_Update(&program, ms_now) == EXECUTION_ERROR)
 		{

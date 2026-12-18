@@ -12,6 +12,7 @@
 #pragma once
 
 /* ******************************************************* Includes ****************************************************** */
+#include "../../utils/utils.h"
 
 /* ***************************************************** Public macros *************************************************** */
 #define COLOR_PANEL 	0xDEDB
@@ -29,7 +30,7 @@
  * @param		color : Couleur du fond du texte
  * @return		entier positif de la coordonnée x où a été placé le texte
  */
-uint16_t ILI9341_PutCentered(uint16_t center_x, uint16_t y, char *text, FontDef_t *font, uint16_t text_color, uint16_t color);
+x_t ILI9341_PutCentered(x_t center_x, y_t y, char *text, FontDef_t *font, color_t text_color, color_t color);
 
 /**
  * @brief		Affichage d'un rectangle rempli arrondi sur l'écran TFTILI9341
@@ -40,7 +41,7 @@ uint16_t ILI9341_PutCentered(uint16_t center_x, uint16_t y, char *text, FontDef_
  * @param		radius : Pourcentage d'arrondissement des coins du rectangle
  * @param		color : Couleur du rectangle
  */
-void ILI9341_DrawRoundFilledRectangle(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1, uint16_t radius, uint16_t color);
+void ILI9341_DrawRoundFilledRectangle(x_t x0, y_t y0, x_t x1, y_t y1, uint16_t radius, color_t color);
 
 /**
  * @brief		Affichage d'une image monochrome sur l'écran TFTILI9341 (sans devoir mettre une image avec une taille multiple de 8 mdr)
@@ -51,4 +52,4 @@ void ILI9341_DrawRoundFilledRectangle(uint16_t x0, uint16_t y0, uint16_t x1, uin
  * @param		bmp : Pointeur vers l'image BMP
  * @param		color : Couleur de l'image
  */
-void ILI9341_putImage_monochrome_v2(int16_t x0, int16_t y0, int16_t width, int16_t height, const uint8_t *bmp, uint16_t color);
+void ILI9341_putImage_monochrome_v2(x_t x0, y_t y0, width_t width, height_t height, const uint8_t *bmp, color_t color);

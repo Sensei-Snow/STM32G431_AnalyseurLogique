@@ -3,7 +3,7 @@
  * @file 				state_machine.c
  * @author 				Arthur Retaillaud
  * @creation_date 		15/11/2026
- * @update_date			16/11/2026
+ * @update_date			17/12/2026
  * @see					state_machine.h
  * @brief				Implémentation des fonctionnalités liées à la gestion de machines à états.
  *******************************************************************************
@@ -26,7 +26,7 @@
 /* ********************************************** Private functions definitions ****************************************** */
 
 /* ********************************************** Public functions definitions ******************************************* */
-Execution_State SM_Init(StateMachine_t *sm, uint32_t initial_state, uint32_t now_ms)
+Execution_State SM_Init(StateMachine_t *sm, state_t initial_state, time_ms_t now_ms)
 {
     if (sm == NULL)
     {
@@ -44,7 +44,7 @@ Execution_State SM_Init(StateMachine_t *sm, uint32_t initial_state, uint32_t now
     return EXECUTION_OK;
 }
 
-Execution_State SM_SetState(StateMachine_t *sm, uint32_t new_state, uint32_t now_ms)
+Execution_State SM_SetState(StateMachine_t *sm, state_t new_state, time_ms_t now_ms)
 {
     if (sm == NULL)
     {
@@ -67,7 +67,7 @@ Execution_State SM_SetState(StateMachine_t *sm, uint32_t new_state, uint32_t now
     return EXECUTION_OK;
 }
 
-bool SM_IsState(const StateMachine_t *sm, uint32_t state)
+bool SM_IsState(const StateMachine_t *sm, state_t state)
 {
     if (sm == NULL)
     {
@@ -78,7 +78,7 @@ bool SM_IsState(const StateMachine_t *sm, uint32_t state)
     return (sm->state == state);
 }
 
-uint32_t SM_GetState(const StateMachine_t *sm)
+state_t SM_GetState(const StateMachine_t *sm)
 {
     if (sm == NULL)
     {
@@ -89,7 +89,7 @@ uint32_t SM_GetState(const StateMachine_t *sm)
     return sm->state;
 }
 
-uint32_t SM_GetPreviousState(const StateMachine_t *sm)
+state_t SM_GetPreviousState(const StateMachine_t *sm)
 {
     if (sm == NULL)
     {
@@ -100,7 +100,7 @@ uint32_t SM_GetPreviousState(const StateMachine_t *sm)
     return sm->previous_state;
 }
 
-uint32_t SM_GetStateDuration(const StateMachine_t *sm, uint32_t now_ms)
+time_ms_t SM_GetStateDuration(const StateMachine_t *sm, time_ms_t now_ms)
 {
     if (sm == NULL)
     {
@@ -111,7 +111,7 @@ uint32_t SM_GetStateDuration(const StateMachine_t *sm, uint32_t now_ms)
     return now_ms - sm->state_timestamp;
 }
 
-bool SM_HasTimedOut(const StateMachine_t *sm, uint32_t timeout_ms, uint32_t now_ms)
+bool SM_HasTimedOut(const StateMachine_t *sm, time_ms_t timeout_ms, time_ms_t now_ms)
 {
     return SM_GetStateDuration(sm, now_ms) >= timeout_ms;
 }

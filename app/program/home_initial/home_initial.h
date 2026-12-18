@@ -3,7 +3,7 @@
  * @file 				home_initial.h
  * @author 				Arthur Retaillaud
  * @creation_date 		30/11/2026
- * @update_date			30/11/2026
+ * @update_date			17/12/2026
  * @see					home_initial.c
  * @brief				Fichier d'en-tête pour l'implémentation des fonctionnalités liées à la machine à états de l'écran principal.
  *******************************************************************************
@@ -37,7 +37,7 @@ typedef enum
  * @param		now_ms : Temps actuel en millisecondes
  * @return		EXECUTION_OK si l'initialisation a réussi, sinon EXECUTION_ERROR
  */
-Execution_State HomeInitial_Init(Program_t *program, uint32_t now_ms);
+Execution_State HomeInitial_Init(Program_t *program, time_ms_t now_ms);
 
 /**
  * @brief		Actualisation de la machine à états de l'écran principal
@@ -45,4 +45,4 @@ Execution_State HomeInitial_Init(Program_t *program, uint32_t now_ms);
  * @param		now_ms : Temps actuel en millisecondes
  * @return		EXECUTION_OK si l'actualisation a réussi, sinon EXECUTION_ERROR
  */
-Execution_State HomeInitial_Update(Program_t *program, uint32_t now_ms);
+Execution_State HomeInitial_Update(Program_t *program, time_ms_t now_ms);

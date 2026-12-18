@@ -3,7 +3,7 @@
  * @file 				buttons.c
  * @author 				Arthur Retaillaud
  * @creation_date 		04/11/2026
- * @update_date			15/11/2026
+ * @update_date			17/12/2026
  * @see					buttons.h
  * @brief				Implémentation des fonctionnalités liées aux boutons poussoirs.
  *******************************************************************************
@@ -34,7 +34,7 @@
 void BUTTONS_process_ms(void);
 
 /* ************************************************** Private variables ************************************************** */
-static volatile uint32_t time_buttons_process = 0;
+static volatile time_ms_t time_buttons_process = 0;
 
 /* ********************************************** Private functions definitions ****************************************** */
 void BUTTONS_process_ms(void)

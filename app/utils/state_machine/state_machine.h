@@ -3,7 +3,7 @@
  * @file 				state_machine.h
  * @author 				Arthur Retaillaud
  * @creation_date 		15/11/2026
- * @update_date			16/11/2026
+ * @update_date			17/12/2026
  * @see					state_machine.c
  * @brief				Fichier d'en-tête pour l'implémentation des fonctionnalités liées à la gestion de machines à états.
  *******************************************************************************
@@ -22,10 +22,10 @@
 /* ************************************************** Public types definition ******************************************** */
 typedef struct
 {
-    uint32_t state;
-    uint32_t previous_state;
+    state_t state;
+    state_t previous_state;
 
-    uint32_t state_timestamp;
+    time_ms_t state_timestamp;
 
     bool state_changed;
 
@@ -40,7 +40,7 @@ typedef struct
  * @param		now_ms : Temps en milisecondes
  * @return		EXECUTION_OK si la machine à états s'est initialisée et EXECUTION_ERROR si la machine à états n'a pas été créée
  */
-Execution_State SM_Init(StateMachine_t *sm, uint32_t initial_state, uint32_t now_ms);
+Execution_State SM_Init(StateMachine_t *sm, state_t initial_state, time_ms_t now_ms);
 
 //-- States management -----------------------------------
 /**
@@ -50,7 +50,7 @@ Execution_State SM_Init(StateMachine_t *sm, uint32_t initial_state, uint32_t now
  * @param		now_ms : Temps en milisecondes
  * @return		EXECUTION_OK si le prochain état peut être changé ou EXECUTION_ERROR si la machine à états n'a pas été créée ou le prochain état est le même que celui actuel
  */
-Execution_State SM_SetState(StateMachine_t *sm, uint32_t new_state, uint32_t now_ms);
+Execution_State SM_SetState(StateMachine_t *sm, state_t new_state, time_ms_t now_ms);
 
 /**
  * @brief		Vérifie l'état actuel
@@ -58,21 +58,21 @@ Execution_State SM_SetState(StateMachine_t *sm, uint32_t new_state, uint32_t now
  * @param		state : État à comparer avec celui actuel de la machine à états
  * @return		true si l'état en paramètre est le même que celui actuel de la machine à états, sinon false
  */
-bool SM_IsState(const StateMachine_t *sm, uint32_t state);
+bool SM_IsState(const StateMachine_t *sm, state_t state);
 
 /**
  * @brief		Obtenir l'état actuel
  * @param		sm : Pointeur vers la machine à états
  * @return		État actuel de la machine à états
  */
-uint32_t SM_GetState(const StateMachine_t *sm);
+state_t SM_GetState(const StateMachine_t *sm);
 
 /**
  * @brief		Obtenir l'état précédent
  * @param		sm : Pointeur vers la machine à états
  * @return		État précédent de la machine à états
  */
-uint32_t SM_GetPreviousState(const StateMachine_t *sm);
+state_t SM_GetPreviousState(const StateMachine_t *sm);
 
 //-- Time management -----------------------------------
 /**
@@ -80,7 +80,7 @@ uint32_t SM_GetPreviousState(const StateMachine_t *sm);
  * @param		sm : Pointeur vers la machine à états
  * @param		now_ms : Temps en milisecondes
  */
-uint32_t SM_GetStateDuration(const StateMachine_t *sm, uint32_t now_ms);
+time_ms_t SM_GetStateDuration(const StateMachine_t *sm, time_ms_t now_ms);
 
 /**
  * @brief		Vérifie si un certains temps s'est écoulé dans létat
@@ -89,7 +89,7 @@ uint32_t SM_GetStateDuration(const StateMachine_t *sm, uint32_t now_ms);
  * @param		now_ms : Temps en milisecondes
  * @return		true si le temps donné en pramètre s'est écoulé dans l'état sinon false
  */
-bool SM_HasTimedOut(const StateMachine_t *sm, uint32_t timeout_ms, uint32_t now_ms);
+bool SM_HasTimedOut(const StateMachine_t *sm, time_ms_t timeout_ms, time_ms_t now_ms);
 
 //-- Transitions management -----------------------------------
 /**

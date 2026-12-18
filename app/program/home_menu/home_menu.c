@@ -3,7 +3,7 @@
  * @file 				home_menu.c
  * @author 				Arthur Retaillaud
  * @creation_date 		28/11/2026
- * @update_date			28/11/2026
+ * @update_date			17/12/2026
  * @see					home_menu.c
  * @brief				Implémentation des fonctionnalités liées à la machine à états du menu d'accueil.
  *******************************************************************************
@@ -35,7 +35,7 @@
 /* ********************************************** Private functions definitions ****************************************** */
 
 /* ********************************************** Public functions definitions ******************************************* */
-Execution_State HomeMenu_Init(Program_t *program, uint32_t now_ms)
+Execution_State HomeMenu_Init(Program_t *program, time_ms_t now_ms)
 {
     if (program == NULL)
         return EXECUTION_ERROR;
@@ -43,7 +43,7 @@ Execution_State HomeMenu_Init(Program_t *program, uint32_t now_ms)
     return SM_Init(&program->menu_sm, STATE_MENU_INIT, now_ms);
 }
 
-Execution_State HomeMenu_Update(Program_t *program, uint32_t now_ms)
+Execution_State HomeMenu_Update(Program_t *program, time_ms_t now_ms)
 {
     if (program == NULL)
         return EXECUTION_ERROR;

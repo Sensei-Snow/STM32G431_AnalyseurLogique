@@ -3,7 +3,7 @@
  * @file 				settings_2_i2c.c
  * @author 				Arthur Retaillaud
  * @creation_date 		29/11/2026
- * @update_date			29/11/2026
+ * @update_date			17/12/2026
  * @see					settings_2_i2c.h
  * @brief				Implémentation des fonctionnalités liées à la machine à états de la page 2 de l'écran de paramètres pour le protocole I2C.
  *******************************************************************************
@@ -35,7 +35,7 @@
 /* ********************************************** Private functions definitions ****************************************** */
 
 /* ********************************************** Public functions definitions ******************************************* */
-Execution_State Settings_2_I2C_Init(Program_t *program, uint32_t now_ms)
+Execution_State Settings_2_I2C_Init(Program_t *program, time_ms_t now_ms)
 {
     if (program == NULL)
         return EXECUTION_ERROR;
@@ -43,7 +43,7 @@ Execution_State Settings_2_I2C_Init(Program_t *program, uint32_t now_ms)
     return SM_Init(&program->settings_i2c_sm, STATE_SETTINGS_2_I2C_INIT, now_ms);
 }
 
-Execution_State Settings_2_I2C_Update(Program_t *program, uint32_t now_ms)
+Execution_State Settings_2_I2C_Update(Program_t *program, time_ms_t now_ms)
 {
     if (program == NULL)
         return EXECUTION_ERROR;
