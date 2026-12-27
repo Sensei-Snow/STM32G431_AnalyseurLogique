@@ -16,7 +16,7 @@
 #include "../../utils/state_machine/state_machine.h"
 #include "../../utils/logs/logs.h"
 #include "../../utils/utils.h"
-#include "../../display/screens/home_screen/home_screen.h"
+#include "../../display/screens/analyse_screen/analyse_screen.h"
 #include "tft_ili9341/stm32g4_xpt2046.h"
 #include "../../sensors/buttons/buttons.h"
 #include "../../actuators/internal_led/internal_led.h"
@@ -69,6 +69,8 @@ Execution_State Analyse_1_Update(Program_t *program, time_ms_t now_ms)
             }
 
             GET_UART_init();
+
+			draw_analyse_screen_page1();
 				
             uart_report_last_ms = now_ms;
             uart_rx_high_count = 0;
