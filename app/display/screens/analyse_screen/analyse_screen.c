@@ -24,19 +24,80 @@
 
 /* **************************************************** Private macros *************************************************** */
 #define MODULE_NAME				"ANALYSE_SCREEN"
+#define PLOT_X_MIN				51U
+#define PLOT_X_MAX				299U
+#define PLOT_US_PER_PIXEL		50U
+#define PLOT_MAX_EDGES			250U
+#define RX_PLOT_HIGH_Y			35U
+#define RX_PLOT_LOW_Y			93U
+#define TX_PLOT_HIGH_Y			155U
+#define TX_PLOT_LOW_Y			213U
+
+typedef struct
+{
+	uint8_t x_offset;
+	bool is_high;
+} uart_plot_edge_t;
+
+typedef struct
+{
+	uint16_t last_x;
+	uint16_t last_y;
+	uint16_t edge_count;
+	bool has_level;
+	bool is_high;
+	bool initial_high;
+	bool drawing_enabled;
+	uart_plot_edge_t edges[PLOT_MAX_EDGES];
+} uart_plot_state_t;
 
 /* ************************************************ Private type definition ********************************************** */
 
 /* ********************************************* Private functions declarations ****************************************** */
 
 /* ************************************************** Private variables ************************************************** */
+static time_us_t plot_window_start_us;
+static bool plot_window_started;
+static uart_plot_state_t rx_plot_state;
+static uart_plot_state_t tx_plot_state;
 
 /* ********************************************** Private functions definitions ****************************************** */
+static void erase_uart_plot(
+	const uart_plot_state_t *plot_state,
+	uint16_t high_y,
+	uint16_t low_y)
+{
+	uint16_t last_x = PLOT_X_MIN;
+	uint16_t last_y = plot_state->initial_high ? high_y : low_y;
+
+	ILI9341_DrawPixel(PLOT_X_MIN, last_y, ILI9341_COLOR_WHITE);
+
+	for (uint16_t i = 0; i < plot_state->edge_count; i++)
+	{
+		uint16_t x = PLOT_X_MIN + plot_state->edges[i].x_offset;
+		uint16_t y = plot_state->edges[i].is_high ? high_y : low_y;
+
+		if (x > last_x)
+			ILI9341_DrawLine(last_x, last_y, x, last_y, ILI9341_COLOR_WHITE);
+
+		if (last_y != y)
+			ILI9341_DrawLine(x, last_y, x, y, ILI9341_COLOR_WHITE);
+
+		last_x = x;
+		last_y = y;
+	}
+}
 
 /* ********************************************** Public functions definitions ******************************************* */
 void draw_analyse_screen_page1(void)
 {
 	LOGS_info(MODULE_NAME, "Drawing analyse_screen_page1");
+
+	plot_window_started = false;
+	rx_plot_state = (uart_plot_state_t){0};
+	tx_plot_state = (uart_plot_state_t){0};
+	rx_plot_state.drawing_enabled = true;
+	tx_plot_state.drawing_enabled = true;
 
 	// Fond blanc
 	ILI9341_Fill(ILI9341_COLOR_WHITE);
@@ -85,4 +146,95 @@ void draw_analyse_screen_page1(void)
 	ILI9341_DrawLine(300, 101, 295, 104, ILI9341_COLOR_BLACK);
 	ILI9341_DrawLine(300, 219, 295, 216, ILI9341_COLOR_BLACK);
 	ILI9341_DrawLine(300, 221, 295, 224, ILI9341_COLOR_BLACK);
+}
+
+void draw_analyse_screen_uart_edge(bool is_rx_channel, bool is_high, time_us_t timestamp_us)
+{
+	uart_plot_state_t *plot_state = is_rx_channel ? &rx_plot_state : &tx_plot_state;
+	uint16_t high_y = is_rx_channel ? RX_PLOT_HIGH_Y : TX_PLOT_HIGH_Y;
+	uint16_t low_y = is_rx_channel ? RX_PLOT_LOW_Y : TX_PLOT_LOW_Y;
+	uint16_t color = is_rx_channel ? ILI9341_COLOR_RED : ILI9341_COLOR_BLUE;
+	uint32_t elapsed_us;
+	uint16_t x;
+	uint16_t y = is_high ? high_y : low_y;
+
+	if (!plot_window_started)
+	{
+		plot_window_start_us = timestamp_us;
+		plot_window_started = true;
+	}
+
+	elapsed_us = timestamp_us - plot_window_start_us;
+	if (elapsed_us >= (PLOT_X_MAX - PLOT_X_MIN) * PLOT_US_PER_PIXEL)
+	{
+		erase_uart_plot(&rx_plot_state, RX_PLOT_HIGH_Y, RX_PLOT_LOW_Y);
+		erase_uart_plot(&tx_plot_state, TX_PLOT_HIGH_Y, TX_PLOT_LOW_Y);
+
+		if (rx_plot_state.has_level)
+		{
+			rx_plot_state.last_x = PLOT_X_MIN;
+			rx_plot_state.last_y = rx_plot_state.is_high ? RX_PLOT_HIGH_Y : RX_PLOT_LOW_Y;
+			ILI9341_DrawPixel(PLOT_X_MIN, rx_plot_state.last_y, ILI9341_COLOR_RED);
+			rx_plot_state.initial_high = rx_plot_state.is_high;
+			rx_plot_state.edge_count = 0;
+			rx_plot_state.drawing_enabled = true;
+		}
+		if (tx_plot_state.has_level)
+		{
+			tx_plot_state.last_x = PLOT_X_MIN;
+			tx_plot_state.last_y = tx_plot_state.is_high ? TX_PLOT_HIGH_Y : TX_PLOT_LOW_Y;
+			ILI9341_DrawPixel(PLOT_X_MIN, tx_plot_state.last_y, ILI9341_COLOR_BLUE);
+			tx_plot_state.initial_high = tx_plot_state.is_high;
+			tx_plot_state.edge_count = 0;
+			tx_plot_state.drawing_enabled = true;
+		}
+		if (!rx_plot_state.has_level)
+		{
+			rx_plot_state.edge_count = 0;
+			rx_plot_state.drawing_enabled = true;
+		}
+		if (!tx_plot_state.has_level)
+		{
+			tx_plot_state.edge_count = 0;
+			tx_plot_state.drawing_enabled = true;
+		}
+
+		plot_window_start_us = timestamp_us;
+		elapsed_us = 0;
+	}
+
+	x = PLOT_X_MIN + (uint16_t)(elapsed_us / PLOT_US_PER_PIXEL);
+
+	if (!plot_state->has_level)
+	{
+		plot_state->has_level = true;
+		plot_state->is_high = !is_high;
+		plot_state->initial_high = !is_high;
+		plot_state->last_x = PLOT_X_MIN;
+		plot_state->last_y = plot_state->is_high ? high_y : low_y;
+	}
+
+	if (plot_state->drawing_enabled)
+	{
+		if (plot_state->edge_count == PLOT_MAX_EDGES)
+		{
+			plot_state->drawing_enabled = false;
+		}
+		else
+		{
+			if (x > plot_state->last_x)
+				ILI9341_DrawLine(plot_state->last_x, plot_state->last_y, x, plot_state->last_y, color);
+
+			if (plot_state->last_y != y)
+				ILI9341_DrawLine(x, plot_state->last_y, x, y, color);
+
+			plot_state->edges[plot_state->edge_count].x_offset = x - PLOT_X_MIN;
+			plot_state->edges[plot_state->edge_count].is_high = is_high;
+			plot_state->edge_count++;
+		}
+	}
+
+	plot_state->last_x = x;
+	plot_state->last_y = y;
+	plot_state->is_high = is_high;
 }

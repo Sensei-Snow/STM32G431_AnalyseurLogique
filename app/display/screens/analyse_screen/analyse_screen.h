@@ -12,6 +12,9 @@
 #pragma once
 
 /* ******************************************************* Includes ****************************************************** */
+#include <stdbool.h>
+
+#include "../../../utils/utils.h"
 
 /* ***************************************************** Public macros *************************************************** */
 
@@ -22,3 +25,11 @@
  * @brief		Dessine la page 1 de l'écran d'analyse
 */
 void draw_analyse_screen_page1(void);
+
+/**
+ * @brief		Trace un front UART sur le chronogramme RX ou TX
+ * @param		is_rx_channel : true pour RX, false pour TX
+ * @param		is_high : niveau logique apres le front
+ * @param		timestamp_us : horodatage du front en microsecondes
+*/
+void draw_analyse_screen_uart_edge(bool is_rx_channel, bool is_high, time_us_t timestamp_us);
