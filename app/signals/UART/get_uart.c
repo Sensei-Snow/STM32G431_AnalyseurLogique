@@ -3,7 +3,7 @@
  * @file 				get_art.c
  * @author 				Arthur Retaillaud
  * @creation_date 		02/12/2026
- * @update_date			17/12/2026
+ * @update_date			27/12/2026
  * @see					get_art.h
  * @brief				Implémentation des fonctionnalités liées à l'obtention des signaux UART bruts.
  *******************************************************************************
@@ -125,7 +125,7 @@ static void GET_UART_push_event(channel_id_t channel, get_uart_e event)
 
     event_buffer.buffer[event_buffer.head].channel = channel;
     event_buffer.buffer[event_buffer.head].event = event;
-    event_buffer.buffer[event_buffer.head].timestamp_ms = GET_TIMER_get_timestamp();
+    event_buffer.buffer[event_buffer.head].timestamp_us = GET_TIMER_get_timestamp();
 
     event_buffer.head = next_head;
 }

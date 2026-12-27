@@ -3,7 +3,7 @@
  * @file 				get_uart.h
  * @author 				Arthur Retaillaud
  * @creation_date 		02/12/2026
- * @update_date			17/12/2026
+ * @update_date			27/12/2026
  * @see					get_uart.c
  * @brief				Fichier d'en-tête pour l'implémentation des fonctionnalités liées à l'obtention des signaux UART bruts.
  *******************************************************************************
@@ -38,7 +38,7 @@ typedef struct
 {
     channel_id_t channel;
     get_uart_e event;
-	time_ms_t timestamp_ms;
+	time_us_t timestamp_us;
 
 } get_uart_event_t;
 
