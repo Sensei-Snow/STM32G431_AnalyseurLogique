@@ -3,7 +3,7 @@
  * @file 				get_timer.c
  * @author 				Arthur Retaillaud
  * @creation_date 		13/12/2026
- * @update_date			17/12/2026
+ * @update_date			27/12/2026
  * @see					get_timer.h
  * @brief				Implémentation des fonctionnalités liées au timer matériel TIM2 pour dater les évènements de capture de signaux logiques.
  *******************************************************************************
