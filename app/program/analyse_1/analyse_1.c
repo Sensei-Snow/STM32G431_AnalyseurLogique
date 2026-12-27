@@ -25,8 +25,17 @@
 
 /* **************************************************** Private macros *************************************************** */
 #define MODULE_NAME         "ANALYSE_1"
+#define UART_PLOT_EVENT_BUFFER_SIZE 128U
+#define UART_PLOT_RX_MASK  0x01U
+#define UART_PLOT_TX_MASK  0x02U
 
 /* ************************************************ Private type definition ********************************************** */
+typedef struct
+{
+    time_us_t timestamp_us;
+    uint8_t channel_mask;
+    bool is_high;
+} uart_plot_event_t;
 
 /* ********************************************* Private functions declarations ****************************************** */
 
@@ -56,6 +65,9 @@ Execution_State Analyse_1_Update(Program_t *program, time_ms_t now_ms)
 	static uint32_t uart_tx_high_count;
 	static uint32_t uart_tx_low_count;
 	static uint32_t uart_reported_lost_events;
+    static uart_plot_event_t uart_plot_events[UART_PLOT_EVENT_BUFFER_SIZE];
+    static uint8_t uart_plot_event_head;
+    static uint8_t uart_plot_event_count;
 
     switch (SM_GetState(&program->analyse_1_sm))
     {
@@ -78,6 +90,8 @@ Execution_State Analyse_1_Update(Program_t *program, time_ms_t now_ms)
             uart_tx_high_count = 0;
             uart_tx_low_count = 0;
             uart_reported_lost_events = 0;
+            uart_plot_event_head = 0;
+            uart_plot_event_count = 0;
 
             break;
             
@@ -118,6 +132,24 @@ Execution_State Analyse_1_Update(Program_t *program, time_ms_t now_ms)
 
 				if (is_rx_channel || is_tx_channel)
 				{
+					bool is_high = (uart_event.event == UART_1_EVENT);
+                    uint8_t channel_mask = 0;
+
+					if (uart_event.event == UART_1_EVENT || uart_event.event == UART_0_EVENT)
+					{
+						if (is_rx_channel)
+                            channel_mask |= UART_PLOT_RX_MASK;
+						if (is_tx_channel)
+                            channel_mask |= UART_PLOT_TX_MASK;
+
+                        uart_plot_events[uart_plot_event_head].timestamp_us = uart_event.timestamp_us;
+                        uart_plot_events[uart_plot_event_head].channel_mask = channel_mask;
+                        uart_plot_events[uart_plot_event_head].is_high = is_high;
+                        uart_plot_event_head = (uart_plot_event_head + 1U) % UART_PLOT_EVENT_BUFFER_SIZE;
+                        if (uart_plot_event_count < UART_PLOT_EVENT_BUFFER_SIZE)
+                            uart_plot_event_count++;
+					}
+
 					switch (uart_event.event)
 					{
 						case UART_1_EVENT:
@@ -162,6 +194,18 @@ Execution_State Analyse_1_Update(Program_t *program, time_ms_t now_ms)
 					);
 					LOGS_info(MODULE_NAME, message);
 				}
+
+                uint8_t first_event = (uart_plot_event_head + UART_PLOT_EVENT_BUFFER_SIZE - uart_plot_event_count) % UART_PLOT_EVENT_BUFFER_SIZE;
+                for (uint8_t i = 0; i < uart_plot_event_count; i++)
+                {
+                    uart_plot_event_t *plot_event = &uart_plot_events[(first_event + i) % UART_PLOT_EVENT_BUFFER_SIZE];
+
+                    if ((plot_event->channel_mask & UART_PLOT_RX_MASK) != 0)
+                        draw_analyse_screen_uart_edge(true, plot_event->is_high, plot_event->timestamp_us);
+                    if ((plot_event->channel_mask & UART_PLOT_TX_MASK) != 0)
+                        draw_analyse_screen_uart_edge(false, plot_event->is_high, plot_event->timestamp_us);
+                }
+                uart_plot_event_count = 0;
 
 				uart_rx_high_count = 0;
 				uart_rx_low_count = 0;
