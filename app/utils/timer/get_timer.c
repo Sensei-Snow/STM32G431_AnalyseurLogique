@@ -32,11 +32,16 @@ static TIM_HandleTypeDef htim2;
 /* ********************************************** Public functions definitions ******************************************* */
 void GET_TIMER_init(void)
 {
+    uint32_t timer_clock_hz = HAL_RCC_GetPCLK1Freq();
+
     __HAL_RCC_TIM2_CLK_ENABLE();
+
+    if ((RCC->CFGR & RCC_CFGR_PPRE1) != RCC_CFGR_PPRE1_DIV1)
+        timer_clock_hz *= 2U;
 
     htim2.Instance = TIM2;
 
-    htim2.Init.Prescaler = 169;
+    htim2.Init.Prescaler = (timer_clock_hz / 1000000U) - 1U;
     htim2.Init.CounterMode = TIM_COUNTERMODE_UP;
     htim2.Init.Period = 0xFFFFFFFF;
     htim2.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
