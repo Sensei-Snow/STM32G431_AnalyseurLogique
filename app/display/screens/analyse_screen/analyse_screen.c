@@ -30,9 +30,9 @@
 #define PLOT_X_MAX				299U
 #define PLOT_US_PER_PIXEL		50U
 #define PLOT_MAX_EDGES			250U
-#define RX_PLOT_HIGH_Y			35U
+#define RX_PLOT_HIGH_Y			32U
 #define RX_PLOT_LOW_Y			93U
-#define TX_PLOT_HIGH_Y			155U
+#define TX_PLOT_HIGH_Y			152U
 #define TX_PLOT_LOW_Y			213U
 
 /* ************************************************ Private type definition ********************************************** */
