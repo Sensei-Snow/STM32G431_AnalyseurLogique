@@ -3,7 +3,7 @@
  * @file 				state_machine.c
  * @author 				Arthur Retaillaud
  * @creation_date 		15/11/2026
- * @update_date			17/12/2026
+ * @update_date			28/12/2026
  * @see					state_machine.h
  * @brief				Implémentation des fonctionnalités liées à la gestion de machines à états.
  *******************************************************************************
@@ -16,8 +16,10 @@
 #include "../logs/logs.h"
 #include "../utils.h"
 
-/* ************************************************ Private type definition ********************************************** */
+/* **************************************************** Private macros *************************************************** */
 #define MODULE_NAME		"STATE MACHINE"
+
+/* ************************************************ Private type definition ********************************************** */
 
 /* ********************************************* Private functions declarations ****************************************** */
 
