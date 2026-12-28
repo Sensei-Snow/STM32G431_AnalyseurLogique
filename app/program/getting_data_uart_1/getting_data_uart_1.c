@@ -1,10 +1,10 @@
 /**
  *******************************************************************************
- * @file 				analyse_1.c
+ * @file 				getting_data_uart_1.c
  * @author 				Arthur Retaillaud
  * @creation_date 		16/12/2026
  * @update_date			28/12/2026
- * @see					analyse_1.h
+ * @see					getting_data_uart_1.h
  * @brief				Implémentation des fonctionnalités liées à la machine à états de la page 1 de l'écran d'analyse.
  *******************************************************************************
 */
@@ -17,14 +17,13 @@
 #include "../../utils/logs/logs.h"
 #include "../../utils/utils.h"
 #include "../../display/screens/analyse_screen/analyse_screen.h"
-#include "tft_ili9341/stm32g4_xpt2046.h"
 #include "../../sensors/buttons/buttons.h"
 #include "../../actuators/internal_led/internal_led.h"
 #include "../../signals/UART/get_uart.h"
-#include "analyse_1.h"
+#include "getting_data_uart_1.h"
 
 /* **************************************************** Private macros *************************************************** */
-#define MODULE_NAME         "ANALYSE_1"
+#define MODULE_NAME         "GETTING_DATA_UART_1"
 #define UART_PLOT_EVENT_BUFFER_SIZE 128U
 #define UART_PLOT_RX_MASK  0x01U
 #define UART_PLOT_TX_MASK  0x02U
@@ -47,20 +46,20 @@ typedef struct
 /* ********************************************** Private functions definitions ****************************************** */
 
 /* ********************************************** Public functions definitions ******************************************* */
-Execution_State Analyse_1_Init(Program_t *program, time_ms_t now_ms)
+Execution_State GettingData_UART_Page1_Init(Program_t *program, time_ms_t now_ms)
 {
     if (program == NULL)
         return EXECUTION_ERROR;
 
-    return SM_Init(&program->analyse_1_sm, STATE_ANALYSE_1_INIT, now_ms);
+    return SM_Init(&program->getting_data_uart_1_sm, STATE_GETTING_DATA_UART_1_INIT, now_ms);
 }
 
-Execution_State Analyse_1_Update(Program_t *program, time_ms_t now_ms)
+Execution_State GettingData_UART_Page1_Update(Program_t *program, time_ms_t now_ms)
 {
     if (program == NULL)
         return EXECUTION_ERROR;
 
-    bool entered = SM_ConsumeStateChange(&program->analyse_1_sm);
+    bool entered = SM_ConsumeStateChange(&program->getting_data_uart_1_sm);
 
     static time_ms_t uart_report_last_ms;
 	static uint32_t uart_rx_high_count;
@@ -72,14 +71,14 @@ Execution_State Analyse_1_Update(Program_t *program, time_ms_t now_ms)
     static uint8_t uart_plot_event_head;
     static uint8_t uart_plot_event_count;
 
-    switch (SM_GetState(&program->analyse_1_sm))
+    switch (SM_GetState(&program->getting_data_uart_1_sm))
     {
-        case STATE_ANALYSE_1_INIT:
+        case STATE_GETTING_DATA_UART_1_INIT:
             if (entered)
             {
-                LOGS_info(MODULE_NAME, "Entering STATE_ANALYSE_1_INIT");
+                LOGS_info(MODULE_NAME, "Entering STATE_GETTING_DATA_UART_1_INIT");
 
-                if (SM_SetState(&program->analyse_1_sm, STATE_ANALYSE_1_ACTIVE, now_ms) == EXECUTION_ERROR)
+                if (SM_SetState(&program->getting_data_uart_1_sm, STATE_GETTING_DATA_UART_1_ACTIVE, now_ms) == EXECUTION_ERROR)
                     return EXECUTION_ERROR;
             }
 
@@ -98,7 +97,7 @@ Execution_State Analyse_1_Update(Program_t *program, time_ms_t now_ms)
 
             break;
             
-        case STATE_ANALYSE_1_ACTIVE:
+        case STATE_GETTING_DATA_UART_1_ACTIVE:
         {
             get_uart_event_t uart_event;
 
@@ -224,6 +223,18 @@ Execution_State Analyse_1_Update(Program_t *program, time_ms_t now_ms)
 				if (SM_SetState(&program->program_sm, STATE_HOMESCREEN_INITIAL, now_ms) == EXECUTION_ERROR)
 				{
 					LOGS_error(MODULE_NAME, "Failed to set state to STATE_HOMESCREEN_INITIAL");
+					INTERNAL_LED_blink(0, 300);
+					return EXECUTION_ERROR;
+				}
+				INTERNAL_LED_set(true);
+			}
+
+			if (BUTTON_nextpage_read())
+			{
+				LOGS_info(MODULE_NAME, "Next page button pressed");
+				if (SM_SetState(&program->program_sm, STATE_GETTINGDATA_UART_PAGE2, now_ms) == EXECUTION_ERROR)
+				{
+					LOGS_error(MODULE_NAME, "Failed to set state to STATE_GETTINGDATA_UART_PAGE2");
 					INTERNAL_LED_blink(0, 300);
 					return EXECUTION_ERROR;
 				}

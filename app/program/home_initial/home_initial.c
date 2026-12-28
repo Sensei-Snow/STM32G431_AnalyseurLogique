@@ -127,7 +127,7 @@ Execution_State HomeInitial_Update(Program_t *program, time_ms_t now_ms)
 				else if (program->protocol == UART && program->uart_settings_ok)
 				{
 					LOGS_info(MODULE_NAME, "Starting UART communication");
-					if (SM_SetState(&program->program_sm, STATE_GETTINGDATA_UART, now_ms) == EXECUTION_ERROR)
+					if (SM_SetState(&program->program_sm, STATE_GETTINGDATA_UART_PAGE1, now_ms) == EXECUTION_ERROR)
 					{
 						LOGS_error(MODULE_NAME, "Failed to set state to STATE_GETTINGDATA_UART");
 						INTERNAL_LED_blink(0, 300);

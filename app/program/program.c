@@ -4,6 +4,7 @@
  * @author 				Arthur Retaillaud
  * @creation_date 		15/11/2026
  * @update_date			18/12/2026
+ * @update_date			28/12/2026
  * @see					program.h
  * @brief				Implémentation des fonctionnalités liées au programme principal.
  *******************************************************************************
@@ -32,6 +33,7 @@
 #include "settings_2_uart/settings_2_uart.h"
 #include "settings_2_i2c/settings_2_i2c.h"
 #include "analyse_1/analyse_1.h"
+#include "getting_data_uart_1/getting_data_uart_1.h"
 #include "program.h"
 
 /* ******************************************************* Includes ****************************************************** */
@@ -484,23 +486,29 @@ Execution_State Program_Update(Program_t *program, time_ms_t now_ms)
 			break;
 
 		case STATE_GETTINGDATA_UART:
+		case STATE_GETTINGDATA_UART_PAGE1:
 			if (entered)
 			{
 				LOGS_info(MODULE_NAME, "First loop in STATE_GETTINGDATA_UART");
+				LOGS_info(MODULE_NAME, "First loop in STATE_GETTINGDATA_UART_PAGE1");
 
 				INTERNAL_LED_set(false);
 
 				if (Analyse_1_Init(program, now_ms) == EXECUTION_ERROR)
+				if (GettingData_UART_Page1_Init(program, now_ms) == EXECUTION_ERROR)
 				{
 					LOGS_error(MODULE_NAME, "Settings screen page 2 for I2C protocol initialization failed");
+					LOGS_error(MODULE_NAME, "Failed to initialize getting data for UART protocol page 1");
 					INTERNAL_LED_blink(0, 300);
 					return EXECUTION_ERROR;
 				}
 			}
 
 			if (Analyse_1_Update(program, now_ms) == EXECUTION_ERROR)
+			if (GettingData_UART_Page1_Update(program, now_ms) == EXECUTION_ERROR)
 			{
 				LOGS_error(MODULE_NAME, "Settings screen page 2 for I2C protocol update failed");
+				LOGS_error(MODULE_NAME, "Failed to update getting data for UART protocol page 1");
 				INTERNAL_LED_blink(0, 300);
 				return EXECUTION_ERROR;
 			}
