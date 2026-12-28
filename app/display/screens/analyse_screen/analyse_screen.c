@@ -159,6 +159,16 @@ void draw_analyse_screen_page1(void)
 	ILI9341_DrawLine(300, 221, 295, 224, ILI9341_COLOR_BLACK);
 }
 
+void draw_analyse_screen_page2(void)
+{
+	LOGS_info(MODULE_NAME, "Drawing analyse_screen_page2");
+
+	// Fond blanc
+	ILI9341_Fill(ILI9341_COLOR_WHITE);
+
+	// TODO : Ajouter le contenu de la page 2 ici
+}
+
 void draw_analyse_screen_uart_edge(bool is_rx_channel, bool is_high, time_us_t timestamp_us)
 {
 	uart_plot_state_t *plot_state = is_rx_channel ? &rx_plot_state : &tx_plot_state;
