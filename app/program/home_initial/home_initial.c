@@ -3,7 +3,7 @@
  * @file 				home_initial.c
  * @author 				Arthur Retaillaud
  * @creation_date 		30/11/2026
- * @update_date			17/12/2026
+ * @update_date			28//12/2026
  * @see					home_initial.c
  * @brief				Implémentation des fonctionnalités liées à la machine à états de l'écran principal.
  *******************************************************************************
@@ -119,6 +119,7 @@ Execution_State HomeInitial_Update(Program_t *program, time_ms_t now_ms)
 
 			if (BUTTON_startstop_read())
 			{
+				LOGS_info(MODULE_NAME, "Start/Stop button pressed");
 				if (program->protocol == NO_PROTOCOL)
 				{
 					LOGS_info(MODULE_NAME, "No protocol selected");
@@ -132,6 +133,7 @@ Execution_State HomeInitial_Update(Program_t *program, time_ms_t now_ms)
 						INTERNAL_LED_blink(0, 300);
 						return EXECUTION_ERROR;
 					}
+					INTERNAL_LED_set(true);
 				}
 				else if (program->protocol == I2C && program->i2c_settings_ok)
 				{
