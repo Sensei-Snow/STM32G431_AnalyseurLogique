@@ -218,6 +218,18 @@ Execution_State Analyse_1_Update(Program_t *program, time_ms_t now_ms)
 				uart_report_last_ms = now_ms;
 			}
 
+			if (BUTTON_startstop_read())
+			{
+				LOGS_info(MODULE_NAME, "Start/Stop button pressed");
+				if (SM_SetState(&program->program_sm, STATE_HOMESCREEN_INITIAL, now_ms) == EXECUTION_ERROR)
+				{
+					LOGS_error(MODULE_NAME, "Failed to set state to STATE_HOMESCREEN_INITIAL");
+					INTERNAL_LED_blink(0, 300);
+					return EXECUTION_ERROR;
+				}
+				INTERNAL_LED_set(true);
+			}
+
             break;
         }
 
