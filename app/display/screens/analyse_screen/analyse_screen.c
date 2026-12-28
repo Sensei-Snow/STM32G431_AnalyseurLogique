@@ -3,7 +3,7 @@
  * @file 				analyse_screen.c
  * @author 				Arthur Retaillaud
  * @creation_date 		15/12/2026
- * @update_date			16/12/2026
+ * @update_date			28/12/2026
  * @see					analyse_screen.h
  * @brief				Implémentation des fonctionnalités liées à l'écran d'analyse.
  *******************************************************************************
@@ -17,6 +17,7 @@
 #include "analyse_screen.h"
 #include "../../../utils/logs/logs.h"
 #include "../../../program/program.h"
+#include "../../../utils/utils.h"
 #ifndef PROGMEM
 #define PROGMEM
 #endif
@@ -24,6 +25,7 @@
 
 /* **************************************************** Private macros *************************************************** */
 #define MODULE_NAME				"ANALYSE_SCREEN"
+
 #define PLOT_X_MIN				51U
 #define PLOT_X_MAX				299U
 #define PLOT_US_PER_PIXEL		50U
@@ -33,16 +35,23 @@
 #define TX_PLOT_HIGH_Y			155U
 #define TX_PLOT_LOW_Y			213U
 
+/* ************************************************ Private type definition ********************************************** */
+/**
+ * @brief		Structure pour stocker l'état du tracé UART
+*/
 typedef struct
 {
-	uint8_t x_offset;
+	x_t x_offset;
 	bool is_high;
 } uart_plot_edge_t;
 
+/**
+ * @brief		Structure pour stocker l'état du tracé UART
+*/
 typedef struct
 {
-	uint16_t last_x;
-	uint16_t last_y;
+	x_t last_x;
+	y_t last_y;
 	uint16_t edge_count;
 	bool has_level;
 	bool is_high;
@@ -51,9 +60,14 @@ typedef struct
 	uart_plot_edge_t edges[PLOT_MAX_EDGES];
 } uart_plot_state_t;
 
-/* ************************************************ Private type definition ********************************************** */
-
 /* ********************************************* Private functions declarations ****************************************** */
+/**
+ * @brief		Efface le chronogramme UART en utilisant l'état du tracé et les coordonnées verticales des niveaux haut et bas
+ * @param		plot_state : état du tracé UART
+ * @param		high_y : coordonnée verticale du niveau haut
+ * @param		low_y : coordonnée verticale du niveau bas
+*/
+static void erase_uart_plot(const uart_plot_state_t *plot_state, y_t high_y, y_t low_y);
 
 /* ************************************************** Private variables ************************************************** */
 static time_us_t plot_window_start_us;
@@ -62,20 +76,17 @@ static uart_plot_state_t rx_plot_state;
 static uart_plot_state_t tx_plot_state;
 
 /* ********************************************** Private functions definitions ****************************************** */
-static void erase_uart_plot(
-	const uart_plot_state_t *plot_state,
-	uint16_t high_y,
-	uint16_t low_y)
+static void erase_uart_plot(const uart_plot_state_t *plot_state, y_t high_y, y_t low_y)
 {
-	uint16_t last_x = PLOT_X_MIN;
-	uint16_t last_y = plot_state->initial_high ? high_y : low_y;
+	x_t last_x = PLOT_X_MIN;
+	y_t last_y = plot_state->initial_high ? high_y : low_y;
 
 	ILI9341_DrawPixel(PLOT_X_MIN, last_y, ILI9341_COLOR_WHITE);
 
 	for (uint16_t i = 0; i < plot_state->edge_count; i++)
 	{
-		uint16_t x = PLOT_X_MIN + plot_state->edges[i].x_offset;
-		uint16_t y = plot_state->edges[i].is_high ? high_y : low_y;
+		x_t x = PLOT_X_MIN + plot_state->edges[i].x_offset;
+		y_t y = plot_state->edges[i].is_high ? high_y : low_y;
 
 		if (x > last_x)
 			ILI9341_DrawLine(last_x, last_y, x, last_y, ILI9341_COLOR_WHITE);
@@ -151,12 +162,12 @@ void draw_analyse_screen_page1(void)
 void draw_analyse_screen_uart_edge(bool is_rx_channel, bool is_high, time_us_t timestamp_us)
 {
 	uart_plot_state_t *plot_state = is_rx_channel ? &rx_plot_state : &tx_plot_state;
-	uint16_t high_y = is_rx_channel ? RX_PLOT_HIGH_Y : TX_PLOT_HIGH_Y;
-	uint16_t low_y = is_rx_channel ? RX_PLOT_LOW_Y : TX_PLOT_LOW_Y;
-	uint16_t color = is_rx_channel ? ILI9341_COLOR_RED : ILI9341_COLOR_BLUE;
-	uint32_t elapsed_us;
-	uint16_t x;
-	uint16_t y = is_high ? high_y : low_y;
+	y_t high_y = is_rx_channel ? RX_PLOT_HIGH_Y : TX_PLOT_HIGH_Y;
+	y_t low_y = is_rx_channel ? RX_PLOT_LOW_Y : TX_PLOT_LOW_Y;
+	color_t color = is_rx_channel ? ILI9341_COLOR_RED : ILI9341_COLOR_BLUE;
+	time_us_t elapsed_us;
+	x_t x;
+	y_t y = is_high ? high_y : low_y;
 
 	if (!plot_window_started)
 	{

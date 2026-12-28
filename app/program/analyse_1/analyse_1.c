@@ -3,7 +3,7 @@
  * @file 				analyse_1.c
  * @author 				Arthur Retaillaud
  * @creation_date 		16/12/2026
- * @update_date			17/12/2026
+ * @update_date			28/12/2026
  * @see					analyse_1.h
  * @brief				Implémentation des fonctionnalités liées à la machine à états de la page 1 de l'écran d'analyse.
  *******************************************************************************
@@ -30,6 +30,9 @@
 #define UART_PLOT_TX_MASK  0x02U
 
 /* ************************************************ Private type definition ********************************************** */
+/**
+ * @brief		Structure pour stocker les informations d'un événement de tracé UART
+*/
 typedef struct
 {
     time_us_t timestamp_us;
