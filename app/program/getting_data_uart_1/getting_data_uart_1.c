@@ -3,7 +3,7 @@
  * @file 				getting_data_uart_1.c
  * @author 				Arthur Retaillaud
  * @creation_date 		16/12/2026
- * @update_date			28/12/2026
+ * @update_date			29/12/2026
  * @see					getting_data_uart_1.h
  * @brief				Implémentation des fonctionnalités liées à la machine à états de la page 1 de l'écran d'analyse.
  *******************************************************************************
@@ -84,7 +84,7 @@ Execution_State GettingData_UART_Page1_Update(Program_t *program, time_ms_t now_
 
             GET_UART_init();
 
-			draw_analyse_screen_page1();
+			draw_analyse_screen_page1_uart();
 				
             uart_report_last_ms = now_ms;
             uart_rx_high_count = 0;

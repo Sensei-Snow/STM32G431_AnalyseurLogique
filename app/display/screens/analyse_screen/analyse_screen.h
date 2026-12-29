@@ -24,7 +24,7 @@
 /**
  * @brief		Dessine la page 1 de l'écran d'analyse
 */
-void draw_analyse_screen_page1(void);
+void draw_analyse_screen_page1_uart(void);
 
 /**
  * @brief		Trace un front UART sur le chronogramme RX ou TX
@@ -37,7 +37,7 @@ void draw_analyse_screen_uart_edge(bool is_rx_channel, bool is_high, time_us_t t
 /**
  * @brief		Dessine la page 2 de l'écran d'analyse
 */
-void draw_analyse_screen_page2(void);
+void draw_analyse_screen_page2_uart(void);
 
 /**
  * @brief		Met à jour la page 2 de l'écran d'analyse
@@ -47,4 +47,4 @@ void draw_analyse_screen_page2(void);
  * @param		uart_tx_low_count : nombre de fronts bas sur le canal TX
  * @param		uart_lost_events : nombre d'événements perdus
 */
-void update_analyse_screen_page2(uint32_t uart_rx_high_count, uint32_t uart_rx_low_count, uint32_t uart_tx_high_count, uint32_t uart_tx_low_count, uint32_t uart_lost_events);
+void update_analyse_screen_page2_uart(uint32_t uart_rx_high_count, uint32_t uart_rx_low_count, uint32_t uart_tx_high_count, uint32_t uart_tx_low_count, uint32_t uart_lost_events);

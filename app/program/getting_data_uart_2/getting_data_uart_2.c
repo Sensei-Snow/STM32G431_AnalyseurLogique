@@ -69,7 +69,7 @@ Execution_State GettingData_UART_Page2_Update(Program_t *program, time_ms_t now_
 
             GET_UART_init();
 
-			draw_analyse_screen_page2();
+			draw_analyse_screen_page2_uart();
 				
             uart_report_last_ms = now_ms;
             uart_rx_high_count = 0;
@@ -161,7 +161,7 @@ Execution_State GettingData_UART_Page2_Update(Program_t *program, time_ms_t now_
 					);
 					LOGS_info(MODULE_NAME, message);
 
-					update_analyse_screen_page2(uart_rx_high_count, uart_rx_low_count, uart_tx_high_count, uart_tx_low_count, lost_events);
+					update_analyse_screen_page2_uart(uart_rx_high_count, uart_rx_low_count, uart_tx_high_count, uart_tx_low_count, lost_events);
 				}
 
 				uart_rx_high_count = 0;

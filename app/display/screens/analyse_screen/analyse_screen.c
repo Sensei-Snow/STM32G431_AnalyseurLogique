@@ -100,7 +100,7 @@ static void erase_uart_plot(const uart_plot_state_t *plot_state, y_t high_y, y_t
 }
 
 /* ********************************************** Public functions definitions ******************************************* */
-void draw_analyse_screen_page1(void)
+void draw_analyse_screen_page1_uart(void)
 {
 	LOGS_info(MODULE_NAME, "Drawing analyse_screen_page1");
 
@@ -250,7 +250,7 @@ void draw_analyse_screen_uart_edge(bool is_rx_channel, bool is_high, time_us_t t
 	plot_state->is_high = is_high;
 }
 
-void draw_analyse_screen_page2(void)
+void draw_analyse_screen_page2_uart(void)
 {
 	LOGS_info(MODULE_NAME, "Drawing analyse_screen_page2");
 
@@ -280,7 +280,7 @@ void draw_analyse_screen_page2(void)
 	}
 }
 
-void update_analyse_screen_page2(uint32_t uart_rx_high_count, uint32_t uart_rx_low_count, uint32_t uart_tx_high_count, uint32_t uart_tx_low_count, uint32_t uart_lost_events)
+void update_analyse_screen_page2_uart(uint32_t uart_rx_high_count, uint32_t uart_rx_low_count, uint32_t uart_tx_high_count, uint32_t uart_tx_low_count, uint32_t uart_lost_events)
 {
 	ILI9341_DrawFilledRectangle(64, 39, 295, 91, COLOR_PANEL);
 	ILI9341_DrawFilledRectangle(64, 149, 295, 201, COLOR_PANEL);
