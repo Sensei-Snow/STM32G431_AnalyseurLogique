@@ -159,36 +159,6 @@ void draw_analyse_screen_page1(void)
 	ILI9341_DrawLine(300, 221, 295, 224, ILI9341_COLOR_BLACK);
 }
 
-void draw_analyse_screen_page2(void)
-{
-	LOGS_info(MODULE_NAME, "Drawing analyse_screen_page2");
-
-	// Fond blanc
-	ILI9341_Fill(ILI9341_COLOR_WHITE);
-
-	// Panel de fond gris
-	ILI9341_DrawRoundFilledRectangle(22, 14, 298, 225, 20, COLOR_PANEL);
-
-	// Séparateur entre les blocs RX et TX
-	ILI9341_DrawLine(32, 120, 288, 120, ILI9341_COLOR_BLACK);
-
-	static char * const rxtx[2][2] = { { "R", "X" }, { "T", "X" } };
-
-	for (uint16_t i = 0; i < 2; i++) {
-		uint16_t dy = 110 * i;   // bloc RX : 0, bloc TX : 110
-
-		// Cadre vertical + libellé empilé, centré dans le cadre (centre en x = 40)
-		ILI9341_putImage_monochrome_v2(32, 35 + dy, 17, 60, image_frame_analysescreen_page1, ILI9341_COLOR_BLACK);
-		ILI9341_PutCentered(40, 55 + dy, rxtx[i][0], &Font_7x10, ILI9341_COLOR_BLACK, COLOR_PANEL);
-		ILI9341_PutCentered(40, 65 + dy, rxtx[i][1], &Font_7x10, ILI9341_COLOR_BLACK, COLOR_PANEL);
-
-		// Compteurs (colonne de gauche alignée à gauche, colonne de droite centrée)
-		ILI9341_Puts(69, 39 + dy, "UP :", &Font_11x18, ILI9341_COLOR_BLACK, COLOR_PANEL);
-		ILI9341_Puts(69, 76 + dy, "DOWN :", &Font_11x18, ILI9341_COLOR_BLACK, COLOR_PANEL);
-		ILI9341_PutCentered(230, 57 + dy, "LOST :", &Font_11x18, ILI9341_COLOR_BLACK, COLOR_PANEL);
-	}
-}
-
 void draw_analyse_screen_uart_edge(bool is_rx_channel, bool is_high, time_us_t timestamp_us)
 {
 	uart_plot_state_t *plot_state = is_rx_channel ? &rx_plot_state : &tx_plot_state;
@@ -278,4 +248,65 @@ void draw_analyse_screen_uart_edge(bool is_rx_channel, bool is_high, time_us_t t
 	plot_state->last_x = x;
 	plot_state->last_y = y;
 	plot_state->is_high = is_high;
+}
+
+void draw_analyse_screen_page2(void)
+{
+	LOGS_info(MODULE_NAME, "Drawing analyse_screen_page2");
+
+	// Fond blanc
+	ILI9341_Fill(ILI9341_COLOR_WHITE);
+
+	// Panel de fond gris
+	ILI9341_DrawRoundFilledRectangle(22, 14, 298, 225, 20, COLOR_PANEL);
+
+	// Séparateur entre les blocs RX et TX
+	ILI9341_DrawLine(32, 120, 288, 120, ILI9341_COLOR_BLACK);
+
+	static char * const rxtx[2][2] = { { "R", "X" }, { "T", "X" } };
+
+	for (uint16_t i = 0; i < 2; i++) {
+		uint16_t dy = 110 * i;   // bloc RX : 0, bloc TX : 110
+
+		// Cadre vertical + libellé empilé, centré dans le cadre (centre en x = 40)
+		ILI9341_putImage_monochrome_v2(32, 35 + dy, 17, 60, image_frame_analysescreen_page1, ILI9341_COLOR_BLACK);
+		ILI9341_PutCentered(40, 55 + dy, rxtx[i][0], &Font_7x10, ILI9341_COLOR_BLACK, COLOR_PANEL);
+		ILI9341_PutCentered(40, 65 + dy, rxtx[i][1], &Font_7x10, ILI9341_COLOR_BLACK, COLOR_PANEL);
+
+		// Compteurs (colonne de gauche alignée à gauche, colonne de droite centrée)
+		ILI9341_Puts(64, 39 + dy, "UP :", &Font_11x18, ILI9341_COLOR_BLACK, COLOR_PANEL);
+		ILI9341_Puts(64, 76 + dy, "DOWN :", &Font_11x18, ILI9341_COLOR_BLACK, COLOR_PANEL);
+		ILI9341_PutCentered(230, 57 + dy, "LOST :", &Font_11x18, ILI9341_COLOR_BLACK, COLOR_PANEL);
+	}
+}
+
+void update_analyse_screen_page2(uint32_t uart_rx_high_count, uint32_t uart_rx_low_count, uint32_t uart_tx_high_count, uint32_t uart_tx_low_count, uint32_t uart_lost_events)
+{
+	ILI9341_DrawFilledRectangle(64, 39, 295, 91, COLOR_PANEL);
+	ILI9341_DrawFilledRectangle(64, 149, 295, 201, COLOR_PANEL);
+
+	char text_uart_rx_high_count[16];
+	char text_uart_rx_low_count[16];
+	char text_uart_rx_lost_events[16];
+	char text_uart_tx_high_count[16];
+	char text_uart_tx_low_count[16];
+	char text_uart_tx_lost_events[16];
+
+	snprintf(text_uart_rx_high_count, sizeof(text_uart_rx_high_count), "UP : %lu", (unsigned long)uart_rx_high_count);
+	ILI9341_Puts(64, 39, text_uart_rx_high_count, &Font_11x18, ILI9341_COLOR_BLACK, COLOR_PANEL);
+
+	snprintf(text_uart_rx_low_count, sizeof(text_uart_rx_low_count), "DOWN : %lu", (unsigned long)uart_rx_low_count);
+	ILI9341_Puts(64, 76, text_uart_rx_low_count, &Font_11x18, ILI9341_COLOR_BLACK, COLOR_PANEL);
+
+	snprintf(text_uart_rx_lost_events, sizeof(text_uart_rx_lost_events), "LOST : %lu", (unsigned long)uart_lost_events);
+	ILI9341_PutCentered(230, 57 + 110 * 1, text_uart_rx_lost_events, &Font_11x18, ILI9341_COLOR_BLACK, COLOR_PANEL);
+
+	snprintf(text_uart_tx_high_count, sizeof(text_uart_tx_high_count), "UP : %lu", (unsigned long)uart_tx_high_count);
+	ILI9341_Puts(64, 149, text_uart_tx_high_count, &Font_11x18, ILI9341_COLOR_BLACK, COLOR_PANEL);
+
+	snprintf(text_uart_tx_low_count, sizeof(text_uart_tx_low_count), "DOWN : %lu", (unsigned long)uart_tx_low_count);
+	ILI9341_Puts(64, 186, text_uart_tx_low_count, &Font_11x18, ILI9341_COLOR_BLACK, COLOR_PANEL);
+
+	snprintf(text_uart_tx_lost_events, sizeof(text_uart_tx_lost_events), "LOST : %lu", (unsigned long)uart_lost_events);
+	ILI9341_PutCentered(230, 57 + 110 * 0, text_uart_tx_lost_events, &Font_11x18, ILI9341_COLOR_BLACK, COLOR_PANEL);
 }

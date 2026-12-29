@@ -3,7 +3,7 @@
  * @file 				getting_data_uart_2.c
  * @author 				Arthur Retaillaud
  * @creation_date 		28/12/2026
- * @update_date			28/12/2026
+ * @update_date			29/12/2026
  * @see					getting_data_uart_2.h
  * @brief				Implémentation des fonctionnalités liées à la machine à états de la page 2 de l'écran d'analyse.
  *******************************************************************************
@@ -160,6 +160,8 @@ Execution_State GettingData_UART_Page2_Update(Program_t *program, time_ms_t now_
 						(unsigned long)lost_events
 					);
 					LOGS_info(MODULE_NAME, message);
+
+					update_analyse_screen_page2(uart_rx_high_count, uart_rx_low_count, uart_tx_high_count, uart_tx_low_count, lost_events);
 				}
 
 				uart_rx_high_count = 0;
