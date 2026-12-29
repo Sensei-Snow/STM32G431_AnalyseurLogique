@@ -3,7 +3,7 @@
  * @file 				analyse_screen.c
  * @author 				Arthur Retaillaud
  * @creation_date 		15/12/2026
- * @update_date			28/12/2026
+ * @update_date			29/12/2026
  * @see					analyse_screen.h
  * @brief				Implémentation des fonctionnalités liées à l'écran d'analyse.
  *******************************************************************************
@@ -166,7 +166,27 @@ void draw_analyse_screen_page2(void)
 	// Fond blanc
 	ILI9341_Fill(ILI9341_COLOR_WHITE);
 
-	// TODO : Ajouter le contenu de la page 2 ici
+	// Panel de fond gris
+	ILI9341_DrawRoundFilledRectangle(22, 14, 298, 225, 20, COLOR_PANEL);
+
+	// Séparateur entre les blocs RX et TX
+	ILI9341_DrawLine(32, 120, 288, 120, ILI9341_COLOR_BLACK);
+
+	static char * const rxtx[2][2] = { { "R", "X" }, { "T", "X" } };
+
+	for (uint16_t i = 0; i < 2; i++) {
+		uint16_t dy = 110 * i;   // bloc RX : 0, bloc TX : 110
+
+		// Cadre vertical + libellé empilé, centré dans le cadre (centre en x = 40)
+		ILI9341_putImage_monochrome_v2(32, 35 + dy, 17, 60, image_frame_analysescreen_page1, ILI9341_COLOR_BLACK);
+		ILI9341_PutCentered(40, 55 + dy, rxtx[i][0], &Font_7x10, ILI9341_COLOR_BLACK, COLOR_PANEL);
+		ILI9341_PutCentered(40, 65 + dy, rxtx[i][1], &Font_7x10, ILI9341_COLOR_BLACK, COLOR_PANEL);
+
+		// Compteurs (colonne de gauche alignée à gauche, colonne de droite centrée)
+		ILI9341_Puts(69, 39 + dy, "UP :", &Font_11x18, ILI9341_COLOR_BLACK, COLOR_PANEL);
+		ILI9341_Puts(69, 76 + dy, "DOWN :", &Font_11x18, ILI9341_COLOR_BLACK, COLOR_PANEL);
+		ILI9341_PutCentered(230, 57 + dy, "LOST :", &Font_11x18, ILI9341_COLOR_BLACK, COLOR_PANEL);
+	}
 }
 
 void draw_analyse_screen_uart_edge(bool is_rx_channel, bool is_high, time_us_t timestamp_us)
