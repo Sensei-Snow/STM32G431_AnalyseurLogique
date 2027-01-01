@@ -101,13 +101,13 @@ Execution_State Settings_1_Update(Program_t *program, time_ms_t now_ms)
 					reset_program_channels(program);
 					settings_screen_page1_set_uart_visual();
 				}
-				else if (x > 1450 && x < 1900 && y > 1350 && y < 2800)
-				{
-					LOGS_info(MODULE_NAME, "I2C button pressed");
-					program->protocol = I2C;
-					reset_program_channels(program);
-					settings_screen_page1_set_i2c_visual();
-				}
+				// else if (x > 1450 && x < 1900 && y > 1350 && y < 2800)
+				// {
+				// 	LOGS_info(MODULE_NAME, "I2C button pressed");
+				// 	program->protocol = I2C;
+				// 	reset_program_channels(program);
+				// 	settings_screen_page1_set_i2c_visual();
+				// }
 				// else if (x > 750 && x < 1150 && y > 1350 && y < 2800)
 				// {
 				// 	LOGS_info(MODULE_NAME, "SPI button pressed");

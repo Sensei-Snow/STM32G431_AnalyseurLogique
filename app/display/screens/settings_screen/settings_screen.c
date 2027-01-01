@@ -67,12 +67,12 @@ void draw_settings_screen_page1(void)
 
 	// Cadres des trois boutons
 	ILI9341_putImage_monochrome_v2(95, 80, 130, 36, image_frame_settingsscreen_page1, ILI9341_COLOR_BLACK);
-	ILI9341_putImage_monochrome_v2(95, 128, 130, 36, image_frame_settingsscreen_page1, ILI9341_COLOR_BLACK);
+	ILI9341_putImage_monochrome_v2(95, 128, 130, 36, image_frame_settingsscreen_page1, ILI9341_COLOR_GRAY);
 	ILI9341_putImage_monochrome_v2(95, 176, 130, 36, image_frame_settingsscreen_page1, ILI9341_COLOR_GRAY);
 
 	// Libellés
 	ILI9341_PutCentered(160, 89, "UART", &Font_11x18, ILI9341_COLOR_BLACK, COLOR_PANEL);
-	ILI9341_PutCentered(160, 137, "I2C", &Font_11x18, ILI9341_COLOR_BLACK, COLOR_PANEL);
+	ILI9341_PutCentered(160, 137, "I2C", &Font_11x18, ILI9341_COLOR_GRAY, COLOR_PANEL);
 	ILI9341_PutCentered(160, 185, "SPI", &Font_11x18, ILI9341_COLOR_GRAY, COLOR_PANEL);
 }
 
@@ -82,16 +82,20 @@ void settings_screen_page1_set_uart_visual(void)
 
 	// const y_t y_positions[PROTOCOL_NUMBER] = {80, 128, 176};
 	// char *text_button[PROTOCOL_NUMBER] = {"UART", "I2C", "SPI"};
-	const y_t y_positions[PROTOCOL_NUMBER] = {80, 128};
-	char *text_button[PROTOCOL_NUMBER] = {"UART", "I2C"};
+	const y_t y_positions[PROTOCOL_NUMBER] = {80};
+	char *text_button[PROTOCOL_NUMBER] = {"UART"};
 
-	for (channel_id_t i = 0; i < PROTOCOL_NUMBER-1; i++)
+	for (channel_id_t i = 0; i < PROTOCOL_NUMBER-2; i++)
 	{
 		color_t color =  (i == 0) ? ILI9341_COLOR_BLUE2 : ILI9341_COLOR_BLACK;
 
 		ILI9341_putImage_monochrome_v2(95, y_positions[i], 130, 36, image_frame_settingsscreen_page1, color);
 		ILI9341_PutCentered(160, y_positions[i] + 9, text_button[i], &Font_11x18, color, COLOR_PANEL);
 	}
+
+	// Désactiver le bouton I2C
+	ILI9341_putImage_monochrome_v2(95, 128, 130, 36, image_frame_settingsscreen_page1, ILI9341_COLOR_GRAY);
+	ILI9341_PutCentered(160, 137, "I2C", &Font_11x18, ILI9341_COLOR_GRAY, COLOR_PANEL);
 
 	// Désactiver le bouton SPI
 	ILI9341_putImage_monochrome_v2(95, 176, 130, 36, image_frame_settingsscreen_page1, ILI9341_COLOR_GRAY);
@@ -104,10 +108,10 @@ void settings_screen_page1_set_i2c_visual(void)
 
 	// const y_t y_positions[PROTOCOL_NUMBER] = {80, 128, 176};
 	// char *text_button[PROTOCOL_NUMBER] = {"UART", "I2C", "SPI"};
-	const y_t y_positions[PROTOCOL_NUMBER] = {80, 128};
-	char *text_button[PROTOCOL_NUMBER] = {"UART", "I2C", "SPI"};
+	const y_t y_positions[PROTOCOL_NUMBER] = {80};
+	char *text_button[PROTOCOL_NUMBER] = {"UART"};
 
-	for (channel_id_t i = 0; i < PROTOCOL_NUMBER-1; i++)
+	for (channel_id_t i = 0; i < PROTOCOL_NUMBER-2; i++)
 	{
 		color_t color =  (i == 1) ? ILI9341_COLOR_BLUE2 : ILI9341_COLOR_BLACK;
 
