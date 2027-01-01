@@ -3,7 +3,7 @@
  * @file 				internal_led.h
  * @author 				Arthur Retaillaud
  * @creation_date 		11/11/2026
- * @update_date			18/11/2026
+ * @update_date			17/12/2026
  * @see					internal_led.h
  * @brief				Fichier d'en-tête pour l'implémentation des fonctionnalités liées à la LED interne de la carte Nucléo.
  *******************************************************************************
@@ -12,9 +12,10 @@
 #pragma once
 
 /* ******************************************************* Includes ****************************************************** */
-
 #include <stdbool.h>
 #include <stdint.h>
+
+#include "../../utils/utils.h"
 
 /* ***************************************************** Public macros *************************************************** */
 
@@ -37,4 +38,4 @@ void INTERNAL_LED_set(bool state);
  * @param		nb_loop : Nombre de clignotements, 0 pour l'infini
  * @param		delay_ms : temps d'attente entre chaque clignotement en milisecondes
  */
-void INTERNAL_LED_blink(uint32_t nb_loop, uint32_t delay_ms);
+void INTERNAL_LED_blink(uint32_t nb_loop, time_ms_t delay_ms);

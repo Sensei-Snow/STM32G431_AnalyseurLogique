@@ -3,7 +3,7 @@
  * @file 				infos_screen.c
  * @author 				Arthur Retaillaud
  * @creation_date 		19/11/2026
- * @update_date			22/11/2026
+ * @update_date			17/12/2026
  * @see					infos_screen.h
  * @brief				Implémentation des fonctionnalités liées à l'écran d'informations.
  *******************************************************************************
@@ -13,6 +13,7 @@
 #include "tft_ili9341/stm32g4_ili9341.h"
 #include "../../TFTILI9341_driver_v2/TFTILI9341_driver_v2.h"
 #include "infos_screen.h"
+#include "../../../utils/utils.h"
 #include "../../../utils/logs/logs.h"
 #ifndef PROGMEM
 #define PROGMEM
@@ -51,7 +52,7 @@ void draw_infos_screen(void)
     ILI9341_DrawRoundFilledRectangle(22, 49, 298, 225, 20, COLOR_PANEL);
 
     // Texte
-    uint16_t x = ILI9341_PutCentered(160, 59, "Auteurs : - Arthur Retaillaud", &Font_7x10, ILI9341_COLOR_BLACK, COLOR_PANEL);
+    x_t x = ILI9341_PutCentered(160, 59, "Auteurs : - Arthur Retaillaud", &Font_7x10, ILI9341_COLOR_BLACK, COLOR_PANEL);
     ILI9341_Puts(x + 10 * 7, 70, "- Timeo Retailleau", &Font_7x10, ILI9341_COLOR_BLACK, COLOR_PANEL);
     ILI9341_PutCentered(160, 95,  "Projet realise a l'Ecole Superieure",   &Font_7x10, ILI9341_COLOR_BLACK, COLOR_PANEL);
     ILI9341_PutCentered(160, 106, "d'Electronique de l'Ouest en 2026/2027.", &Font_7x10, ILI9341_COLOR_BLACK, COLOR_PANEL);

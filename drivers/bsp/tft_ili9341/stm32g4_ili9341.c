@@ -340,7 +340,7 @@ void ILI9341_InitLCD(void) {
 
 	ILI9341_SendCommand(ILI9341_SLEEP_OUT);
 
-	HAL_Delay(10);
+	HAL_Delay(120); // Remove this line to restore it to the original code
 
 	ILI9341_SendCommand(ILI9341_DISPLAY_ON);
 	ILI9341_SendCommand(ILI9341_GRAM);

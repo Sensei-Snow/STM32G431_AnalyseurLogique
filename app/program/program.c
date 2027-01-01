@@ -3,7 +3,7 @@
  * @file 				program.c
  * @author 				Arthur Retaillaud
  * @creation_date 		15/11/2026
- * @update_date			29/11/2026
+ * @update_date			28/12/2026
  * @see					program.h
  * @brief				Implémentation des fonctionnalités liées au programme principal.
  *******************************************************************************
@@ -14,7 +14,6 @@
 
 #include "tft_ili9341/stm32g4_ili9341.h"
 #include "tft_ili9341/stm32g4_xpt2046.h"
-#include "program.h"
 #include "../utils/state_machine/state_machine.h"
 #include "../utils/logs/logs.h"
 #include "../utils/utils.h"
@@ -24,11 +23,17 @@
 #include "../display/screens/infos_screen/infos_screen.h"
 #include "../display/screens/settings_screen/settings_screen.h"
 #include "../sensors/buttons/buttons.h"
+#include "../sensors/get_data_channels/get_data_channels.h"
+#include "../signals/UART/get_uart.h"
 #include "../actuators/internal_led/internal_led.h"
 #include "home_menu/home_menu.h"
+#include "home_initial/home_initial.h"
 #include "settings_1/settings_1.h"
 #include "settings_2_uart/settings_2_uart.h"
 #include "settings_2_i2c/settings_2_i2c.h"
+#include "getting_data_uart_1/getting_data_uart_1.h"
+#include "getting_data_uart_2/getting_data_uart_2.h"
+#include "program.h"
 
 /* ******************************************************* Includes ****************************************************** */
 #define MODULE_NAME		"PROGRAM"
@@ -44,7 +49,7 @@
 /* ********************************************** Private functions definitions ****************************************** */
 
 /* ********************************************** Public functions definitions ******************************************* */
-void reset_program(Program_t *program)
+void reset_program_channels(Program_t *program)
 {
 	program->channel1 = NO_SIGNAL;
 	program->channel2 = NO_SIGNAL;
@@ -59,9 +64,22 @@ void reset_program(Program_t *program)
 	program->MISO_used = false;
 	program->MOSI_used = false;
 	program->CS_used = false;
+
+	program->RX_channel = NO_CHANNEL;
+	program->TX_channel = NO_CHANNEL;
+	program->SDA_channel = NO_CHANNEL;
+	program->SCL_channel = NO_CHANNEL;
+	program->SCLK_channel = NO_CHANNEL;
+	program->MISO_channel = NO_CHANNEL;
+	program->MOSI_channel = NO_CHANNEL;
+	program->CS_channel = NO_CHANNEL;
+
+	program->uart_settings_ok = false;
+	program->i2c_settings_ok = false;
+	program->spi_settings_ok = false;
 }
 
-void set_channel_uart_i2c(Program_t *program, int channel, int signal)
+void set_channel_uart_i2c(Program_t *program, channel_id_t channel, signal_id_t signal)
 {
     All_Signal *channels[] = {
         &program->channel1,
@@ -70,28 +88,136 @@ void set_channel_uart_i2c(Program_t *program, int channel, int signal)
         &program->channel4
     };
 
+    if (channel < 1 || channel > 4)
+    {
+        LOGS_error(MODULE_NAME, "Invalid channel");
+        return;
+    }
+
+    switch (*channels[channel - 1])
+    {
+        case RX:
+            program->RX_used = false;
+            program->RX_channel = NO_CHANNEL;
+            break;
+        case TX:
+            program->TX_used = false;
+            program->TX_channel = NO_CHANNEL;
+            break;
+        case SDA:
+            program->SDA_used = false;
+            program->SDA_channel = NO_CHANNEL;
+            break;
+        case SCL:
+            program->SCL_used = false;
+            program->SCL_channel = NO_CHANNEL;
+            break;
+        default:
+            break;
+    }
+
     // Affecte le signal au canal choisi
     *channels[channel - 1] = signal;
 
     // Supprime ce signal des autres canaux
-    for (int i = 0; i < 4; i++)
+    for (channel_id_t i = 0; i < CHANNEL_NUMBER; i++)
     {
         if (i != channel - 1 && *channels[i] == signal)
             *channels[i] = NO_SIGNAL;
     }
 
-    // Met à jour le statut correspondant
+    // Met à jour le statut correspondant et le numéro de canal pour le signal choisi
     if (signal == RX)
+	{
         program->RX_used = true;
+		switch (channel)
+		{
+			case 1:
+				program->RX_channel = CHANNEL_1;
+				break;
+			case 2:
+				program->RX_channel = CHANNEL_2;
+				break;
+			case 3:
+				program->RX_channel = CHANNEL_3;
+				break;
+			case 4:
+				program->RX_channel = CHANNEL_4;
+				break;
+			default:
+				LOGS_error(MODULE_NAME, "Invalid RX channel");
+				break;
+		}
+	}
     else if (signal == TX)
+	{
         program->TX_used = true;
+		switch (channel)
+		{
+			case 1:
+				program->TX_channel = CHANNEL_1;
+				break;
+			case 2:
+				program->TX_channel = CHANNEL_2;
+				break;
+			case 3:
+				program->TX_channel = CHANNEL_3;
+				break;
+			case 4:
+				program->TX_channel = CHANNEL_4;
+				break;
+			default:
+				LOGS_error(MODULE_NAME, "Invalid TX channel");
+				break;
+		}
+	}
 	else if (signal == SDA)
+	{
 		program->SDA_used = true;
+		switch (channel)
+		{
+			case 1:
+				program->SDA_channel = CHANNEL_1;
+				break;
+			case 2:
+				program->SDA_channel = CHANNEL_2;
+				break;
+			case 3:
+				program->SDA_channel = CHANNEL_3;
+				break;
+			case 4:
+				program->SDA_channel = CHANNEL_4;
+				break;
+			default:
+				LOGS_error(MODULE_NAME, "Invalid SDA channel");
+				break;
+		}
+	}
 	else if (signal == SCL)
+	{
 		program->SCL_used = true;
+		switch (channel)
+		{
+			case 1:
+				program->SCL_channel = CHANNEL_1;
+				break;
+			case 2:
+				program->SCL_channel = CHANNEL_2;
+				break;
+			case 3:
+				program->SCL_channel = CHANNEL_3;
+				break;
+			case 4:
+				program->SCL_channel = CHANNEL_4;
+				break;
+			default:
+				LOGS_error(MODULE_NAME, "Invalid SCL channel");
+				break;
+		}
+	}
 }
 
-Execution_State Program_Init(Program_t *program, uint32_t now_ms)
+Execution_State Program_Init(Program_t *program, time_ms_t now_ms)
 {
     if (program == NULL)
     {
@@ -100,10 +226,7 @@ Execution_State Program_Init(Program_t *program, uint32_t now_ms)
     }
 
     program->protocol = NO_PROTOCOL;
-    program->channel1 = NO_SIGNAL;
-    program->channel2 = NO_SIGNAL;
-    program->channel3 = NO_SIGNAL;
-    program->channel4 = NO_SIGNAL;
+    reset_program_channels(program);
 
     LOGS_info(MODULE_NAME, "Initialization of program's state machine");
     if (SM_Init(&program->program_sm, STATE_INIT, now_ms) == EXECUTION_OK)
@@ -126,9 +249,10 @@ Execution_State Program_Init(Program_t *program, uint32_t now_ms)
  * - STATE_SETTINGSSCREEN_PAGE1 : Gestion de la page 1 de l'écran de paramètres
  * - STATE_SETTINGSSCREEN_PAGE2_UART : Gestion de la page 2 de l'écran de paramètres pour le protocole UART
  * - STATE_SETTINGSSCREEN_PAGE2_I2C : Gestion de la page 2 de l'écran de paramètres pour le protocole I2C
+ * - STATE_GETTINGDATA_UART : Gestion de l'obtention des données pour le protocole UART
  */
 
-Execution_State Program_Update(Program_t *program, uint32_t now_ms)
+Execution_State Program_Update(Program_t *program, time_ms_t now_ms)
 {
     if (program == NULL)
     {
@@ -140,7 +264,8 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
     bool entered = SM_ConsumeStateChange(&program->program_sm);
 
     Execution_State State_Buttons;
-    int16_t x, y;
+    
+	int16_t x, y;
 
     //-- State machine -----------------------------------
     switch (SM_GetState(&program->program_sm))
@@ -155,6 +280,8 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
                 DISPLAY_init();
                 XPT2046_init();
                 State_Buttons = BUTTONS_init();
+
+				get_data_channels_init();
             }
 
             if (State_Buttons == EXECUTION_OK)
@@ -217,51 +344,19 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 
 				INTERNAL_LED_set(false);
 
-				if (program->protocol == NO_PROTOCOL)
+				if (HomeInitial_Init(program, now_ms) == EXECUTION_ERROR)
 				{
-					LOGS_info(MODULE_NAME, "No protocol selected");
-					draw_home_screen_initial();
-				}
-				else if (program->channel1 == NO_SIGNAL && program->channel2 == NO_SIGNAL && program->channel3 == NO_SIGNAL && program->channel4 == NO_SIGNAL)
-				{
-					LOGS_info(MODULE_NAME, "No signals selected");
-					draw_home_screen_incomplete_settings();
-				}
-				else if (program->protocol == UART && (program->RX_used == false || program->TX_used == false))
-				{
-					LOGS_info(MODULE_NAME, "Incomplete UART settings");
-					draw_home_screen_incomplete_settings();
-				}
-				else if (program->protocol == I2C && (program->SDA_used == false || program->SCL_used == false))
-				{
-					LOGS_info(MODULE_NAME, "Incomplete I2C settings");
-					draw_home_screen_incomplete_settings();
-				}
-				else if (program->protocol == SPI && (program->SCLK_used == false || program->MISO_used == false || program->MOSI_used == false || program->CS_used == false))
-				{
-					LOGS_info(MODULE_NAME, "Incomplete SPI settings");
-					draw_home_screen_incomplete_settings();
-				}
-				else
-				{
-					LOGS_info(MODULE_NAME, "Settings complete");
-					draw_home_screen_ok(program);
+					LOGS_error(MODULE_NAME, "Failed to initialize home initial");
+					INTERNAL_LED_blink(0, 300);
+					return EXECUTION_ERROR;
 				}
 			}
 
-			if (XPT2046_getCoordinates(&x, &y, XPT2046_COORDINATE_RAW))
+			if (HomeInitial_Update(program, now_ms) == EXECUTION_ERROR)
 			{
-				if (x > 3375 && x < 3500 && y > 3500 && y < 3800)
-				{
-					LOGS_info(MODULE_NAME, "Menu button pressed");
-					if (SM_SetState(&program->program_sm, STATE_HOMESCREEN_MENU, now_ms) == EXECUTION_ERROR)
-					{
-						LOGS_error(MODULE_NAME, "Failed to set state to STATE_HOMESCREEN_MENU");
-						INTERNAL_LED_blink(0, 300);
-						return EXECUTION_ERROR;
-					}
-					INTERNAL_LED_set(true);
-				}
+				LOGS_error(MODULE_NAME, "Home initial update failed");
+				INTERNAL_LED_blink(0, 300);
+				return EXECUTION_ERROR;
 			}
 
 			break;
@@ -383,6 +478,54 @@ Execution_State Program_Update(Program_t *program, uint32_t now_ms)
 			if (Settings_2_I2C_Update(program, now_ms) == EXECUTION_ERROR)
 			{
 				LOGS_error(MODULE_NAME, "Settings screen page 2 for I2C protocol update failed");
+				INTERNAL_LED_blink(0, 300);
+				return EXECUTION_ERROR;
+			}
+
+			break;
+
+		case STATE_GETTINGDATA_UART_PAGE1:
+			if (entered)
+			{
+				LOGS_info(MODULE_NAME, "First loop in STATE_GETTINGDATA_UART_PAGE1");
+
+				INTERNAL_LED_set(false);
+
+				if (GettingData_UART_Page1_Init(program, now_ms) == EXECUTION_ERROR)
+				{
+					LOGS_error(MODULE_NAME, "Failed to initialize getting data for UART protocol page 1");
+					INTERNAL_LED_blink(0, 300);
+					return EXECUTION_ERROR;
+				}
+			}
+
+			if (GettingData_UART_Page1_Update(program, now_ms) == EXECUTION_ERROR)
+			{
+				LOGS_error(MODULE_NAME, "Failed to update getting data for UART protocol page 1");
+				INTERNAL_LED_blink(0, 300);
+				return EXECUTION_ERROR;
+			}
+
+			break;
+
+		case STATE_GETTINGDATA_UART_PAGE2:
+			if (entered)
+			{
+				LOGS_info(MODULE_NAME, "First loop in STATE_GETTINGDATA_UART_PAGE2");
+
+				INTERNAL_LED_set(false);
+
+				if (GettingData_UART_Page2_Init(program, now_ms) == EXECUTION_ERROR)
+				{
+					LOGS_error(MODULE_NAME, "Failed to initialize getting data for UART protocol page 2");
+					INTERNAL_LED_blink(0, 300);
+					return EXECUTION_ERROR;
+				}
+			}
+
+			if (GettingData_UART_Page2_Update(program, now_ms) == EXECUTION_ERROR)
+			{
+				LOGS_error(MODULE_NAME, "Failed to update getting data for UART protocol page 2");
 				INTERNAL_LED_blink(0, 300);
 				return EXECUTION_ERROR;
 			}

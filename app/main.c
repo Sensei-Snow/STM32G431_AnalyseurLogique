@@ -3,7 +3,7 @@
  * @file 				main.c
  * @author 				Arthur Retaillaud
  * @creation_date 		18/10/2026
- * @update_date			28/11/2026
+ * @update_date			27/12/2026
  * @brief				Fichier principal de code de notre projet sur carte Nucléo STM32G431KB.
  *******************************************************************************
 */
@@ -20,6 +20,7 @@
 #include "utils/utils.h"
 #include "utils/logs/logs.h"
 #include "utils/rtc/rtc.h"
+#include "utils/timer/get_timer.h"
 #include "program/program.h"
 #include "actuators/internal_led/internal_led.h"
 
@@ -38,6 +39,7 @@ int main(void)
 {
 	//-- Initializations -----------------------------------
 	HAL_Init();
+	GET_TIMER_init();
 	BSP_GPIO_enable();
 
 	INTERNAL_LED_init();
@@ -80,7 +82,7 @@ int main(void)
 	}
 
 	while(true) {
-		uint32_t ms_now = HAL_GetTick();
+		time_ms_t ms_now = HAL_GetTick();
 
 		if (Program_Update(&program, ms_now) == EXECUTION_ERROR)
 		{

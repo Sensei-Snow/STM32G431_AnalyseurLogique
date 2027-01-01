@@ -3,7 +3,7 @@
  * @file 				home_screen.c
  * @author 				Arthur Retaillaud
  * @creation_date 		17/11/2026
- * @update_date			29/11/2026
+ * @update_date			18/12/2026
  * @see					home_screen.h
  * @brief				Implémentation des fonctionnalités liées à l'écran d'accueil
  *******************************************************************************
@@ -15,6 +15,7 @@
 #include "tft_ili9341/stm32g4_ili9341.h"
 #include "../../TFTILI9341_driver_v2/TFTILI9341_driver_v2.h"
 #include "home_screen.h"
+#include "../../../utils/utils.h"
 #include "../../../utils/logs/logs.h"
 #include "../../../program/program.h"
 #ifndef PROGMEM
@@ -29,8 +30,6 @@
 #include "../images/image_information.h"
 
 /* **************************************************** Private macros *************************************************** */
-#define CHANNEL_NUMBER			4
-
 #define MODULE_NAME				"HOME_SCREEN"
 
 /* ************************************************ Private type definition ********************************************** */
@@ -112,7 +111,7 @@ void draw_home_screen_ok(Program_t *program)
 
 	// Texte des paramètres - Voies
 	const char *channel_str[CHANNEL_NUMBER];
-	for (int i = 0; i < CHANNEL_NUMBER; i++)
+	for (channel_id_t i = 0; i < CHANNEL_NUMBER; i++)
 	{
 		switch((i == 0 ? program->channel1 : (i == 1 ? program->channel2 : (i == 2 ? program->channel3 : program->channel4))))
 		{

@@ -15,6 +15,7 @@
 
 #include "tft_ili9341/stm32g4_ili9341.h"
 #include "TFTILI9341_driver_v2.h"
+#include "../../utils/utils.h"
 #include "../../utils/logs/logs.h"
 
 /* **************************************************** Private macros *************************************************** */
@@ -29,22 +30,23 @@
 /* ********************************************** Private functions definitions ****************************************** */
 
 /* ********************************************** Public functions definitions ******************************************* */
-uint16_t ILI9341_PutCentered(uint16_t center_x, uint16_t y, char *text, FontDef_t *font, uint16_t text_color, uint16_t color)
+x_t ILI9341_PutCentered(x_t center_x, y_t y, char *text, FontDef_t *font, color_t text_color, color_t color)
 {
-	char buffer_textlog_center[100];
+	char buffer_textlog_center[150];
 	snprintf(buffer_textlog_center, sizeof(buffer_textlog_center), "Putting centered text on screen : center_x = %u, y = %u, text = %s, text_color = %u, color = %u", (unsigned int)center_x, (unsigned int)y, text, (unsigned int)text_color, (unsigned int)color);
 	LOGS_info(MODULE_NAME, buffer_textlog_center);
 
-    uint16_t width, height;
+    width_t width;
+    height_t height;
     ILI9341_GetStringSize(text, font, &width, &height);
-    uint16_t x = center_x - width / 2;
+    x_t x = center_x - width / 2;
     ILI9341_Puts(x, y, text, font, text_color, color);
     return x;
 }
 
-void ILI9341_DrawRoundFilledRectangle(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1, uint16_t radius, uint16_t color)
+void ILI9341_DrawRoundFilledRectangle(x_t x0, y_t y0, x_t x1, y_t y1, uint16_t radius, color_t color)
 {
-	char buffer_textlog_rectangle[100];
+	char buffer_textlog_rectangle[150];
 	snprintf(buffer_textlog_rectangle, sizeof(buffer_textlog_rectangle), "Drawing round filled rectangle image on screen : x0 = %u, y0 = %u, x1 = %u, y1 = %u, radius = %u, color = %u", (unsigned int)x0, (unsigned int)y0, (unsigned int)x1, (unsigned int)y1, (unsigned int)radius, (unsigned int)color);
 	LOGS_info(MODULE_NAME, buffer_textlog_rectangle);
 
@@ -57,19 +59,19 @@ void ILI9341_DrawRoundFilledRectangle(uint16_t x0, uint16_t y0, uint16_t x1, uin
     ILI9341_DrawFilledCircle(x1 - radius, y1 - radius, radius, color);
 }
 
-void ILI9341_putImage_monochrome_v2(int16_t x0, int16_t y0, int16_t width, int16_t height, const uint8_t *bmp, uint16_t color)
+void ILI9341_putImage_monochrome_v2(x_t x0, y_t y0, width_t width, height_t height, const uint8_t *bmp, color_t color)
 {
-	char buffer_textlog_image[100];
+	char buffer_textlog_image[150];
 	snprintf(buffer_textlog_image, sizeof(buffer_textlog_image), "Putting monochrome image on screen : x0 = %u, y0 = %u, width = %u, height = %u, color = %u", (unsigned int)x0, (unsigned int)y0, (unsigned int)width, (unsigned int)height, (unsigned int)color);
 	LOGS_info(MODULE_NAME, buffer_textlog_image);
 
-	int16_t byteWidth = (width + 7) / 8;
-    for (int16_t j = 0; j < height; j++) {
-        int16_t i = 0;
+	uint32_t byteWidth = ((uint32_t)width + 7U) / 8U;
+    for (uint32_t j = 0; j < height; j++) {
+        uint32_t i = 0;
         while (i < width) {
             if (bmp[j * byteWidth + i / 8] & (0x80 >> (i & 7)))
             {
-                int16_t start = i;
+                uint32_t start = i;
                 while (i < width && (bmp[j * byteWidth + i / 8] & (0x80 >> (i & 7))))
                     i++;
                 ILI9341_DrawFilledRectangle(x0 + start, y0 + j, x0 + i - 1, y0 + j, color);

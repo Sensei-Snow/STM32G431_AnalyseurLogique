@@ -3,7 +3,7 @@
  * @file 				display.c
  * @author 				Arthur Retaillaud
  * @creation_date 		05/11/2026
- * @update_date			15/11/2026
+ * @update_date			11/12/2026
  * @see					display.h
  * @brief				Implémentation des fonctionnalités liées à l'écran.
  *******************************************************************************
@@ -30,12 +30,15 @@
 /* ********************************************** Public functions definitions ******************************************* */
 void DISPLAY_init(void)
 {
+	HAL_Delay(100);
 	LOGS_info(MODULE_NAME, "Setting GPIO configuration");
 	ILI9341_Init();
 
+	HAL_Delay(100);
 	LOGS_info(MODULE_NAME, "Filling in white");
 	ILI9341_Fill(ILI9341_COLOR_WHITE);
 
+	HAL_Delay(100);
 	LOGS_info(MODULE_NAME, "Setting orientation in Portrait_1");
 	ILI9341_Rotate(ILI9341_Orientation_Portrait_1);
 }
